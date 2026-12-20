@@ -8,7 +8,21 @@ Format: bundle tag → which skills changed. See [references/release-protocol.md
 
 ## Unreleased
 
-_(none)_
+### Fixed
+
+- **verasic-github-governance** `0.3.0` — pushes to the default branch got through in a normally wired repo. lefthook skips a pre-push *command* when it sees no changed files, for example when pushing from a clean `main` or deleting `main`. Governance now runs as a lefthook *script*, which lefthook always runs; `wire-hooks.sh` converts existing configs.
+- **verasic-github-governance** — `doctor.sh` reported ready while pushes were not blocked: hooks not installed, a foreign or non-executable hook, `core.hooksPath` elsewhere, `skip` rules, missing `use_stdin`, invalid config. It now follows the hook git actually runs and exits `2` in those cases.
+- **verasic-github-governance** — the pre-push hook always protects `main` and `master` as well as the branch `origin/HEAD` points to, so repos that were not cloned, or whose default branch was renamed, are covered. `wire-hooks.sh` sets a missing `origin/HEAD`.
+- **verasic-github-governance** — `wire-hooks.sh` no longer writes invalid YAML for an existing `commit-msg` section, no longer hides a failed `lefthook install`, and confirms pushes are blocked before exiting `0`.
+- **verasic-github-governance** — `bootstrap-repo.sh` no longer replaces a repo's own lefthook config (any name lefthook reads, even with `--force`) or an edited `ci.yml`.
+
+### Changed
+
+- **verasic-github-governance** — `doctor.sh` now exits `2` when pushes to the default branch are not blocked in the current clone; run `wire-hooks.sh` once per clone. `wire-hooks.sh` exits `3` when lefthook is missing or cannot install. The lefthook template sets `assert_lefthook_installed: true`.
+
+### Upgrade
+
+Update the skills, then run `wire-hooks.sh` and `doctor.sh` in each bootstrapped repo, and commit the changed `lefthook.yml`, `.lefthook/pre-push/verasic-governance` and hook copy. If `doctor.sh` reports the pre-push copy differs, copy it from the skill first.
 
 ## v0.2.8
 
