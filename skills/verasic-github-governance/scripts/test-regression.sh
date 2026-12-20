@@ -86,6 +86,18 @@ assert "lefthook pre-push forwards stdin" \
 assert "doctor passes with lefthook.yml" \
   "test -f lefthook.yml && bash .cursor/skills/verasic-github-governance/scripts/doctor.sh; rc=\$?; [[ \$rc -eq 0 ]]"
 
+DOCTOR=".cursor/skills/verasic-github-governance/scripts/doctor.sh"
+assert "doctor reports matching hook copies" \
+  "out=\$(bash $DOCTOR 2>&1) && grep -q 'ok — pre-push hook matches' <<<\"\$out\" && grep -q 'ok — pre-commit hook matches' <<<\"\$out\" && ! grep -q 'hook differs' <<<\"\$out\""
+
+for hook in pre-push pre-commit; do
+  echo '# local edit' >> "$REPO_HOOKS/$hook"
+  assert "doctor warns on changed $hook copy and still exits 0" \
+    "out=\$(bash $DOCTOR 2>&1) && grep -q 'WARN — $hook hook differs' <<<\"\$out\" && grep -q 'doctor: PASS' <<<\"\$out\""
+  assert "doctor update command restores $hook" \
+    "eval \"\$(bash $DOCTOR 2>&1 | sed -n 's/^doctor:   update: //p')\" && cmp -s $REPO_HOOKS/$hook .cursor/skills/verasic-github-governance/hooks/$hook && test -x $REPO_HOOKS/$hook"
+done
+
 assert "wire-hooks wires commit-msg when skill present" \
   "bash .cursor/skills/verasic-github-governance/scripts/wire-hooks.sh >/dev/null && grep -q '.cursor/skills/verasic-git-commits-convention/hooks/commit-msg' lefthook.yml"
 
