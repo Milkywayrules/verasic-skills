@@ -8,10 +8,33 @@ Format: bundle tag → which skills changed. See [references/release-protocol.md
 
 ## Unreleased
 
+_(none)_
+
+## v0.2.7
+
+**Bundle tag `v0.2.7`** — governance pre-push hook now checks where a push lands, not which branch it comes from; **`verasic-github-governance` `0.2.4`**, other manifest skills unchanged from **`v0.2.6`**.
+
 ### Fixed
 
 - **verasic-github-governance** `0.2.3` — `hooks/pre-push` now checks the push destination instead of the source branch. Pushes to the default branch through a refspec (`other:main`, `HEAD:main`, `:main`) are blocked; pushing `main` to another branch is allowed. Bootstrapped repos keep their own copy of the hook, so refresh the copied pre-push hook after updating.
 - **verasic-github-governance** `0.2.4` — `skills/verasic-github-governance/scripts/test-regression.sh` no longer fails at random. Output checks capture the script output before matching it, instead of piping into `grep -q`, which could kill the script with SIGPIPE under `pipefail`. Test-only change; hooks and scripts behave as before.
+
+### Install
+
+```bash
+npx skills add Milkywayrules/verasic-skills@v0.2.7 --skill '*' -y
+bash .agents/skills/verasic-init/scripts/init.sh --yes --profile cursor-hybrid
+```
+
+### Upgrade an already bootstrapped repo
+
+Updating the skill does not replace the repo's own hook copy. From the repo root, after installing:
+
+```bash
+cp .agents/skills/verasic-github-governance/hooks/pre-push .github/verasic-governance/hooks/pre-push
+```
+
+Use `.cursor/skills/` instead of `.agents/skills/` for Cursor-root installs, then commit the hook. Avoid `bootstrap-repo.sh --force` for this: it also overwrites `CONTRIBUTING.md` and `lefthook.yml`.
 
 ## v0.2.6
 
