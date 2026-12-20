@@ -8,7 +8,9 @@ Format: bundle tag → which skills changed. See [references/release-protocol.md
 
 ## Unreleased
 
-_(none)_
+### Fixed
+
+- **verasic-github-governance** `0.2.3` — `hooks/pre-push` now checks the push destination instead of the source branch. Pushes to the default branch through a refspec (`other:main`, `HEAD:main`, `:main`) are blocked; pushing `main` to another branch is allowed. Bootstrapped repos keep their own copy of the hook, so refresh the copied pre-push hook after updating.
 
 ## v0.2.6
 

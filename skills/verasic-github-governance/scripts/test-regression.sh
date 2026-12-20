@@ -133,6 +133,39 @@ assert "pre-push allows feature branch" \
 assert "pre-commit exits 0 on feature branch" \
   "bash $REPO_HOOKS/pre-commit"
 
+# real pushes through the hook: the destination decides, not the source branch
+git init -q --bare "$TMP/remote.git"
+hook_push() {
+  git -c core.hooksPath="$REPO_HOOKS" push --dry-run "$TMP/remote.git" "$@" 2>&1
+}
+assert_blocked() {
+  local name="$1"
+  shift
+  local out rc=0
+  out="$(hook_push "$@")" || rc=$?
+  assert "$name" "[[ $rc -ne 0 ]] && grep -q \"direct push to 'main' blocked\" <<<\"\$out\""
+}
+
+assert_blocked "pre-push blocks main:main" main:main
+assert_blocked "pre-push blocks other branch to main via refspec" feat/ok:refs/heads/main
+assert_blocked "pre-push blocks HEAD to main" HEAD:refs/heads/main
+assert_blocked "pre-push blocks source expression with spaces" 'HEAD@{0 days ago}:refs/heads/main'
+assert_blocked "pre-push blocks main among several refs" feat/ok:refs/heads/feat/ok feat/ok:refs/heads/main
+
+assert "pre-push allows main to another branch" \
+  "hook_push main:refs/heads/uji >/dev/null"
+
+assert "pre-push allows branch name ending in main" \
+  "hook_push feat/ok:refs/heads/feat/main >/dev/null"
+
+assert "pre-push bypass allows refspec to main" \
+  "VERASIC_GOVERNANCE_BYPASS=1 hook_push feat/ok:refs/heads/main >/dev/null"
+
+# short destination resolves only once the remote has the branch
+VERASIC_GOVERNANCE_BYPASS=1 git push -q "$TMP/remote.git" main:refs/heads/main
+assert_blocked "pre-push blocks HEAD:main" HEAD:main
+assert_blocked "pre-push blocks deleting main" :main
+
 git checkout -q main
 assert "pre-commit warns on main" \
   "bash $REPO_HOOKS/pre-commit 2>&1 | grep -q 'prefer feature branches'"
