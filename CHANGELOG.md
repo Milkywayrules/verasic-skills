@@ -8,9 +8,30 @@ Format: bundle tag → which skills changed. See [references/release-protocol.md
 
 ## Unreleased
 
+_(none)_
+
+## v0.2.8
+
+**Bundle tag `v0.2.8`** — governance doctor warns when a repo's hook copies differ from the installed skill; **`verasic-github-governance` `0.2.5`**, other manifest skills unchanged from **`v0.2.7`**.
+
 ### Added
 
 - **verasic-github-governance** `0.2.5` — `doctor.sh` warns when a repo's copy of the `pre-push` or `pre-commit` hook differs from the installed skill, and prints the commands to review and update it. The exit code is unchanged, since a difference can be an intentional local edit.
+
+### Install
+
+```bash
+npx skills add Milkywayrules/verasic-skills@v0.2.8 --skill '*' -y
+bash .agents/skills/verasic-init/scripts/init.sh --yes --profile cursor-hybrid
+```
+
+### Upgrade an already bootstrapped repo
+
+After installing, run the governance doctor from the repo root. If it warns that a hook differs, review the printed `diff`, run the printed `cp`, then commit the hook. Repos bootstrapped before `v0.2.7` need this to get the pre-push destination fix.
+
+```bash
+bash .agents/skills/verasic-github-governance/scripts/doctor.sh
+```
 
 ## v0.2.7
 
