@@ -8,7 +8,9 @@ Format: bundle tag → which skills changed. See [references/release-protocol.md
 
 ## Unreleased
 
-_(none)_
+### Added
+
+- **verasic-github-governance** `0.2.5` — `doctor.sh` warns when a repo's copy of the `pre-push` or `pre-commit` hook differs from the installed skill, and prints the commands to review and update it. The exit code is unchanged, since a difference can be an intentional local edit.
 
 ## v0.2.7
 
