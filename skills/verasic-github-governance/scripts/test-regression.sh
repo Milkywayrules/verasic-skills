@@ -11,6 +11,9 @@ trap 'rm -rf "$TMP"' EXIT
 pass=0
 fail=0
 
+# output checks: capture into a variable, then grep it. piping a live script into
+# `grep -q` closes the pipe on the first match; under pipefail the writer can die
+# with SIGPIPE (141) and fail the assert at random.
 assert() {
   local name="$1" cmd="$2"
   if ( eval "$cmd" ); then
@@ -168,25 +171,25 @@ assert_blocked "pre-push blocks deleting main" :main
 
 git checkout -q main
 assert "pre-commit warns on main" \
-  "bash $REPO_HOOKS/pre-commit 2>&1 | grep -q 'prefer feature branches'"
+  "out=\$(bash $REPO_HOOKS/pre-commit 2>&1) && grep -q 'prefer feature branches' <<<\"\$out\""
 
 assert "templates integrity" \
   "test -f .cursor/skills/verasic-github-governance/templates/.github/workflows/ci-turborepo.yml"
 
 assert "detect-posture fixture soft-incomplete" \
-  "VERASIC_GOVERNANCE_POSTURE_FIXTURE=soft-incomplete bash .cursor/skills/verasic-github-governance/scripts/detect-posture.sh | grep -q '^posture: soft-incomplete'"
+  "out=\$(VERASIC_GOVERNANCE_POSTURE_FIXTURE=soft-incomplete bash .cursor/skills/verasic-github-governance/scripts/detect-posture.sh) && grep -q '^posture: soft-incomplete' <<<\"\$out\""
 
 assert "detect-posture fixture hard-eligible" \
-  "VERASIC_GOVERNANCE_POSTURE_FIXTURE=hard-eligible bash .cursor/skills/verasic-github-governance/scripts/detect-posture.sh | grep -q '^posture: hard-eligible'"
+  "out=\$(VERASIC_GOVERNANCE_POSTURE_FIXTURE=hard-eligible bash .cursor/skills/verasic-github-governance/scripts/detect-posture.sh) && grep -q '^posture: hard-eligible' <<<\"\$out\""
 
 assert "detect-posture fixture hard-eligible recommends OpenTofu" \
-  "VERASIC_GOVERNANCE_POSTURE_FIXTURE=hard-eligible bash .cursor/skills/verasic-github-governance/scripts/detect-posture.sh | grep -q 'posture_recommendation:'"
+  "out=\$(VERASIC_GOVERNANCE_POSTURE_FIXTURE=hard-eligible bash .cursor/skills/verasic-github-governance/scripts/detect-posture.sh) && grep -q 'posture_recommendation:' <<<\"\$out\""
 
 assert "detect-posture emits tier after bootstrap" \
-  "env -u GH_TOKEN -u GITHUB_TOKEN -u GH_REPO bash .cursor/skills/verasic-github-governance/scripts/detect-posture.sh | grep -q '^posture:'"
+  "out=\$(env -u GH_TOKEN -u GITHUB_TOKEN -u GH_REPO bash .cursor/skills/verasic-github-governance/scripts/detect-posture.sh) && grep -q '^posture:' <<<\"\$out\""
 
 assert "doctor includes posture after bootstrap" \
-  "out=\$(env -u GH_TOKEN -u GITHUB_TOKEN -u GH_REPO bash .cursor/skills/verasic-github-governance/scripts/doctor.sh 2>&1); echo \"\$out\" | grep -q '^doctor: posture:' || { echo \"DEBUG doctor out:\"; echo \"\$out\"; false; }"
+  "out=\$(env -u GH_TOKEN -u GITHUB_TOKEN -u GH_REPO bash .cursor/skills/verasic-github-governance/scripts/doctor.sh 2>&1); grep -q '^doctor: posture:' <<<\"\$out\" || { echo \"DEBUG doctor out:\"; echo \"\$out\"; false; }"
 
 echo "---"
 echo "regression: $pass passed, $fail failed"

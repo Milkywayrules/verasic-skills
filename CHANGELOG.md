@@ -11,6 +11,7 @@ Format: bundle tag → which skills changed. See [references/release-protocol.md
 ### Fixed
 
 - **verasic-github-governance** `0.2.3` — `hooks/pre-push` now checks the push destination instead of the source branch. Pushes to the default branch through a refspec (`other:main`, `HEAD:main`, `:main`) are blocked; pushing `main` to another branch is allowed. Bootstrapped repos keep their own copy of the hook, so refresh the copied pre-push hook after updating.
+- **verasic-github-governance** `0.2.4` — `skills/verasic-github-governance/scripts/test-regression.sh` no longer fails at random. Output checks capture the script output before matching it, instead of piping into `grep -q`, which could kill the script with SIGPIPE under `pipefail`. Test-only change; hooks and scripts behave as before.
 
 ## v0.2.6
 
