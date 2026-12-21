@@ -8,6 +8,12 @@ Format: bundle tag → which skills changed. See [references/release-protocol.md
 
 ## Unreleased
 
+_(none)_
+
+## v0.2.9
+
+**Bundle tag `v0.2.9`** — governance blocks default-branch pushes that lefthook used to skip, and the doctor fails when a clone is not protected; **`verasic-github-governance` `0.3.0`**, other manifest skills unchanged from **`v0.2.8`**.
+
 ### Fixed
 
 - **verasic-github-governance** `0.3.0` — pushes to the default branch got through in a normally wired repo. lefthook skips a pre-push *command* when it sees no changed files, for example when pushing from a clean `main` or deleting `main`. Governance now runs as a lefthook *script*, which lefthook always runs; `wire-hooks.sh` converts existing configs.
@@ -20,9 +26,22 @@ Format: bundle tag → which skills changed. See [references/release-protocol.md
 
 - **verasic-github-governance** — `doctor.sh` now exits `2` when pushes to the default branch are not blocked in the current clone; run `wire-hooks.sh` once per clone. `wire-hooks.sh` exits `3` when lefthook is missing or cannot install. The lefthook template sets `assert_lefthook_installed: true`.
 
-### Upgrade
+### Install
 
-Update the skills, then run `wire-hooks.sh` and `doctor.sh` in each bootstrapped repo, and commit the changed `lefthook.yml`, `.lefthook/pre-push/verasic-governance` and hook copy. If `doctor.sh` reports the pre-push copy differs, copy it from the skill first.
+```bash
+npx skills add Milkywayrules/verasic-skills@v0.2.9 --skill '*' -y
+bash .agents/skills/verasic-init/scripts/init.sh --yes --profile cursor-hybrid
+```
+
+### Upgrade an already bootstrapped repo
+
+After installing, run these from the repo root, then commit the changed `lefthook.yml`, `.lefthook/pre-push/verasic-governance` and hook copy. Run `wire-hooks.sh` once in every clone.
+
+```bash
+cp .agents/skills/verasic-github-governance/hooks/pre-push .github/verasic-governance/hooks/pre-push
+bash .agents/skills/verasic-github-governance/scripts/wire-hooks.sh
+bash .agents/skills/verasic-github-governance/scripts/doctor.sh
+```
 
 ## v0.2.8
 
