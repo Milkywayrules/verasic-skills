@@ -8,7 +8,9 @@ Format: bundle tag → which skills changed. See [references/release-protocol.md
 
 ## Unreleased
 
-_(none)_
+### Fixed
+
+- **verasic-github-governance** `0.3.1` — `wire-hooks.sh` keeps the comments and blank lines after the old `governance-pre-push` entry when it converts a config to the lefthook script form. `0.3.0` removed them. Blocking was not affected.
 
 ## v0.2.9
 
