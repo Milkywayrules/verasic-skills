@@ -66,20 +66,21 @@ yaml_insert() {
 }
 
 # Drop the command form used before 0.3.0, and `commands:` if nothing else is in it.
+# Comments and blank lines stay: the ones after the entry often belong to the next section.
 remove_old_pre_push_command() {
   local file="$1" tmp
   tmp="$(mktemp)"
   awk '
-    function flush() { if (held != "") { if (kept) printf "%s", held; held = "" } }
+    function flush() { if (head != "") { if (kept) print head; printf "%s", held; head = held = "" } }
     /^["\x27]?pre-push["\x27]?:/ { on = 1; print; next }
     on && /^[^[:space:]#]/ { flush(); on = 0 }
     !on { print; next }
-    /^  commands:[[:space:]]*$/ { flush(); held = $0 "\n"; kept = 0; next }
-    held != "" && /^  [^[:space:]#]/ { flush() }
+    /^  commands:[[:space:]]*(#.*)?$/ { flush(); head = $0; kept = 0; next }
+    head != "" && /^  [^[:space:]#]/ { flush() }
     /^    governance-pre-push:/ { drop = 1; next }
     drop && /^      / { next }
     { drop = 0 }
-    held != "" { held = held $0 "\n"; if ($0 ~ /^    [^[:space:]#]/) kept = 1; next }
+    head != "" { held = held $0 "\n"; if ($0 ~ /^    [^[:space:]#]/) kept = 1; next }
     { print }
     END { flush() }' "$file" >"$tmp"
   cat "$tmp" >"$file"

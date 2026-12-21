@@ -320,6 +320,36 @@ assert "wire-hooks is idempotent" "bash $SK/wire-hooks.sh >/dev/null 2>&1 && cmp
 EXTRA=$'    unit:\n      run: touch unit-ran\n' new_repo migrate2 main old_config
 assert "migration keeps other pre-push commands" "grep -q 'unit-ran' lefthook.yml && ! grep -q 'governance-pre-push' lefthook.yml && blocked origin :main"
 
+commented_config() {
+  cat > lefthook.yml <<'YML'
+# file header
+pre-commit:
+  commands:
+    lint:
+      run: "true"
+
+pre-push:
+  # above the commands
+  commands: # governance
+    # about the old entry
+    governance-pre-push:
+      run: bash .github/verasic-governance/hooks/pre-push {1}
+      use_stdin: true
+
+# about commit-msg
+#   second line
+
+commit-msg:
+  commands:
+    verasic:
+      run: "true"
+YML
+  cp lefthook.yml "$TMP/commented.yml"
+}
+new_repo commented main commented_config
+assert "migration removes only the old entry, not comments or blank lines" \
+  "[[ \"\$(diff '$TMP/commented.yml' lefthook.yml | grep '^<')\" == \$'<   commands: # governance\\n<     governance-pre-push:\\n<       run: bash .github/verasic-governance/hooks/pre-push {1}\\n<       use_stdin: true' ]] && blocked origin :main && doctor_says 0 'PASS'"
+
 custom_config() {
   printf 'pre-commit:\n  commands:\n    lint:\n      run: "true"\ncommit-msg:\n  commands:\n    commitlint:\n      run: "true"\n' > lefthook.yml
 }
