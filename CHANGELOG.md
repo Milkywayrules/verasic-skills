@@ -8,9 +8,24 @@ Format: bundle tag → which skills changed. See [references/release-protocol.md
 
 ## Unreleased
 
+_(none)_
+
+## v0.2.10
+
+**Bundle tag `v0.2.10`** — converting an old governance config keeps its comments; **`verasic-github-governance` `0.3.1`**, other manifest skills unchanged from **`v0.2.9`**.
+
 ### Fixed
 
 - **verasic-github-governance** `0.3.1` — `wire-hooks.sh` keeps the comments and blank lines after the old `governance-pre-push` entry when it converts a config to the lefthook script form. `0.3.0` removed them. Blocking was not affected.
+
+### Install
+
+```bash
+npx skills add Milkywayrules/verasic-skills@v0.2.10 --skill '*' -y
+bash .agents/skills/verasic-init/scripts/init.sh --yes --profile cursor-hybrid
+```
+
+Repos already converted with `v0.2.9` need no change. For older repos, follow the upgrade steps under `v0.2.9`.
 
 ## v0.2.9
 
