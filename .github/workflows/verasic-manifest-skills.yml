@@ -36,5 +36,7 @@ jobs:
           - verasic-github-cli-init
     steps:
       - uses: actions/checkout@v4
+      - name: lefthook (governance tests push through real hooks)
+        run: npm install --global lefthook@2.1.10
       - name: ${{ matrix.skill }} regression
         run: bash skills/${{ matrix.skill }}/scripts/test-regression.sh
