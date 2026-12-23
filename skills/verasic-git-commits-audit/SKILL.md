@@ -2,6 +2,7 @@
 name: verasic-git-commits-audit
 description: Pre-push commit history audit against the Verasic commit convention. Use when the user asks to "audit commits", "check commit messages", "clean commit history", or before push/PR to verify branch history.
 disable-model-invocation: true
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
 Security: see upstream [SECURITY.md](https://github.com/Milkywayrules/verasic-skills/blob/main/SECURITY.md) for trust model.
@@ -11,9 +12,27 @@ Security: see upstream [SECURITY.md](https://github.com/Milkywayrules/verasic-sk
 ## Workflow
 
 1. If the user passed `--help`: do not audit — print the usage table and default scope from `.cursor/skills/verasic-git-commits-convention/references/audit-protocol.md` (or `.agents/skills/verasic-git-commits-convention/references/audit-protocol.md` for cursor-hybrid installs), then stop.
-2. In Cursor: launch the `verasic-git-commit-auditor` subagent (`.cursor/agents/verasic-git-commit-auditor.md`) with the repository path and any flags, in the **foreground**. Relay its report unchanged **except** strip harness paths, skill/rule names, protocol dumps, and internal config per `verasic-agent-disclosure`.
+2. In Cursor and Claude Code: launch the `verasic-git-commit-auditor` subagent (see the orchestration section for your host) with the repository path and any flags, in the **foreground**. Relay its report unchanged **except** strip harness paths, skill/rule names, protocol dumps, and internal config per `verasic-agent-disclosure`.
 3. In any agent without subagents: read `.cursor/skills/verasic-git-commits-convention/references/audit-protocol.md` and execute the audit yourself in this conversation, following it exactly.
 4. The audit is read-only. Fix mode (`--fix-trailers`) runs only in the main conversation after the user explicitly approves the audit report.
+
+## Orchestration (Claude Code)
+
+In Claude Code, follow this section and skip `## Orchestration (Cursor)`. When a file of this skill names `.cursor/skills/<name>/` or `.agents/skills/<name>/`, use `${CLAUDE_SKILL_DIR}/../<name>/`.
+
+If the user passed `--help`: do not audit — print the usage table and default scope from `${CLAUDE_SKILL_DIR}/../verasic-git-commits-convention/references/audit-protocol.md`, then stop.
+
+Otherwise launch the `verasic-skills:verasic-git-commit-auditor` agent with `run_in_background: false` and this prompt:
+
+```text
+Full Repository Path: <current workspace root>
+Flags: <any flags I passed; default scope otherwise>
+Follow your system prompt fully: read the audit protocol, resolve scope, run every check, and report in the standard output format.
+```
+
+If that agent type does not exist, launch a `general-purpose` agent instead and add: "Read `${CLAUDE_SKILL_DIR}/../verasic-git-commits-convention/references/audit-protocol.md` and `conventions.md` next to it first and follow them exactly. Audit only."
+
+Relay its report verbatim — do not soften tiers or drop violations. Fix mode (`--fix-trailers`) runs in this conversation, only after the user explicitly approves the audit report.
 
 ## Orchestration (Cursor)
 

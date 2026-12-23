@@ -45,7 +45,30 @@ curl -fsSL https://raw.githubusercontent.com/Milkywayrules/verasic-skills/main/s
 
 Re-run the same command anytime to update (it overwrites shipped files; extra files you added survive).
 
-**Any agent (skills only — Claude Code, Codex, etc.):**
+**Claude Code (plugin: skills + subagents)** — run this inside Claude Code 2.1.275 or later:
+
+```text
+/plugin install verasic-skills --marketplace Milkywayrules/verasic-skills
+```
+
+From your shell, or on an older version:
+
+```bash
+claude plugin marketplace add Milkywayrules/verasic-skills
+claude plugin install verasic-skills@verasic
+```
+
+Then open your project and run `/verasic-init`. It shows a plan, and after you confirm it writes the always-on rules to `.claude/rules/` and installs the commit hook. Restart Claude Code once so the rules load. To update, run `claude plugin update verasic-skills@verasic` and `/verasic-init` again.
+
+If Claude Code asks to read the plugin's own files, for example after you answer a question from `/verasic-deep-research`, allow them for good with this rule in your Claude Code user settings (the settings.json file in your home .claude folder):
+
+```json
+{ "permissions": { "allow": ["Read(~/.claude/plugins/cache/verasic/**)"] } }
+```
+
+What differs from Cursor: `/verasic-fusion` can only use Claude models (`opus`, `sonnet`, `haiku`, `fable`). Full slash names are `/verasic-skills:verasic-…`; the short form works unless another command has that name. Install either the plugin or the `npx skills` copy for Claude Code, not both.
+
+**Any other agent (skills only — Codex, Kiro, etc.):**
 
 ```bash
 npx skills add Milkywayrules/verasic-skills
@@ -69,12 +92,12 @@ cp -r /tmp/verasic-skills/cursor/rules/.    .cursor/rules/
 
 Skills-first v0.2.0: orchestration is in each skill's `SKILL.md`; there is no `cursor/commands/` directory.
 
-**Then set up the repo (all install paths):** run `/verasic-init` in Cursor — it shows a **plan first** (profile, checklist, usage), then apply with `--yes` after you confirm. Or directly:
+**Then set up the repo (all install paths):** run `/verasic-init` in Cursor or Claude Code — it shows a **plan first** (profile, checklist, usage), then apply with `--yes` after you confirm. Or directly:
 
 ```bash
 bash .cursor/skills/verasic-init/scripts/init.sh              # plan only (default)
 bash .cursor/skills/verasic-init/scripts/init.sh --yes --profile cursor   # apply
-bash .cursor/skills/verasic-init/scripts/init.sh --yes --profile agent    # skills.sh / Claude Code / Codex / Kiro / …
+bash .cursor/skills/verasic-init/scripts/init.sh --yes --profile agent    # skills.sh / Codex / Kiro / …
 bash .cursor/skills/verasic-init/scripts/init.sh --yes --profile cursor-hybrid  # npx skills + Cursor UX
 ```
 
@@ -178,6 +201,7 @@ verasic-skills/
 │   ├── check-versions.sh
 │   ├── check-references.sh
 │   ├── check-cursor-ux-manifest.sh
+│   ├── check-claude-plugin.sh
 │   ├── check-bundle-pins.sh
 │   ├── check-manifest-claims.sh
 │   ├── check-etc-subagents.sh
@@ -199,10 +223,13 @@ verasic-skills/
 │   └── cursor/agents/                # standalone model-pinned subagents (maintainer; not product)
 ├── setup.sh
 ├── .github/workflows/                # path-filtered per skill
-├── skills/                           # ← the units npx installs (11 skills, all 0.2.0)
-└── cursor/                           # 4 agents + 4 rules (no commands/)
-    ├── agents/
-    └── rules/
+├── skills/                           # ← the units npx installs (11 skills; versions in versions.lock)
+├── cursor/                           # 4 agents + 4 rules (no commands/)
+│   ├── agents/
+│   └── rules/
+├── .claude-plugin/                   # Claude Code plugin + marketplace manifests
+├── claude/                           # Claude Code agents + rules
+└── hooks/                            # Claude Code session hook
 ```
 
 See [references/verasic-cursor-map.md](references/verasic-cursor-map.md) for the full skill list and slash table.

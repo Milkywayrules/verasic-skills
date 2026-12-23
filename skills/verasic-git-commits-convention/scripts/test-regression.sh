@@ -163,6 +163,61 @@ else
   fail=$((fail + 1))
 fi
 
+
+msgfile="$TMP/claude-session.msg"
+printf '%s\n' 'feat: add widget' '' 'keeps reports in sync.' '' 'Co-Authored-By: Claude <noreply@anthropic.com>' 'Claude-Session: https://claude.ai/code/x' > "$msgfile"
+assert "Claude Code trailers stripped, body kept" \
+  "run_hook '$msgfile' && ! grep -qiE 'claude' '$msgfile' && grep -q 'keeps reports in sync' '$msgfile'"
+
+# --- wire-hook.sh from outside the repo (plugin install): copy, never link ---
+WIRE="$SKILL_ROOT/scripts/wire-hook.sh"
+VENDORED=".github/verasic-governance/hooks/commit-msg"
+plugin_repo() {
+  mkdir -p "$TMP/$1"
+  cd "$TMP/$1"
+  git init -q -b main
+  git config user.email t@t
+  git config user.name t
+}
+try_commit() { git commit -q --allow-empty -m "$1" 2>/dev/null; }
+
+plugin_repo plain
+out="$(bash "$WIRE")"
+assert "plugin: hook copied into .git/hooks" "cmp -s '$HOOK' .git/hooks/commit-msg && test -x .git/hooks/commit-msg"
+assert "plugin: core.hooksPath untouched" "test -z \"\$(git config --local core.hooksPath)\""
+assert "plugin: bad subject blocked by git" "! try_commit 'Added stuff.'"
+assert "plugin: trailer stripped by git" \
+  "try_commit \$'feat: add x\n\nCo-Authored-By: Claude <noreply@anthropic.com>' && ! git log -1 --format=%B | grep -qi co-authored"
+echo '# old copy' >> .git/hooks/commit-msg
+assert "plugin: re-run refreshes an old copy" "bash '$WIRE' >/dev/null && cmp -s '$HOOK' .git/hooks/commit-msg"
+
+plugin_repo foreign
+printf '#!/bin/sh\nexit 0\n' > .git/hooks/commit-msg
+chmod +x .git/hooks/commit-msg
+rc=0; out="$(bash "$WIRE")" || rc=$?
+assert "plugin: foreign commit-msg kept, exit 3" "test $rc -eq 3 && test \"\$(wc -l < .git/hooks/commit-msg)\" -eq 2"
+assert "plugin: chain advice names the repo copy, not the plugin folder" \
+  "test -f $VENDORED && grep -qF '$VENDORED' <<<\"\$out\" && ! grep -qF '$SKILL_ROOT' <<<\"\$out\""
+
+plugin_repo otherhook
+printf '#!/bin/sh\nexit 0\n' > .git/hooks/pre-commit
+chmod +x .git/hooks/pre-commit
+assert "plugin: an unrelated hook does not block wiring" "bash '$WIRE' >/dev/null && test -x .git/hooks/commit-msg"
+
+plugin_repo hookspath
+mkdir -p .husky
+git config core.hooksPath .husky
+rc=0; out="$(bash "$WIRE")" || rc=$?
+assert "plugin: foreign core.hooksPath kept, exit 3" "test $rc -eq 3 && test \"\$(git config core.hooksPath)\" = .husky"
+
+plugin_repo lefthook
+printf 'pre-commit:\n  commands:\n    lint:\n      run: "true"\n' > lefthook.yml
+rc=0; out="$(bash "$WIRE")" || rc=$?
+assert "plugin: lefthook snippet names the repo copy, exit 3" "test $rc -eq 3 && grep -qF 'bash \"$VENDORED\" {1}' <<<\"\$out\""
+printf 'commit-msg:\n  commands:\n    verasic:\n      run: bash "%s" {1}\n' "$VENDORED" >> lefthook.yml
+assert "plugin: lefthook with the snippet counts as wired" "bash '$WIRE' >/dev/null"
+cd "$SKILL_ROOT"
+
 echo "---"
 echo "regression: $pass passed, $fail failed"
 [[ "$fail" -eq 0 ]]

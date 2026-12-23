@@ -25,5 +25,16 @@ jobs:
         run: bash scripts/check-versions.sh
       - name: version regression
         run: bash scripts/test-versions-regression.sh
+      - name: claude plugin gate
+        run: bash scripts/check-claude-plugin.sh
       - name: internal reference check
         run: bash scripts/check-references.sh
+
+  claude-plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Claude Code CLI (validation only, needs no login)
+        run: npm install --global @anthropic-ai/claude-code@2.1.357
+      - name: validate manifests, agents, hook and skill frontmatter
+        run: claude plugin validate .

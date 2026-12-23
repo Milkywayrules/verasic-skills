@@ -8,10 +8,11 @@ Pass `--yes` (and usually `--profile …`) to apply repo wiring and optional Cur
 | Profile | Who | Skills root (wiring) | Cursor UX on `--yes` |
 | ------- | --- | -------------------- | -------------------- |
 | `cursor` | Cursor via `setup.sh` or skills under `.cursor/skills/` | `.cursor/skills/` | Fetches scoped `cursor/` UX from upstream (see effective scope) |
-| `agent` | skills.sh, Claude Code, Codex, Kiro, Windsurf, or any agent using `*/skills/` | `.agents/skills/` (else first discovered root) | none |
+| `claude` | Claude Code with the verasic-skills plugin | the plugin itself | none; writes scoped rules to `.claude/rules/` |
+| `agent` | skills.sh, Codex, Claude Code without the plugin, Kiro, Windsurf, or any agent using `*/skills/` | `.agents/skills/` (else first discovered root) | none |
 | `cursor-hybrid` | Cursor editor + `npx skills add` (skills in `.agents/skills/`) | `.agents/skills/` | same scoped upstream fetch as `cursor` |
 
-Aliases: `--cursor`, `--agent`, `--cursor-hybrid`.
+Aliases: `--cursor`, `--claude`, `--agent`, `--cursor-hybrid`.
 
 `--profile auto` (default) detects from the repo layout and prints the recommendation in the plan.
 
@@ -29,6 +30,15 @@ bash .cursor/skills/verasic-init/scripts/init.sh --yes --profile cursor-hybrid -
 ```
 
 `--list` remains a pure integrity/install inspect (no profile plan, no mutations).
+
+## Claude Code plugin (claude)
+
+Works only when `init.sh` runs from the installed plugin, which is what `/verasic-init` does there. `auto` picks it when the repo has no `verasic-init` of its own.
+
+- **Skills and subagents** come with the plugin. Nothing is copied into the repo, and effective scope defaults to every skill in the plugin.
+- **Rules:** plugins cannot ship always-on rules, so init writes the commit, GitHub CLI, governance and disclosure rules to `.claude/rules/`. Commit them. They load in the next session.
+- **Scripts in rules** are called through `$VERASIC_SKILLS_ROOT`, which the plugin sets in every session. The plugin folder itself changes on each update.
+- **commit-msg hook:** copied into the repo, never linked to the plugin folder. Re-run init after a plugin update to refresh the rules and the hook.
 
 ## Upstream fetch (cursor / cursor-hybrid)
 
@@ -78,6 +88,11 @@ When you cherry-pick with `--skills` or install a subset via skills.sh, the init
 - Same skills-first slash list and rules/subagents as `cursor`
 - Skills live under `.agents/skills/` — SKILL.md and spawn blocks reference `.agents/skills/` paths
 - Wiring (hooks, `.envrc`, credentials) uses `.agents/skills/`
+
+### claude
+
+- Same slash list as `cursor`; the full names are `/verasic-skills:verasic-…`
+- Always-on rules under `.claude/rules/`; subagents are `verasic-skills:verasic-…`
 
 ### agent
 

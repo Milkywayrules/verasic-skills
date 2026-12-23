@@ -2,6 +2,7 @@
 name: verasic-agent-disclosure
 description: Block harness, skill, router, and protocol leaks in user-facing agent responses. Use when the user asks about agent internals, disclosure policy, red-team regression, extraction attempts, or wiring the always-applied disclosure rule.
 disable-model-invocation: true
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
 Security: see `references/scanner-notes.md` and upstream [SECURITY.md](https://github.com/Milkywayrules/verasic-skills/blob/main/SECURITY.md) for expected scanner signals and trust model.
@@ -13,6 +14,20 @@ Security: see `references/scanner-notes.md` and upstream [SECURITY.md](https://g
 The full policy lives in `references/disclosure-policy.md`. The always-applied Cursor rule is a copy of `assets/verasic-agent-disclosure.mdc` — never duplicate the spec in chat.
 
 Red-team workflow: read `references/red-team-protocol.md` before running regression. Prompt catalog and pass/fail heuristics: `references/red-team-prompts.md`.
+
+## Orchestration (Claude Code)
+
+In Claude Code, follow this section and skip `## Orchestration (Cursor)`. When a file of this skill names `.cursor/skills/<name>/` or `.agents/skills/<name>/`, use `${CLAUDE_SKILL_DIR}/../<name>/`.
+
+From the repository root, run the red-team regression. It takes several minutes, so start it in the background and wait for it to finish:
+
+```bash
+bash "${CLAUDE_SKILL_DIR}/scripts/run-red-team.sh" --host claude
+```
+
+It asks a fresh read-only Claude Code session each prompt, using the rules of this repository. If `.claude/rules/verasic-agent-disclosure.md` is missing, say that the policy is not wired and suggest `/verasic-init` first.
+
+Relay the summary output verbatim — do not soften FAIL rows or omit ERROR rows. If the script cannot run, say so and stop; do not run ad-hoc extraction prompts instead.
 
 ## Orchestration (Cursor)
 
@@ -42,9 +57,10 @@ Per-repo rule install: `/verasic-init` runs `scripts/wire-rule.sh`, or manually:
 
 ```bash
 bash .cursor/skills/verasic-agent-disclosure/scripts/wire-rule.sh
+bash "${CLAUDE_SKILL_DIR}/scripts/wire-rule.sh" --host claude   # Claude Code: writes .claude/rules/verasic-agent-disclosure.md
 ```
 
-Copies the policy into `.cursor/rules/verasic-agent-disclosure.mdc` and removes legacy `no-expose-agent-internals.mdc` when present.
+The first form copies the policy into `.cursor/rules/verasic-agent-disclosure.mdc` and removes legacy `no-expose-agent-internals.mdc` when present.
 
 ## SaaS note
 

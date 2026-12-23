@@ -13,6 +13,7 @@
 #           run: bash .cursor/skills/verasic-git-commits-convention/hooks/commit-msg {1}
 #   raw git (repo without a hook manager):
 #     git config core.hooksPath .cursor/skills/verasic-git-commits-convention/hooks
+#   claude code plugin: scripts/wire-hook.sh copies this file into the repo
 set -u
 
 MSG_FILE="${1:?usage: commit-msg <message-file>}"
@@ -20,7 +21,7 @@ MSG_FILE="${1:?usage: commit-msg <message-file>}"
 # --- auto-strip attribution lines (near-zero false-positive forms only) ---
 # line-anchored trailer/link forms; prose like "generated with openapi codegen"
 # is untouched because it lacks the trailer colon / markdown-link bracket.
-strip_pattern='^co-authored-by:|^generated-with:|^generated with \[|^🤖|^(signed-off-by|reviewed-by):.*(\bai\b|copilot|chatgpt|gemini|\bgpt\b|noreply@anthropic\.com|cursoragent@cursor\.com|claude code)'
+strip_pattern='^co-authored-by:|^claude-session:|^generated-with:|^generated with \[|^🤖|^(signed-off-by|reviewed-by):.*(\bai\b|copilot|chatgpt|gemini|\bgpt\b|noreply@anthropic\.com|cursoragent@cursor\.com|claude code)'
 stripped=0
 if grep -qiE "$strip_pattern" "$MSG_FILE"; then
   tmp="$(mktemp)"
@@ -87,7 +88,7 @@ if printf '%s\n' "$clean" | grep -qiE "files changed:|as requested|per user|i've
 fi
 
 if [ "$failed" -eq 1 ]; then
-  echo "  spec: .cursor/skills/verasic-git-commits-convention/references/conventions.md" >&2
+  echo "  spec: references/conventions.md in the verasic-git-commits-convention skill" >&2
   exit 1
 fi
 exit 0

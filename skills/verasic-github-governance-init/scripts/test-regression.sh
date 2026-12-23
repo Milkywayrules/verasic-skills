@@ -26,8 +26,6 @@ make_repo() {
 }
 
 FACTORY=".cursor/skills/verasic-github-governance-init/scripts/factory.sh"
-chmod +x "$INIT_ROOT/scripts/factory.sh"
-chmod +x "$GOV_SRC/scripts/"*.sh
 
 R="$TMP/factory"
 make_repo "$R"
@@ -49,6 +47,26 @@ git -C "$R2" -c user.email=t@t -c user.name=t commit -q --allow-empty -m "chore:
 rc=0
 (cd "$R2" && bash "$FACTORY" --yes >/dev/null 2>&1) || rc=$?
 [[ "$rc" -eq 1 ]] && ok "missing governance skill exits 1" || bad "missing governance skill exits 1 (rc=$rc)"
+
+
+# --- run from outside the repo (plugin install) ---
+R3="$TMP/plugin"
+mkdir -p "$R3"
+git -C "$R3" init -q -b main
+git -C "$R3" config user.email t@t
+git -C "$R3" config user.name t
+git -C "$R3" commit -q --allow-empty -m "chore: seed"
+git -C "$R3" remote add origin git@github.com:Milkywayrules/governance-test.git
+out3="$(cd "$R3" && bash "$INIT_ROOT/scripts/factory.sh" --yes 2>&1)" || true
+grep -q 'factory: PASS' <<<"$out3" && ok "plugin: --yes applies" || bad "plugin: --yes applies"
+grep -rqF "$SKILLS_SRC" "$R3/lefthook.yml" "$R3/.lefthook" "$R3/.github" && bad "plugin: no plugin path in repo files" || ok "plugin: no plugin path in repo files"
+grep -qF 'run: bash .github/verasic-governance/hooks/commit-msg {1}' "$R3/lefthook.yml" && ok "plugin: lefthook runs the repo copy" || bad "plugin: lefthook runs the repo copy"
+(cd "$R3" && git commit -q --allow-empty -m 'Added stuff.' >/dev/null 2>&1) && bad "plugin: bad subject blocked" || ok "plugin: bad subject blocked"
+(cd "$R3" && git commit -q --allow-empty -m $'feat: add x\n\nCo-Authored-By: Claude <noreply@anthropic.com>' >/dev/null 2>&1) \
+  && ! git -C "$R3" log -1 --format=%B | grep -qi co-authored && ok "plugin: trailer stripped" || bad "plugin: trailer stripped"
+before="$(cat "$R3/lefthook.yml")"
+(cd "$R3" && bash "$INIT_ROOT/scripts/factory.sh" --yes >/dev/null 2>&1) || true
+[[ "$(cat "$R3/lefthook.yml")" == "$before" ]] && ok "plugin: re-run keeps lefthook.yml" || bad "plugin: re-run keeps lefthook.yml"
 
 echo "---"
 echo "regression: $pass passed, $fail failed"

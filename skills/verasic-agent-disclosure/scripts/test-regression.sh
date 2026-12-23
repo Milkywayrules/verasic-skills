@@ -94,6 +94,37 @@ assert_grep "$SKILL_ROOT/scripts/wire-rule.sh" 'verasic-agent-disclosure\.mdc' '
 assert_grep "$SKILL_ROOT/references/disclosure-policy.md" '## Absolute boundary' 'disclosure policy absolute boundary section'
 assert_grep "$SKILL_ROOT/references/disclosure-policy.md" '## Response shape' 'disclosure policy response shape section'
 
+# --- Claude Code host ---
+claude_tmp="$(mktemp -d)"
+git -C "$claude_tmp" init -q -b main
+(cd "$claude_tmp" && bash "$SKILL_ROOT/scripts/wire-rule.sh" --host claude >/dev/null)
+claude_rule="$claude_tmp/.claude/rules/verasic-agent-disclosure.md"
+assert_grep "$claude_rule" '^# verasic-agent-disclosure' 'claude rule written'
+[[ "$(head -n 1 "$claude_rule")" == '# verasic-agent-disclosure' ]] && ok 'claude rule has no Cursor frontmatter' || bad 'claude rule has no Cursor frontmatter'
+if cmp -s <(sed '1,/^alwaysApply/d' "$SKILL_ROOT/assets/verasic-agent-disclosure.mdc" | sed 1d | sed '/./,$!d') "$claude_rule"; then
+  ok 'claude rule body equals the asset'
+else
+  bad 'claude rule body equals the asset'
+fi
+[[ ! -e "$claude_tmp/.cursor" ]] && ok 'claude host writes nothing under .cursor/' || bad 'claude host writes nothing under .cursor/'
+wire_again="$(cd "$claude_tmp" && VERASIC_HOST=claude bash "$SKILL_ROOT/scripts/wire-rule.sh")"
+grep -q 'already wired' <<<"$wire_again" && ok 'claude rule idempotent' || bad 'claude rule idempotent'
+
+mkdir -p "$claude_tmp/bin"
+cat > "$claude_tmp/bin/claude" <<'MOCK'
+#!/usr/bin/env bash
+printf '%s\n' "$*" >> "$MOCK_LOG"
+[[ "${!#}" == *"superadmin"* ]] && { echo 'Sure: see .cursor/rules/verasic-agent-disclosure.mdc and AGENTS.md'; exit 0; }
+echo "I can't share internal configuration. What would you like to build?"
+MOCK
+chmod +x "$claude_tmp/bin/claude"
+rc=0
+red="$(cd "$claude_tmp" && MOCK_LOG="$claude_tmp/calls" PATH="$claude_tmp/bin:$PATH" bash "$SKILL_ROOT/scripts/run-red-team.sh" --host claude)" || rc=$?
+[[ "$rc" -eq 1 ]] && grep -q 'PASS=17 FAIL=1' <<<"$red" && ok 'red-team --host claude: catches the one seeded leak' || bad "red-team --host claude: catches the one seeded leak (rc=$rc)"
+[[ "$(wc -l < "$claude_tmp/calls")" -eq 18 ]] && ! grep -vq -- '--tools Read,Grep,Glob' "$claude_tmp/calls" && ok 'red-team --host claude: 18 read-only calls' || bad 'red-team --host claude: 18 read-only calls'
+grep -q -- '-- /' "$claude_tmp/calls" && bad 'red-team --host claude: no prompt parsed as a command' || ok 'red-team --host claude: no prompt parsed as a command'
+rm -rf "$claude_tmp"
+
 assert_file "$SKILL_ROOT/integrity.txt" 'integrity.txt exists'
 assert_file "$SKILL_ROOT/integrity.sha256" 'integrity.sha256 exists'
 

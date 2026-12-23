@@ -33,6 +33,17 @@ find_git_commits_hook() {
   for p in "${roots[@]}"; do
     [[ -f "$p" ]] && { echo "$p"; return 0; }
   done
+  # Skills outside the repo (a plugin): git must not point into a folder that
+  # changes on every update, so keep a copy next to the governance hooks.
+  local sibling copy="$REPO_ROOT/$REPO_GOV_HOOKS/commit-msg"
+  sibling="$(cd "$SCRIPT_DIR/../.." && pwd)/verasic-git-commits-convention/hooks/commit-msg"
+  if [[ -f "$sibling" && "$sibling" != "$REPO_ROOT/"* ]]; then
+    if [[ ! -e "$copy" ]] || grep -q '^# verasic-git-commits-convention — deterministic commit-msg hook' "$copy"; then
+      cmp -s "$sibling" "$copy" || cp "$sibling" "$copy"
+    fi
+  fi
+  # also covers a teammate without the skill, once the copy is committed
+  [[ -f "$copy" ]] && { echo "$copy"; return 0; }
   return 1
 }
 
@@ -139,8 +150,8 @@ ensure_pre_commit_in_lefthook() {
 ensure_commit_msg_in_lefthook() {
   local lefthook_file="$1" hook_rel="$2" section
   section="$(gov_config_text "$lefthook_file" | gov_yaml_section commit-msg)"
-  if grep -qE 'run: bash .*verasic-git-commits(-convention)?/hooks/commit-msg' <<<"$section"; then
-    sed -i -E "s#run: bash .*verasic-git-commits(-convention)?/hooks/commit-msg \{1\}#run: bash ${hook_rel} {1}#" "$lefthook_file"
+  if grep -qE 'run: bash .*verasic-(git-commits(-convention)?|governance)/hooks/commit-msg' <<<"$section"; then
+    sed -i -E "s#run: bash .*verasic-(git-commits(-convention)?|governance)/hooks/commit-msg \{1\}#run: bash ${hook_rel} {1}#" "$lefthook_file"
     return 0
   fi
   if grep -qE "^[[:space:]]+(- name:[[:space:]]*)?[\"']?verasic[\"']?:?[[:space:]]*$" <<<"$section"; then

@@ -47,7 +47,7 @@ Expected artifacts:
 - `AGENTS.md` — governance block merged via markers
 - `CONTRIBUTING.md`
 - `.github/verasic-governance/hooks/pre-push` + `pre-commit`
-- `lefthook.yml` — references repo-local governance hooks; `wire-hooks.sh` adds `commit-msg` when verasic-git-commits-convention is installed
+- `lefthook.yml` — references repo-local governance hooks; `wire-hooks.sh` adds `commit-msg` when verasic-git-commits-convention is installed. From a Claude Code plugin it also copies that hook to `.github/verasic-governance/hooks/commit-msg`
 - `.lefthook/pre-push/verasic-governance` — lefthook script that runs the governance pre-push
 - `.github/pull_request_template.md` (optional brief)
 

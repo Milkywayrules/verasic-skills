@@ -8,7 +8,7 @@ Single source of truth for how init plans and wires installed Verasic skills int
 - **Effective scope** threads through profile checklist, UX fetch, usage, versions, and skill-root listing. With `--skills a,b`, scope is exactly those skills; without `--skills`, scope is manifest skills physically installed in the repo. The report always includes a **scope** section (effective list + source).
 - `manifest.txt` is the registry: `skill-name|wire-script|verify-script|description` per line, `#` comments allowed. Wire script paths are relative to the skill's own directory; `-` means skill-only (no repo wiring). Verify script `-` means no manifest verify step; init runs it only with `--verify`.
 - Legacy three-field lines (`skill-name|wire-script|description`) remain valid — the third field is treated as description with no verify script.
-- Init discovers **repo-local** skills roots under the git root (`.agents/skills`, `.cursor/skills`, and `skills/` under other hidden agent folders). It **never** wires skills from outside the repository — even when init is invoked from an external install path.
+- Init discovers **repo-local** skills roots under the git root (`.agents/skills`, `.cursor/skills`, and `skills/` under other hidden agent folders). It **never** wires skills from outside the repository — even when init is invoked from an external install path. The one exception is the `claude` profile, which wires from the installed Claude Code plugin.
 - Each skill ships `integrity.txt` listing required relative paths and `integrity.sha256` with expected hashes for those files (excluding `integrity.sha256` itself).
 - Init runs `check_integrity` before wiring and again after wire scripts when applicable. By default, `check_hash_integrity` compares live hashes against `integrity.sha256` and reports `modified:` paths (detect only — no auto-restore). Pass `--no-strict-integrity` for presence-only checks (skip hash comparison).
 - Each skill ships a semver `VERSION` file (one line, like `.nvmrc`). The report always includes a **versions** section with local versions; `--check-updates` fetches upstream `VERSION` files read-only.
@@ -23,17 +23,18 @@ Profiles select the skills root and optional Cursor UX install. Spec: `reference
 | Profile | `--yes` installs | Skills root for wiring |
 | ------- | ---------------- | ---------------------- |
 | `cursor` | `.cursor/{rules,agents}/` fetched from upstream `cursor/` at **`main`** (or `VERASIC_INIT_BUNDLE_TAG` / `VERASIC_INIT_REMOTE_REPO_BASE`), filtered to effective scope | `.cursor/skills/` |
-| `agent` | nothing (skills.sh, Claude Code, Codex, Kiro, …) | `.agents/skills/` |
+| `claude` | `.claude/rules/` copied from the plugin, filtered to effective scope | the Claude Code plugin |
+| `agent` | nothing (skills.sh, Codex, Kiro, …) | `.agents/skills/` |
 | `cursor-hybrid` | same scoped Cursor UX fetch as `cursor` | `.agents/skills/` |
 
-Flags: `--profile …`, aliases `--cursor`, `--agent`, `--cursor-hybrid`; default `--profile auto` detects from repo layout.
+Flags: `--profile …`, aliases `--cursor`, `--claude`, `--agent`, `--cursor-hybrid`; default `--profile auto` detects from repo layout.
 
 Fetch failure for `cursor` / `cursor-hybrid` adds a `cursor-ux` **FAILED** row, prints URLs in **profile actions**, tallies in **failed**, and init exits **1** (repo wiring may still have run).
 
 ## Skills root selection
 
 1. Discover all repo-local skills directories.
-2. Require a repo-local `verasic-init/scripts/init.sh`. If none exists, exit 1 — do not fall back to the external invoker's skills tree.
+2. Require a repo-local `verasic-init/scripts/init.sh`. If none exists, exit 1 — do not fall back to the external invoker's skills tree. Exception: with profile `claude`, or `auto` and no repo-local init, a Claude Code plugin install is the wiring root. Init exports `VERASIC_HOST=claude` for the wire scripts.
 3. Select the wiring root (after profile resolution):
    - prefer the root that contains the **invoked** `verasic-init` when that root is repo-local;
    - otherwise tie-break per profile (see `references/install-profiles.md`).
@@ -87,9 +88,9 @@ If any manifest verify script fails, init reports `verify: failed` in actions, t
 | `verasic-github-cli-init`  | `scripts/bootstrap.sh` | `scripts/check-gh.sh`  | `.envrc`, `.env.example` GH block, `.gitignore`, credential template; optional bootstrap verify on token; manifest verify with `--verify`            |
 | `verasic-github-governance` | `scripts/wire-hooks.sh` | `scripts/doctor.sh` | lefthook or `core.hooksPath` hook wiring; manifest verify with `--verify` runs doctor |
 | `verasic-github-governance-init` | — | — | skill-only factory orchestrator — run `factory.sh --yes` explicitly after plan review |
-| `verasic-git-commits-convention` | `scripts/wire-hook.sh` | —                      | sets `core.hooksPath` to the skill's hooks dir; prints a lefthook snippet or chaining instructions instead of clobbering existing hook setups (exit 3) |
+| `verasic-git-commits-convention` | `scripts/wire-hook.sh` | —                      | sets `core.hooksPath` to the skill's hooks dir; prints a lefthook snippet or chaining instructions instead of clobbering existing hook setups (exit 3). From a plugin: copies the hook into the repo instead |
 | `verasic-git-commits-audit` | — | — | skill-only; commit history audit via `verasic-git-commit-auditor` subagent |
-| `verasic-agent-disclosure` | `scripts/wire-rule.sh` | — | copies disclosure rule asset into `.cursor/rules/`; removes legacy rule filename when present |
+| `verasic-agent-disclosure` | `scripts/wire-rule.sh` | — | copies disclosure rule asset into `.cursor/rules/`, or `.claude/rules/` for the `claude` profile; removes legacy rule filename when present |
 | `verasic-bugbot`      | —                      | —                      | skill-only; Cursor UX via init fetch (`verasic-bugbot-reviewer`, `/verasic-bugbot`)                                                                       |
 | `verasic-secbot` | —                  | —                      | skill-only; Cursor UX via init fetch (`verasic-secbot-reviewer`, `/verasic-secbot`)                                                         |
 | `verasic-fusion`      | —                      | —                      | skill-only; multi-model fusion orchestration                                                                                                           |
@@ -110,7 +111,7 @@ If any manifest verify script fails, init reports `verify: failed` in actions, t
 | `not installed` | in manifest but not present in any repo-local root                      |
 | `not selected`  | excluded by `--skills`                                                  |
 | `unknown`       | requested via `--skills` but not in the manifest                        |
-| `FAILED`        | wiring script errored, or `cursor-ux` upstream fetch failed — init exits 1 |
+| `FAILED`        | wiring script errored, `cursor-ux` upstream fetch failed, or `claude-rules` could not be written — init exits 1 |
 
 ## Report contract
 
@@ -140,7 +141,8 @@ Errors before the report (not a git repo, no repo-local verasic-init, broken man
 ## Failure behavior
 
 - Not a git repo → exit 1 before any changes.
-- No repo-local `verasic-init` → exit 1 (external invoker does not substitute).
+- No repo-local `verasic-init` → exit 1 (external invoker does not substitute, except the Claude Code plugin).
+- `--profile claude` outside the plugin → exit 1.
 - Unknown CLI argument or empty `--skills` → usage + exit 2.
 - `--skills` selection where every name is unknown → report + exit 2.
 - Any `FAILED` or `broken install` row → init exit 1.

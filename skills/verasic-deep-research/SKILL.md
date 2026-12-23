@@ -2,6 +2,7 @@
 name: verasic-deep-research
 description: Verified deep research with source ledger and confidence scoring. Use when the user asks to "deep research", "verify sources", "research with citations", runs /verasic-deep-research, wants ledger-backed claims, confidence scores, drill-down on weak evidence, or claims-investigation with a claim ledger.
 disable-model-invocation: true
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
 Security: see `references/scanner-notes.md` and upstream [SECURITY.md](https://github.com/Milkywayrules/verasic-skills/blob/main/SECURITY.md) for expected scanner signals and trust model.
@@ -47,6 +48,21 @@ Never duplicate the protocol in chat — follow it.
    (`auto-at-threshold` auto-executes round 1; offers round 2).
 8. **Deliver** — chat per output format; write files to `./docs/research/<slug>/` when chosen.
    Use `templates/deep-research-brief.md` sections. **Ask mode = no file writes.**
+
+## Orchestration (Claude Code)
+
+In Claude Code, follow this section and skip `## Orchestration (Cursor)`. When a file of this skill names `.cursor/skills/<name>/` or `.agents/skills/<name>/`, use `${CLAUDE_SKILL_DIR}/../<name>/`.
+
+Same pre-flight, honesty notices, ledger, scoring and delivery rules as the workflow above. Differences:
+
+- **Read first:** before you ask the user anything, read the files this run needs: `references/research-protocol.md`, `references/citation-protocol.md`, `references/confidence-rubric.md`, `templates/deep-research-brief.md` and the file for the mode in `workflows/`. The skill's read permission ends with the turn that started it, so reading them after the user answers asks for permission each time.
+- **T2 workers:** launch `verasic-skills:verasic-readonly-worker` agents with `run_in_background: false`; put parallel roles in the same message. Use the T2 task prompt from the Cursor section, with `<skill-root>` = `${CLAUDE_SKILL_DIR}`. If that agent type does not exist, use `general-purpose`.
+- **T3 leaf jobs:** workers cannot launch agents, so each T2 worker does its own fetch, extract, search and verify jobs. Say so in its prompt. This is the normal path here, not a degraded one.
+- **Verify:** you, not the workers, re-fetch every cited source before it enters the ledger.
+- **Models:** an optional `models:` roster takes `opus`, `sonnet`, `haiku` or `fable` only.
+- **Ask mode** is plan mode here: no file writes.
+
+For help, relay `${CLAUDE_SKILL_DIR}/references/helper.md`.
 
 ## Orchestration (Cursor)
 

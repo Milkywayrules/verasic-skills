@@ -46,9 +46,21 @@ Bundle **v0.2.10** — skills-first; no `cursor/commands/`.
 | ------------------- | ---------------------------------- | --------------------------------------------- |
 | `cursor` (setup.sh) | `.cursor/skills/`                  | `.cursor/agents/`, `.cursor/rules/`           |
 | `cursor-hybrid`     | `.agents/skills/`                  | `.cursor/agents/`, `.cursor/rules/` (fetched) |
+| `claude`            | inside the Claude Code plugin      | none; see below                               |
 | `agent`             | `.agents/skills/` or agent default | none                                          |
 
 See [cursor-skills-ux.md](cursor-skills-ux.md) and [skills/verasic-init/references/install-profiles.md](../skills/verasic-init/references/install-profiles.md).
+
+## Claude Code plugin
+
+Same slash names; the full form is `/verasic-skills:<name>`. Files live in the repo root folders Claude Code expects plus `claude/`:
+
+| Cursor                                    | Claude Code                                              |
+| ----------------------------------------- | -------------------------------------------------------- |
+| `cursor/agents/<name>.md`                 | `claude/agents/<name>.md`, run as `verasic-skills:<name>` |
+| `cursor/rules/<name>.mdc`                 | `claude/rules/<name>.md`, copied to `.claude/rules/` by init |
+| `cursor/rules/verasic-agent-disclosure.mdc` | written from the skill asset by `wire-rule.sh --host claude` |
+| generic Task subagents (fusion, research) | `claude/agents/verasic-readonly-worker.md`               |
 
 ## Retired v0.1.x slugs (do not use)
 

@@ -1,0 +1,16 @@
+{
+  "name": "verasic",
+  "description": "Agent skills by Verasic Labs",
+  "owner": {
+    "name": "Verasic Labs",
+    "url": "https://github.com/Milkywayrules"
+  },
+  "plugins": [
+    {
+      "name": "verasic-skills",
+      "source": "./",
+      "description": "Local code and security review, multi-model fusion, ledger-backed research, commit convention, GitHub governance, and agent disclosure policy.",
+      "category": "development"
+    }
+  ]
+}

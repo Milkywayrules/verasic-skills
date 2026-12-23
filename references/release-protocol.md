@@ -43,7 +43,7 @@ section. `--check-updates` compares local `VERSION` to upstream per skill.
    bash scripts/release-bump.sh vX.Y.Z
    ```
 
-   This sets root `bundle.tag`, runs `sync-bundle-tag.sh` (governance `@vX.Y.Z` pins), and runs `check-bundle-pins.sh`.
+   This sets root `bundle.tag`, runs `sync-bundle-tag.sh` (governance `@vX.Y.Z` pins and the Claude Code plugin version — plugin users only get an update when it changes), and runs `check-bundle-pins.sh`.
 
 8. Commit, push `main`, tag `vX.Y.Z`, push tag — **`verasic-release` CI runs `test-all.sh`**.
 9. Apply [repo-meta.md](repo-meta.md) (branch protection, GitHub Release).

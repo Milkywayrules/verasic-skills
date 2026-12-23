@@ -2,6 +2,7 @@
 name: verasic-github-cli-init
 description: GitHub CLI auth for local AI agent harnesses — fine-grained PAT in gitignored .github-agent.local, direnv, gh verify. Use when setting up gh for agents, creating GH_TOKEN, wiring GitHub PR/issue/CI workflows per repo, or before any gh command when auth may be missing.
 disable-model-invocation: true
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
 Security: see `references/scanner-notes.md` and upstream [SECURITY.md](https://github.com/Milkywayrules/verasic-skills/blob/main/SECURITY.md) for expected scanner signals and trust model.
@@ -11,6 +12,30 @@ Security: see `references/scanner-notes.md` and upstream [SECURITY.md](https://g
 ## Workflows
 
 All paths below assume the Cursor install root; installed elsewhere (e.g. `.agents/skills/`), adjust the prefix — the scripts themselves are install-root-agnostic. `/verasic-init` runs the bootstrap for you.
+
+## Orchestration (Claude Code)
+
+In Claude Code, follow this section and skip `## Orchestration (Cursor)`. When a file of this skill names `.cursor/skills/<name>/` or `.agents/skills/<name>/`, use `${CLAUDE_SKILL_DIR}/../<name>/`.
+
+Read `${CLAUDE_SKILL_DIR}/references/setup-protocol.md`, then run from the repository root:
+
+```bash
+bash "${CLAUDE_SKILL_DIR}/scripts/bootstrap.sh"
+```
+
+After bootstrap, tell the user the same four next steps as in the Cursor section, with this verify command:
+
+```bash
+bash "${CLAUDE_SKILL_DIR}/scripts/check-gh.sh"
+```
+
+Variables do not carry over between Bash calls, so load credentials in the same command as `gh`:
+
+```bash
+source "${CLAUDE_SKILL_DIR}/scripts/load-gh-env.sh" && gh pr list
+```
+
+The user edits `.github-agent.local` themselves. Never ask for the token in chat, and never print it.
 
 ## Orchestration (Cursor)
 

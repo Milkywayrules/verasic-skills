@@ -19,7 +19,8 @@ Usage:
   init.sh                          plan only (detect profile, show checklist + would-wire)
   init.sh --yes                    apply using auto-detected profile
   init.sh --yes --profile cursor   Cursor: wire + fetch .cursor/{rules,agents} from upstream
-  init.sh --yes --profile agent    Agent host (skills.sh, Claude Code, Codex, Kiro, …): wire only
+  init.sh --yes --profile claude   Claude Code plugin: wire + write .claude/rules/ (run from the plugin)
+  init.sh --yes --profile agent    Agent host (skills.sh, Codex, Kiro, …): wire only
   init.sh --yes --profile cursor-hybrid  skills in .agents/skills/ + Cursor slash UX
   init.sh --skills a,b             cherry-pick (with --yes to apply)
   init.sh --list                   manifest + integrity inspect, change nothing
@@ -29,11 +30,12 @@ Usage:
   init.sh --check-updates          compare local VERSION to upstream (read-only)
   init.sh --help                   this help
 
-Profile aliases: --cursor, --agent, --cursor-hybrid
+Profile aliases: --cursor, --claude, --agent, --cursor-hybrid
 Spec: references/install-profiles.md (bundled in this skill)
 
 Idempotent: safe to re-run with --yes. Run from anywhere inside the repo.
-Uses repo-local skills roots only — never wires from an external install path.
+Uses repo-local skills roots only — never wires from an external install path,
+except the claude profile, which wires from the installed plugin.
 EOF
 }
 
@@ -52,9 +54,10 @@ while (($#)); do
     --list) LIST_ONLY=true; shift ;;
     --verify) VERIFY=true; shift ;;
     --yes|--confirm) CONFIRMED=true; shift ;;
-    --profile) PROFILE="${2:?init: --profile needs cursor, agent, cursor-hybrid, or auto}"; shift 2 ;;
+    --profile) PROFILE="${2:?init: --profile needs cursor, claude, agent, cursor-hybrid, or auto}"; shift 2 ;;
     --profile=*) PROFILE="${1#*=}"; shift ;;
     --cursor) PROFILE=cursor; shift ;;
+    --claude) PROFILE=claude; shift ;;
     --agent) PROFILE=agent; shift ;;
     --cursor-hybrid|--hybrid) PROFILE=cursor-hybrid; shift ;;
     --strict-integrity) shift ;;
@@ -331,20 +334,41 @@ for root in "${DISCOVERED_ROOTS[@]}"; do
   [[ -f "$root/verasic-init/scripts/init.sh" ]] && LOCAL_INIT_ROOTS+=("$root")
 done
 
+if ! PROFILE="$(verasic_profile_normalize "$PROFILE")"; then
+  exit 2
+fi
+
+PLUGIN_ROOT="$(verasic_profile_plugin_root || true)"
+if [[ "$PROFILE" == auto && -n "$PLUGIN_ROOT" ]] && ((${#LOCAL_INIT_ROOTS[@]} == 0)); then
+  PROFILE=claude
+fi
+
+if [[ "$PROFILE" == claude ]]; then
+  if [[ -z "$PLUGIN_ROOT" ]]; then
+    echo "init: the claude profile needs the Claude Code plugin — run /verasic-init from the plugin, or use --profile agent" >&2
+    exit 1
+  fi
+  # the plugin is the only skills root for this profile, also when the repo has copies
+  DISCOVERED_ROOTS=("$INVOKED_SKILLS_ROOT")
+  LOCAL_INIT_ROOTS=("$INVOKED_SKILLS_ROOT")
+  EXTERNAL_INVOKER=false
+  export VERASIC_HOST=claude
+fi
+
 if ((${#LOCAL_INIT_ROOTS[@]} == 0)); then
   echo "init: verasic-init not installed in this repository — install skills under .cursor/skills/ or .agents/skills/ first" >&2
   exit 1
-fi
-
-if ! PROFILE="$(verasic_profile_normalize "$PROFILE")"; then
-  exit 2
 fi
 
 if [[ "$PROFILE" == auto ]]; then
   PROFILE="$(verasic_profile_detect)"
 fi
 
-SKILLS_ROOT="$(verasic_profile_select_skills_root "$PROFILE" "${LOCAL_INIT_ROOTS[@]}")"
+if [[ "$PROFILE" == claude ]]; then
+  SKILLS_ROOT="$INVOKED_SKILLS_ROOT"
+else
+  SKILLS_ROOT="$(verasic_profile_select_skills_root "$PROFILE" "${LOCAL_INIT_ROOTS[@]}")"
+fi
 
 PLAN_ONLY=false
 if $LIST_ONLY; then
@@ -415,6 +439,9 @@ if $CONFIRMED && ! $LIST_ONLY; then
   fi
   if [[ "$PROFILE" == cursor || "$PROFILE" == cursor-hybrid ]]; then
     verasic_profile_install_cursor_ux "$PROFILE" "$init_skill_dir" "$EFFECTIVE_SCOPE" >"$PROFILE_INSTALL_LOG" 2>&1 || PROFILE_UX_RC=$?
+    ((PROFILE_UX_RC == 0)) || PROFILE_UX_FAILED=true
+  elif [[ "$PROFILE" == claude ]]; then
+    verasic_profile_install_claude_rules "$PLUGIN_ROOT" "$init_skill_dir" "$EFFECTIVE_SCOPE" >"$PROFILE_INSTALL_LOG" 2>&1 || PROFILE_UX_RC=$?
     ((PROFILE_UX_RC == 0)) || PROFILE_UX_FAILED=true
   fi
 fi
@@ -664,11 +691,14 @@ if [[ -n "$SELECT" ]]; then
 fi
 
 if $PROFILE_UX_FAILED; then
-  names+=("cursor-ux")
+  if [[ "$PROFILE" == claude ]]; then
+    names+=("claude-rules"); summaries+=("writing .claude/rules/ failed — see profile actions")
+  else
+    names+=("cursor-ux"); summaries+=("upstream Cursor UX fetch failed — see profile actions")
+  fi
   statuses+=("FAILED")
-  summaries+=("upstream Cursor UX fetch failed — see profile actions")
   detail_files+=("$PROFILE_INSTALL_LOG")
-  actions_lines+=("profile: fetch failed (exit $PROFILE_UX_RC)")
+  actions_lines+=("profile: failed (exit $PROFILE_UX_RC)")
   failed=$((failed + 1))
 fi
 
@@ -843,6 +873,8 @@ else
     if [[ -n "$GOVERNANCE_POSTURE_LOG" && -s "$GOVERNANCE_POSTURE_LOG" ]] && grep -q '^posture: hard-eligible' "$GOVERNANCE_POSTURE_LOG"; then
       echo " next: repo is hard-eligible — apply branch protection via OpenTofu (user confirm required); see posture_recommendation above and verasic-github-governance SKILL.md"
     fi
+  elif $PROFILE_UX_FAILED && [[ "$PROFILE" == claude ]]; then
+    echo " next: fix the .claude/rules/ write error in profile actions, then re-run --yes --profile claude"
   elif $PROFILE_UX_FAILED; then
     echo " next: fix Cursor UX fetch in profile actions (network or VERASIC_INIT_REMOTE_REPO_BASE), then re-run --yes --profile $PROFILE"
   elif ((failed > 0 || broken_install > 0)); then

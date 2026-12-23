@@ -19,6 +19,7 @@ Published on [skills.sh](https://skills.sh/milkywayrules/verasic-skills).
 | Secrets / credentials | `verasic-github-cli-init` documents `.github-agent.local` and `GH_TOKEN` |
 | Git hook wiring | `verasic-git-commits-convention` installs a `commit-msg` hook via `core.hooksPath` |
 | `git config` | Wire scripts set repo-local hook paths idempotently |
+| Claude Code `SessionStart` hook | Sets one environment variable, `VERASIC_SKILLS_ROOT`; no network, no conversation text |
 | Network (`curl`) | `verasic-init --check-updates` fetches upstream `VERSION` files; `--yes` with cursor profiles fetches `cursor/` UX files read-only |
 | Shell execution | Bootstrap, verify, and regression scripts are bash |
 

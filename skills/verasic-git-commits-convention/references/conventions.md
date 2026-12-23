@@ -112,6 +112,7 @@ teammate explaining **why** the change matters, not as a session log.
 
 - no `Co-authored-by:` trailer in **any casing** — `Co-Authored-By: Claude <noreply@anthropic.com>` (Claude Code's exact form) counts the same as `Co-authored-by: Cursor <cursoragent@cursor.com>`; always match case-insensitively on the line start
 - no generation-attribution lines: `Generated-with:`, `Generated with [Claude Code](...)`, `🤖 Generated with ...`
+- no `Claude-Session:` trailer (Claude Code cloud sessions add one with a session link)
 - no `Signed-off-by: AI`, `Reviewed-by: Copilot`, or similar session meta trailers
 
 Detection and removal recipes live in `commit-protocol.md` (write path) and

@@ -2,6 +2,7 @@
 name: verasic-github-governance-init
 description: Confirm-first repo bootstrap for Verasic GitHub governance — plan-gated factory that runs bootstrap-repo, wire-hooks, lefthook install, and doctor. Requires verasic-github-governance and verasic-github-cli-init installed. Use when wiring governance into an existing or new repo, or when the user runs /verasic-github-governance-init.
 disable-model-invocation: true
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
 Security: see `references/scanner-notes.md` and upstream [SECURITY.md](https://github.com/Milkywayrules/verasic-skills/blob/main/SECURITY.md) for expected scanner signals and trust model.
@@ -17,6 +18,22 @@ Source of truth for domain scripts: **verasic-github-governance** (`verasic-gith
 - **verasic-git-commits-convention** recommended (commit-msg via wire-hooks)
 
 Registered in verasic-init manifest as skill-only (`-|-`); factory requires explicit `--yes`. Install via `npx skills add Milkywayrules/verasic-skills` or bundle tag `@v0.2.10`.
+
+## Orchestration (Claude Code)
+
+In Claude Code, follow this section and skip `## Orchestration (Cursor)`. When a file of this skill names `.cursor/skills/<name>/` or `.agents/skills/<name>/`, use `${CLAUDE_SKILL_DIR}/../<name>/`.
+
+Read `${CLAUDE_SKILL_DIR}/../verasic-github-governance/references/factory-protocol.md`, then run from the repository root:
+
+```bash
+bash "${CLAUDE_SKILL_DIR}/scripts/factory.sh"
+```
+
+**Plan first** — relay the full stdout verbatim and ask the user to confirm. After confirmation, run it again with `--yes` (and `--open-pr` only if the user asked for it).
+
+If bootstrap exits 2, explain `${CLAUDE_SKILL_DIR}/../verasic-github-governance/references/existing-repo-conflicts.md` and ask which `--ci-strategy` (`skip`, `merge`, or `replace`) they want.
+
+Verify: `bash "${CLAUDE_SKILL_DIR}/../verasic-github-governance/scripts/doctor.sh"`. Never commit tokens.
 
 ## Orchestration (Cursor)
 
