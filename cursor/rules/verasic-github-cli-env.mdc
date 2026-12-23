@@ -8,6 +8,8 @@ alwaysApply: true
 Local GitHub CLI auth for AI agent harnesses. Full spec:
 `.cursor/skills/verasic-github-cli-init/references/setup-protocol.md`
 
+Skills in `.agents/skills/` (cursor-hybrid installs)? Use that prefix instead of `.cursor/skills/` in every path here.
+
 ## Secrets tiers (never mix)
 
 - **local agents** → `.github-agent.local` (+ optional `direnv` via repo-root `.envrc`)

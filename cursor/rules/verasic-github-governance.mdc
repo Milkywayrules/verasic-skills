@@ -8,6 +8,8 @@ alwaysApply: true
 GitHub repo governance factory — soft hooks + CI bootstrap, plan-gated hard protection. Full spec:
 `.cursor/skills/verasic-github-governance/references/governance-protocol.md`
 
+Skills in `.agents/skills/` (cursor-hybrid installs)? Use that prefix instead of `.cursor/skills/` in every path here.
+
 ## When this applies
 
 Load before **mutating** GitHub operations:

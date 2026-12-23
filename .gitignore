@@ -9,7 +9,8 @@ node_modules/
 .verasic-agent-disclosure-runs/
 
 # local symlink pollution (dogfood workspace)
-knowledge-base-of-king-the-user/
+# no trailing slash: that form matches directories only, so a symlink still gets committed
+knowledge-base-of-king-the-user
 
 # Cursor runtime folder — agents are copied here from etc/cursor/agents and cursor/agents
 .cursor/
