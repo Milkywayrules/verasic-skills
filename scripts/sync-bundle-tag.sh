@@ -40,4 +40,9 @@ if [[ -f "$MAP" ]]; then
   sed -i "s|CHANGELOG.md) v[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*|CHANGELOG.md) ${tag#v}|" "$MAP"
 fi
 
-echo "sync-bundle-tag: ${tag} → ${#PIN_FILES[@]} pin files + verasic-cursor-map.md"
+PLUGIN_JSON="$REPO_ROOT/.claude-plugin/plugin.json"
+if [[ -f "$PLUGIN_JSON" ]]; then
+  sed -i "s/\"version\": \"[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\"/\"version\": \"${tag#v}\"/" "$PLUGIN_JSON"
+fi
+
+echo "sync-bundle-tag: ${tag} → ${#PIN_FILES[@]} pin files + verasic-cursor-map.md + plugin.json"

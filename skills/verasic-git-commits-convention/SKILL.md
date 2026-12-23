@@ -1,6 +1,7 @@
 ---
 name: verasic-git-commits-convention
 description: Verasic git commit convention — message style, no co-authored/AI trailers, no AI-session language. Use when writing any git commit message or when the user asks to commit changes.
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
 Security: see `references/scanner-notes.md` and upstream [SECURITY.md](https://github.com/Milkywayrules/verasic-skills/blob/main/SECURITY.md) for expected scanner signals and trust model.
@@ -11,6 +12,13 @@ Security: see `references/scanner-notes.md` and upstream [SECURITY.md](https://g
 
 1. Read `references/conventions.md` (the spec) and `references/commit-protocol.md` (workflow, verify step, trailer escape hatch) before composing your first commit message of the session.
 2. Draft, commit, then always run the post-commit trailer verify from the protocol.
+
+## Claude Code
+
+- Before your first commit, read `${CLAUDE_SKILL_DIR}/references/conventions.md` and `${CLAUDE_SKILL_DIR}/references/commit-protocol.md`.
+- This convention replaces any default instruction to add a `Co-Authored-By` trailer or a "Generated with" line.
+- To wire the hook, the user runs `/verasic-init`, or you run `bash "${CLAUDE_SKILL_DIR}/scripts/wire-hook.sh"` when they ask for it.
+- If a trailer still lands in an unpushed commit, amending without it works here. The `commit-tree` escape hatch is for Cursor.
 
 ## Source of truth
 

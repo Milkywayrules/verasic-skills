@@ -21,10 +21,38 @@ if [[ ! -f "$HOOKS_DIR/commit-msg" ]]; then
 fi
 chmod +x "$HOOKS_DIR/commit-msg" 2>/dev/null || true
 
-target="$HOOKS_DIR"
+# A plugin install lives outside the repo, in a folder that changes on every
+# update. Git must not point there, so those installs get a copy in the repo.
+VENDOR_DIR=".github/verasic-governance/hooks"
+MARKER='# verasic-git-commits-convention — deterministic commit-msg hook'
+external=true
+target="$VENDOR_DIR"
 if [[ "$HOOKS_DIR" == "$REPO_ROOT/"* ]]; then
+  external=false
   target="${HOOKS_DIR#"$REPO_ROOT"/}"
 fi
+
+# copy_hook dest -> write or refresh our copy; never replaces a foreign hook
+copy_hook() {
+  local dest="$1"
+  if [[ -e "$dest" ]] && ! grep -qF "$MARKER" "$dest"; then
+    return 1
+  fi
+  mkdir -p "$(dirname "$dest")"
+  if ! cmp -s "$HOOKS_DIR/commit-msg" "$dest"; then
+    cp "$HOOKS_DIR/commit-msg" "$dest"
+    echo "wire-hook: copied hook → $dest"
+  fi
+  chmod +x "$dest"
+}
+
+vendor_hook() {
+  $external || return 0
+  copy_hook "$VENDOR_DIR/commit-msg" || {
+    echo "wire-hook: $VENDOR_DIR/commit-msg exists and is not the verasic hook — merge it by hand" >&2
+    exit 3
+  }
+}
 
 # Lefthook manages git hooks itself — never override it, hand the user the snippet.
 lefthook_file=""
@@ -32,7 +60,12 @@ for f in lefthook.yml .lefthook.yml lefthook.yaml .lefthook.yaml lefthook.json l
   [[ -f "$f" ]] && lefthook_file="$f" && break
 done
 if [[ -n "$lefthook_file" ]]; then
-  if grep -q 'verasic-git-commits-convention/hooks/commit-msg' "$lefthook_file"; then
+  if grep -qF 'verasic-git-commits-convention/hooks/commit-msg' "$lefthook_file"; then
+    echo "wire-hook: lefthook already runs the verasic commit-msg hook ($lefthook_file)"
+    exit 0
+  fi
+  vendor_hook
+  if grep -qF "$VENDOR_DIR/commit-msg" "$lefthook_file" && [[ -f "$VENDOR_DIR/commit-msg" ]]; then
     echo "wire-hook: lefthook already runs the verasic commit-msg hook ($lefthook_file)"
     exit 0
   fi
@@ -51,7 +84,8 @@ fi
 # silently disable whatever hook manager set it
 current="$(git config core.hooksPath 2>/dev/null || true)"
 if [[ -n "$current" ]]; then
-  if [[ "$current" == "$target" || "$current" == "$HOOKS_DIR" ]]; then
+  [[ "$current" == *verasic-git-commits-convention/hooks ]] || vendor_hook
+  if [[ "$current" == "$target" || "$current" == "$REPO_ROOT/$target" || "$current" == "$HOOKS_DIR" ]]; then
     echo "wire-hook: already wired — core.hooksPath = $current"
     exit 0
   fi
@@ -74,8 +108,24 @@ EOF
   exit 3
 fi
 
-# Raw hooks in the git hooks dir would be silently disabled by core.hooksPath.
 git_hooks_dir="$(git rev-parse --git-path hooks)"
+
+# With a copy, the plain git hooks dir is enough: other hooks there keep working.
+if $external; then
+  if copy_hook "$git_hooks_dir/commit-msg"; then
+    echo "wire-hook: commit-msg hook active — strips co-authored/AI trailers, rejects style breaks"
+    echo "wire-hook: note — this copy is per clone; re-run init in a new clone or after a skills update"
+    exit 0
+  fi
+  vendor_hook
+  cat <<EOF
+wire-hook: $git_hooks_dir/commit-msg already exists and is not the verasic hook
+wire-hook: chain manually — call 'bash "$target/commit-msg" "\$1"' from it
+EOF
+  exit 3
+fi
+
+# Raw hooks in the git hooks dir would be silently disabled by core.hooksPath.
 existing=()
 if [[ -d "$git_hooks_dir" ]]; then
   for h in "$git_hooks_dir"/*; do

@@ -238,8 +238,10 @@ mkdir -p "$R5f/.cursor/skills"
 cp -r "$SKILLS_SRC/verasic-bugbot" "$R5f/.cursor/skills/"
 git -C "$R5f" init -q -b main
 git -C "$R5f" -c user.email=t@t -c user.name=t commit -q --allow-empty -m "chore: seed"
+mkdir -p "$TMP/elsewhere/skills"
+cp -r "$SKILLS_SRC/verasic-init" "$TMP/elsewhere/skills/"
 rc=0
-(cd "$R5f" && bash "$EXTERNAL_INIT" >/dev/null 2>&1) || rc=$?
+(cd "$R5f" && bash "$TMP/elsewhere/skills/verasic-init/scripts/init.sh" >/dev/null 2>&1) || rc=$?
 [[ "$rc" -eq 1 ]] && ok "no local init rejected" || bad "no local init rejected (rc=$rc)"
 
 # --- not a git repo ---
@@ -438,6 +440,54 @@ out21="$(cd "$R21" && VERASIC_GOVERNANCE_POSTURE_FIXTURE=hard-eligible bash "$IN
 grep -q '^ governance posture$' <<<"$out21" && ok "governance posture section heading" || bad "governance posture section heading"
 grep -q 'posture: hard-eligible' <<<"$out21" && ok "governance posture hard-eligible in plan" || bad "governance posture hard-eligible in plan"
 grep -q 'hard-eligible — apply branch protection' <<<"$out21" && ok "next line recommends hard when eligible" || bad "next line recommends hard when eligible"
+
+
+# --- claude profile: init runs from an installed Claude Code plugin ---
+PLUGIN="$TMP/plugin cache/1.0.0"
+mkdir -p "$PLUGIN/.claude-plugin"
+cp "$SKILLS_SRC/../.claude-plugin/plugin.json" "$PLUGIN/.claude-plugin/"
+cp -r "$SKILLS_SRC/../claude" "$SKILLS_SRC" "$PLUGIN/"
+PINIT="$PLUGIN/skills/verasic-init/scripts/init.sh"
+plugin_repo() {
+  mkdir -p "$1"
+  git -C "$1" init -q -b main
+  git -C "$1" config user.email t@t
+  git -C "$1" config user.name t
+  git -C "$1" commit -q --allow-empty -m "chore: seed"
+  git -C "$1" remote add origin git@github.com:Milkywayrules/usecharator.git
+}
+RC1="$TMP/claude-fresh"
+plugin_repo "$RC1"
+outc="$(cd "$RC1" && bash "$PINIT")"
+grep -qE '^ profile +claude \(plan only' <<<"$outc" && ok "claude: auto picks claude from the plugin" || bad "claude: auto picks claude from the plugin"
+[[ -z "$(git -C "$RC1" status --porcelain)" && ! -e "$RC1/.git/hooks/commit-msg" ]] && ok "claude: plan changes nothing" || bad "claude: plan changes nothing"
+[[ "$(grep -c 'miss: rules' <<<"$outc")" -eq 4 ]] && ok "claude: plan lists 4 missing rules" || bad "claude: plan lists 4 missing rules"
+
+rc=0
+outc="$(cd "$RC1" && bash "$PINIT" --yes --profile claude)" || rc=$?
+[[ "$rc" -eq 0 ]] && ok "claude: --yes exits 0" || bad "claude: --yes exits 0 (rc=$rc)"
+[[ "$(ls "$RC1/.claude/rules" | wc -l)" -eq 4 ]] && ok "claude: 4 rules written" || bad "claude: 4 rules written"
+[[ ! -e "$RC1/.cursor" ]] && ok "claude: nothing under .cursor/" || bad "claude: nothing under .cursor/"
+grep -rqF "$PLUGIN" "$RC1/.claude" "$RC1/.git/config" "$RC1/.git/hooks" "$RC1/.envrc" && bad "claude: no plugin path left in the repo" || ok "claude: no plugin path left in the repo"
+row 'verasic-git-commits-convention' 'wired' "$outc" && [[ -x "$RC1/.git/hooks/commit-msg" ]] && ok "claude: commit hook copied" || bad "claude: commit hook copied"
+grep -q 'invoked from outside repo' <<<"$outc" && bad "claude: no external-invoker warning" || ok "claude: no external-invoker warning"
+outc="$(cd "$RC1" && bash "$PINIT" --yes --profile claude)"
+grep -q '0 written, 3 already current' <<<"$outc" && grep -q 'already wired' <<<"$outc" && ok "claude: re-run is idempotent" || bad "claude: re-run is idempotent"
+
+RC2="$TMP/claude-scoped"
+plugin_repo "$RC2"
+(cd "$RC2" && bash "$PINIT" --yes --profile claude --skills verasic-git-commits-convention >/dev/null)
+[[ "$(ls "$RC2/.claude/rules")" == verasic-git-commits-convention.md ]] && ok "claude: --skills limits the rules" || bad "claude: --skills limits the rules"
+
+RC3="$TMP/claude-mixed"
+make_repo "$RC3" verasic-init verasic-bugbot
+outc="$(cd "$RC3" && bash "$PINIT")"
+grep -q 'invoked from outside repo' <<<"$outc" && ok "claude: auto keeps repo-local skills when present" || bad "claude: auto keeps repo-local skills when present"
+outc="$(cd "$RC3" && bash "$PINIT" --profile claude)"
+grep -qF "$PLUGIN/skills" <<<"$outc" && ok "claude: explicit profile uses the plugin" || bad "claude: explicit profile uses the plugin"
+rc=0
+(cd "$RC3" && bash "$INIT_REL" --profile claude >/dev/null 2>&1) || rc=$?
+[[ "$rc" -eq 1 ]] && ok "claude: rejected outside the plugin" || bad "claude: rejected outside the plugin (rc=$rc)"
 
 echo "---"
 echo "regression: $pass passed, $fail failed"

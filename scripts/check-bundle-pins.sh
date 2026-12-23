@@ -92,6 +92,16 @@ if [[ -f "$MAP" && -n "$expected_tag" ]]; then
   fi
 fi
 
+# Claude Code only offers an update when this version changes
+PLUGIN_JSON="$REPO_ROOT/.claude-plugin/plugin.json"
+if [[ -f "$PLUGIN_JSON" && -n "$expected_tag" ]]; then
+  if grep -qF "\"version\": \"${expected_tag#v}\"" "$PLUGIN_JSON"; then
+    ok "plugin.json version matches bundle.tag"
+  else
+    bad "plugin.json version drift — run: bash scripts/sync-bundle-tag.sh"
+  fi
+fi
+
 echo "---"
 echo "check-bundle-pins: $pass passed, $fail failed"
 [[ "$fail" -eq 0 ]]

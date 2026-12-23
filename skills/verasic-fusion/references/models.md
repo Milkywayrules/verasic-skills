@@ -1,5 +1,25 @@
 # Known model slugs
 
+## Claude Code
+
+Agents in Claude Code run Claude models only, picked by alias. The rest of this file is
+for Cursor.
+
+| User-facing name | Alias    | Also accept                         |
+| ---------------- | -------- | ----------------------------------- |
+| Opus             | `opus`   | `claude-opus`, any `claude-opus-*`     |
+| Sonnet           | `sonnet` | `claude-sonnet`, any `claude-sonnet-*` |
+| Haiku            | `haiku`  | `claude-haiku`, any `claude-haiku-*`   |
+| Fable            | `fable`  | `claude-fable`, any `claude-fable-*`   |
+
+- An alias runs the version the session maps it to. If the user named a specific version,
+  say which alias you used.
+- Suggested roster: `opus, sonnet`; add `haiku` for a cheaper third view.
+- Any other slug, including `composer-2.5-fast`, is unavailable: fail before spawn and
+  suggest a Claude roster.
+
+## Cursor
+
 Slugs below are common Cursor / Verasic harness identifiers. Availability varies by
 account, plan, and platform. The main agent validates before spawn — **no silent
 substitution**.

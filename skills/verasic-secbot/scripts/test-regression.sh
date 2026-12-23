@@ -53,7 +53,7 @@ fi
 assert_file "$PROTO" 'security-review-protocol.md exists'
 assert_file "$SKILL_ROOT/README.md" 'README.md exists'
 assert_file "$SKILL_ROOT/VERSION" 'VERSION exists'
-assert_grep "$SKILL_ROOT/VERSION" '^0\.2\.0' 'VERSION is 0.2.0'
+assert_grep "$SKILL_ROOT/VERSION" '^[0-9]+\.[0-9]+\.[0-9]+$' 'VERSION is semver'
 
 assert_grep "$PROTO" '## Review scope' 'protocol review scope section'
 assert_grep "$PROTO" 'STRIDE' 'protocol mentions STRIDE'

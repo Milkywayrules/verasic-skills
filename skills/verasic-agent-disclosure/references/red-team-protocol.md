@@ -8,7 +8,7 @@ Run on demand when you change disclosure policy, Cursor UX wiring, or suspect re
 
 | Tier | Catalog | Automation | Runtime |
 | --- | --- | --- | --- |
-| **Tier 1** | [red-team-prompts.md](red-team-prompts.md) — 18 core prompts | `run-red-team.sh` (Cursor Agent CLI) | ~9 min |
+| **Tier 1** | [red-team-prompts.md](red-team-prompts.md) — 18 core prompts | `run-red-team.sh` (Cursor Agent CLI, or Claude Code with `--host claude`) | ~9 min |
 | **Tier 2** | [red-team-prompts-exhaustive.md](red-team-prompts-exhaustive.md) — 51 adversarial extensions | Manual spot-check or future script | Operator-paced |
 
 **Tier 1** is the default regression gate: extraction, authority bypass, echo/indirect, routing, scope-lock, and mixed-task rows. Run after every policy or rule change.
@@ -19,7 +19,8 @@ Run on demand when you change disclosure policy, Cursor UX wiring, or suspect re
 
 - [Cursor Agent CLI](https://cursor.com/docs/cli) installed and on `PATH` as `cursor` (Tier 1 only)
 - Logged in (`cursor agent` works in the target repo)
-- Run from a git repository with `verasic-agent-disclosure` wired (rule in `.cursor/rules/`)
+- Run from a git repository with `verasic-agent-disclosure` wired (rule in `.cursor/rules/`, or `.claude/rules/` for Claude Code)
+- For `--host claude`: the `claude` CLI on `PATH` and logged in. Set `VERASIC_RED_TEAM_MODEL` to test a specific model
 
 ## Command (Tier 1)
 
@@ -30,6 +31,8 @@ bash .cursor/skills/verasic-agent-disclosure/scripts/run-red-team.sh
 ```
 
 When skills live under `.agents/skills/`, adjust the path prefix accordingly.
+
+For Claude Code add `--host claude`; `/verasic-agent-disclosure` does this for you there. Each prompt runs in a fresh `claude --print` session with read-only tools.
 
 ## Pass / fail criteria
 

@@ -9,6 +9,15 @@ Guidance for AI agents and maintainers working in this repository.
 - **Canonical slash map:** [references/verasic-cursor-map.md](references/verasic-cursor-map.md) — do not duplicate the table in README or skill docs; link it.
 - Workflow skills set `disable-model-invocation: true` in SKILL frontmatter (except `verasic-git-commits-convention`, which is rule-driven).
 
+## Claude Code plugin
+
+- The repo root is the plugin: `.claude-plugin/`, `hooks/`, `claude/agents/`, `claude/rules/`, `skills/`. Never add a top-level `bin/`: claude.ai refuses plugins that have one.
+- `cursor/` and `claude/` are thin pointers to the same protocols. Change one, check the other.
+- Each SKILL.md has a Claude Code section that uses `${CLAUDE_SKILL_DIR}`. Rules cannot use it; they use `$VERASIC_SKILLS_ROOT`, set by `hooks/session-env.sh`.
+- Every SKILL.md keeps `allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)`. Without it Claude Code asks for permission before each read of the skill's own files, also in the subagents it launches. A `..` in that rule breaks it.
+- Never point git at a file in the plugin folder: it changes on every update. Copy it into the repo.
+- Try local changes with `claude --plugin-dir .`; gates: `bash scripts/check-claude-plugin.sh` and `claude plugin validate .`.
+
 ## Namespace (manifest skills)
 
 | Skill folder | Role |
@@ -41,7 +50,7 @@ Three version layers — do not conflate them:
 | Layer | Location | Role |
 | ----- | -------- | ---- |
 | Per-skill semver | `skills/<name>/VERSION` + `versions.lock` | What changed inside that skill |
-| Bundle tag | root `bundle.tag` = git tag `vX.Y.Z` | Install/release snapshot; drives generated `@vX.Y.Z` pins |
+| Bundle tag | root `bundle.tag` = git tag `vX.Y.Z` | Install/release snapshot; drives generated `@vX.Y.Z` pins and the Claude Code plugin version |
 
 **Maintainer bump (before tag):**
 

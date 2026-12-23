@@ -1,0 +1,15 @@
+{
+  "description": "Exports VERASIC_SKILLS_ROOT so repo rules can call skill scripts without a versioned path",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/session-env.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}

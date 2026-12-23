@@ -8,7 +8,25 @@ Format: bundle tag → which skills changed. See [references/release-protocol.md
 
 ## Unreleased
 
-_(none)_
+### Added
+
+- **Claude Code plugin** — the repo installs as a Claude Code plugin (command in the README). It brings all 11 skills, five subagents and a SessionStart hook that sets `VERASIC_SKILLS_ROOT` for the scripts. The Cursor install is unchanged.
+- **verasic-init** `0.2.4` — `claude` profile: `/verasic-init --yes` copies the always-on rules to `.claude/rules/`, because a plugin cannot ship rules.
+- **verasic-agent-disclosure** `0.2.1` — `wire-rule.sh --host claude` and `run-red-team.sh --host claude`.
+- **repo** — `scripts/check-claude-plugin.sh` checks the plugin against the Cursor side, and CI runs the official plugin validator.
+
+### Changed
+
+- **all skills** — each `SKILL.md` says how to run in Claude Code, and may read the plugin's own files without a permission prompt.
+- **verasic-git-commits-convention** `0.2.1` — the commit-msg hook also strips `Claude-Session:` lines.
+- **verasic-git-commits-convention** `0.2.1`, **verasic-github-governance** `0.3.2` — when the skill lives outside the repo, `wire-hook.sh` and `wire-hooks.sh` copy the commit-msg hook in instead of pointing at a path that changes on update.
+- **verasic-fusion** `0.2.1`, **verasic-deep-research** `0.2.1`, **verasic-bugbot** `0.2.1`, **verasic-secbot** `0.2.1`, **verasic-git-commits-audit** `0.2.1`, **verasic-github-cli-init** `0.2.1`, **verasic-github-governance-init** `0.2.2` — Claude Code instructions. Fusion there runs Claude models only.
+
+### Fixed
+
+- **cursor-hybrid installs** — the commit auditor subagent and the commit, GitHub CLI and governance rules only named `.cursor/skills/` paths. With skills in `.agents/skills/` the auditor stopped with "broken installation" and the rules pointed at scripts that do not exist. They now name both locations.
+- **repo** — removed a committed symlink to a private local folder. The `.gitignore` entry ended in `/`, which does not match symlinks.
+- **repo** — the governance-init regression no longer changes file modes in the source tree, and the secbot regression no longer expects one fixed version.
 
 ## v0.2.10
 

@@ -13,7 +13,7 @@ and equally useful after Cursor `setup.sh`.
 | `scripts/profile.sh`                | Profile detect, checklist, upstream Cursor UX fetch |
 | `references/cursor-ux-manifest.txt` | Full upstream Cursor UX file list |
 | `references/skill-ux-map.txt`       | Skill → Cursor UX path mapping (scope filter) |
-| `references/install-profiles.md`    | Profile spec (cursor / agent / cursor-hybrid)       |
+| `references/install-profiles.md`    | Profile spec (cursor / claude / agent / cursor-hybrid)       |
 | `manifest.txt`                      | Registry: skill → wiring → verify → description     |
 | `references/init-protocol.md`       | Wire contract, statuses, extension guide            |
 | `scripts/test-regression.sh`      | Disposable regression tests                       |
@@ -38,14 +38,15 @@ bash .cursor/skills/verasic-init/scripts/init.sh --yes --skills verasic-bugbot,v
 bash .cursor/skills/verasic-init/scripts/init.sh --yes --verify --profile cursor
 ```
 
-Or in Cursor: `/verasic-init` (agent runs plan first, asks you, then `--yes`).
+Or in Cursor and Claude Code: `/verasic-init` (agent runs plan first, asks you, then `--yes`).
 
 ## Profiles
 
 | Profile         | Typical user                         | `--yes` adds                                    |
 | --------------- | ------------------------------------ | ----------------------------------------------- |
 | `cursor`        | Cursor + `setup.sh`                  | fetches Cursor UX from upstream + repo wiring              |
-| `agent`         | skills.sh, Claude Code, Codex, Kiro  | repo wiring only; usage guide for skill invoke  |
+| `claude`        | Claude Code plugin                   | repo wiring + always-on rules in `.claude/rules/` |
+| `agent`         | skills.sh, Codex, Kiro               | repo wiring only; usage guide for skill invoke  |
 | `cursor-hybrid` | Cursor + `npx skills add`            | fetches Cursor UX from upstream + repo wiring from `.agents/skills/`  |
 
 Full spec: [references/install-profiles.md](references/install-profiles.md)

@@ -30,6 +30,11 @@ commit-msg:
 git config core.hooksPath .cursor/skills/verasic-git-commits-convention/hooks
 ```
 
+In a Claude Code plugin install the skill lives outside the repo, in a folder that
+changes on every update, so `wire-hook.sh` copies the hook into the repo instead:
+`.git/hooks/commit-msg`, or `.github/verasic-governance/hooks/commit-msg` when
+lefthook or another hook manager calls it.
+
 With the hook wired, the verify step below should always print `clean` and the
 escape hatch becomes unnecessary — keep running verify anyway as the cheap
 proof, and fall back to the escape hatch only in unwired repos.
@@ -66,7 +71,7 @@ git log -1 --format=%B | grep -qiE '^co-authored-by:' && echo 'TRAILER PRESENT' 
 including with `-m` HEREDOC and `-F` message file. **`git commit --amend` does
 not remove it**; it injects again. Other harnesses inject their own casing
 (Claude Code: `Co-Authored-By: Claude <noreply@anthropic.com>`, plus a
-`🤖 Generated with [Claude Code](...)` body line) — the verify step above
+`🤖 Generated with [Claude Code](...)` body line and, in cloud sessions, a `Claude-Session:` trailer) — the verify step above
 catches the trailer in any casing; scan for the `Generated with` line too when
 working outside Cursor.
 
@@ -81,6 +86,9 @@ If hooks exist, fix or document them separately. The escape hatch below
 bypasses the normal commit wrapper (and may skip hook behavior).
 
 ## Agent trailer escape hatch (fallback only)
+
+This is for Cursor. Claude Code writes the trailer into the message itself, so there
+`git commit --amend` with a clean message is enough.
 
 **Typical Cursor Agent terminal** (re-verify in your environment):
 

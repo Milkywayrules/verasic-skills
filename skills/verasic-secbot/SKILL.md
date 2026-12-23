@@ -2,6 +2,7 @@
 name: verasic-secbot
 description: STRIDE security review on git diff with optional deterministic scanner. Use when the user asks to "security review", "review for security", "STRIDE review", "check my diff for vulnerabilities", or before commit/PR when auth, crypto, webhooks, or untrusted input changed.
 disable-model-invocation: true
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
 Security: see `references/scanner-notes.md` and upstream [SECURITY.md](https://github.com/Milkywayrules/verasic-skills/blob/main/SECURITY.md) for expected scanner signals and trust model.
@@ -24,9 +25,30 @@ Security: see `references/scanner-notes.md` and upstream [SECURITY.md](https://g
 
 Invoke-phrase overrides: scope flags, `strict` / `assertive`, `no file`, `save tracked`, scanner override (`off` / `opengrep` / `semgrep` / `auto`).
 3. Optional scanner: when `scanner` is not `off`, run `scripts/run-scanner.sh <scanner> --` on changed source paths only (see `references/scanner-adapter.md`). Scanner missing → one-line skip, continue.
-4. In Cursor: launch the `verasic-secbot-reviewer` subagent (`.cursor/agents/verasic-secbot-reviewer.md`) with repository path, scope, scanner results (if any), and resolved settings — in the **foreground**. Relay its report unchanged **except** strip harness paths, skill/rule names, protocol dumps, and internal config per `verasic-agent-disclosure`.
+4. In Cursor and Claude Code: launch the `verasic-secbot-reviewer` subagent (see the orchestration section for your host) with repository path, scope, scanner results (if any), and resolved settings — in the **foreground**. Relay its report unchanged **except** strip harness paths, skill/rule names, protocol dumps, and internal config per `verasic-agent-disclosure`.
 5. In any agent without subagents: read `references/security-review-protocol.md` and execute the review yourself in this conversation, following it exactly.
 6. After relay: if the diff has no security surface (pure refactor, docs-only, styling), add one cross-tip line to `/verasic-bugbot` for general bug hunting. Never auto-chain.
+
+## Orchestration (Claude Code)
+
+In Claude Code, follow this section and skip `## Orchestration (Cursor)`. When a file of this skill names `.cursor/skills/<name>/` or `.agents/skills/<name>/`, use `${CLAUDE_SKILL_DIR}/../<name>/`.
+
+1. Resolve run settings as in the workflow above. Do **not** look for a repo config file.
+2. When `scanner` is not `off`, run `bash "${CLAUDE_SKILL_DIR}/scripts/run-scanner.sh" <scanner> --` on changed paths per `references/scanner-adapter.md`.
+3. Launch the `verasic-skills:verasic-secbot-reviewer` agent with `run_in_background: false` and this prompt:
+
+```text
+Full Repository Path: <current workspace root>
+Diff: branch changes (use uncommitted changes if I said so in my message)
+Strictness: strict (use assertive if I said so)
+Report file: write per inlined defaults (say 'no file' or 'save tracked' if I did)
+Scanner results: <output, or none>
+Follow security-review-protocol.md fully: STRIDE, OWASP web checks, confidence legend, merge scanner + LLM findings.
+```
+
+If that agent type does not exist, launch a `general-purpose` agent instead and add: "Read `${CLAUDE_SKILL_DIR}/references/security-review-protocol.md` first and follow it exactly. Change nothing except the report file."
+
+4. Relay the report verbatim, then steps 4 and 6 of the workflow above.
 
 ## Orchestration (Cursor)
 

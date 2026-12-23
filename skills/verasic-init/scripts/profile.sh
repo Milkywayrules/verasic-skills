@@ -6,9 +6,10 @@ verasic_profile_normalize() {
     cursor) echo cursor ;;
     agent|skills|skills-only|generic) echo agent ;;
     cursor-hybrid|hybrid) echo cursor-hybrid ;;
+    claude|claude-code) echo claude ;;
     auto|"") echo auto ;;
     *)
-      echo "init: unknown profile: $1 (use cursor, agent, cursor-hybrid, or auto)" >&2
+      echo "init: unknown profile: $1 (use cursor, claude, agent, cursor-hybrid, or auto)" >&2
       return 1
       ;;
   esac
@@ -30,6 +31,41 @@ verasic_profile_has_cursor_ux() {
     [[ -f "$f" ]] && return 0
   done
   return 1
+}
+
+# Prints the plugin root when init.sh runs from a Claude Code plugin install.
+verasic_profile_plugin_root() {
+  local root
+  root="$(cd "$INVOKED_SKILLS_ROOT/.." && pwd)"
+  [[ -f "$root/.claude-plugin/plugin.json" && -d "$root/claude/rules" ]] || return 1
+  [[ "$root" != "$REPO_ROOT" ]] || return 1
+  printf '%s' "$root"
+}
+
+# Copy the scoped rules from the plugin into .claude/rules/. The disclosure rule
+# is not in claude/rules/: its own wire script writes it from the skill asset.
+verasic_profile_install_claude_rules() {
+  local plugin_root="$1" skill_root="$2" scope_csv="$3"
+  local line skill relpath kind name src dest copied=0 current=0
+
+  while IFS= read -r line; do
+    IFS='|' read -r skill relpath kind <<< "$line"
+    [[ "$kind" == rule ]] || continue
+    verasic_profile_scope_contains "$skill" "$scope_csv" || continue
+    name="$(basename "$relpath" .mdc).md"
+    src="$plugin_root/claude/rules/$name"
+    dest="$REPO_ROOT/.claude/rules/$name"
+    [[ -f "$src" ]] || continue
+    if cmp -s "$src" "$dest"; then
+      current=$((current + 1))
+      continue
+    fi
+    mkdir -p "$REPO_ROOT/.claude/rules"
+    cp "$src" "$dest" || return 1
+    echo "profile: wrote .claude/rules/$name"
+    copied=$((copied + 1))
+  done < <(verasic_profile_skill_ux_map "$skill_root")
+  echo "profile: Claude Code rules — $copied written, $current already current"
 }
 
 verasic_profile_detect() {
@@ -380,7 +416,20 @@ verasic_profile_print_usage_scoped() {
   verasic_profile_scope_contains verasic-fusion "$scope_csv" && has_skill=true
   verasic_profile_scope_contains verasic-deep-research "$scope_csv" && has_skill=true
 
-  if [[ "$profile" == agent ]]; then
+  if [[ "$profile" == claude ]]; then
+    local cs
+    echo "   • Slash commands (scope); the full name is /verasic-skills:<name>:"
+    IFS=',' read -ra cs <<< "$scope_csv"
+    local c
+    for c in "${cs[@]}"; do
+      case "$c" in
+        ''|verasic-git-commits-convention|verasic-github-governance) ;;
+        *) echo "       /$c" ;;
+      esac
+    done
+    $has_agent && echo "   • Subagents come with the plugin — nothing to install in the repo"
+    $has_rule && echo "   • Always-on rules go to .claude/rules/ — commit them so teammates get them"
+  elif [[ "$profile" == agent ]]; then
     echo "   • Invoke by skill name for skills in scope — no /verasic-* slash UX unless you add Cursor agents/rules"
     verasic_profile_scope_contains verasic-bugbot "$scope_csv" && echo "   • verasic-bugbot — local bugbot-style code review (read SKILL.md)"
     verasic_profile_scope_contains verasic-secbot "$scope_csv" && echo "   • verasic-secbot — STRIDE security review on git diff (read SKILL.md)"
@@ -438,8 +487,10 @@ verasic_profile_print_section() {
   local rel_root="${skills_root#"$REPO_ROOT"/}"
   local init_skill="$skills_root/verasic-init"
   local remote_base latest_bundle="" ux_count=0
-  remote_base="$(verasic_profile_remote_repo_base "$init_skill")"
-  latest_bundle="$(verasic_profile_upstream_bundle_tag 2>/dev/null || true)"
+  if [[ "$profile" == cursor || "$profile" == cursor-hybrid ]]; then
+    remote_base="$(verasic_profile_remote_repo_base "$init_skill")"
+    latest_bundle="$(verasic_profile_upstream_bundle_tag 2>/dev/null || true)"
+  fi
   scope_csv="$(verasic_profile_scope_csv "$scope_csv")"
   ux_count="$(verasic_profile_count_scoped_ux_paths "$init_skill" "$scope_csv")"
   local cs=false as=false ux=false
@@ -515,6 +566,19 @@ verasic_profile_print_section() {
         echo "   on --yes: no Cursor UX files for effective scope (skill-only selection)"
       fi
     fi
+  elif [[ "$profile" == claude ]]; then
+    printf '   ok:   %-16s (%s)\n' "plugin" "$rel_root"
+    local line skill relpath kind
+    while IFS= read -r line; do
+      IFS='|' read -r skill relpath kind <<< "$line"
+      [[ "$kind" == rule ]] || continue
+      verasic_profile_scope_contains "$skill" "$scope_csv" || continue
+      verasic_profile_check_path "rules" ".claude/rules/$(basename "$relpath" .mdc).md"
+    done < <(verasic_profile_skill_ux_map "$init_skill")
+    if $cs || $as; then
+      echo "   note: skills are also installed in this repo — Claude Code uses the plugin copy for this profile"
+    fi
+    $apply || echo "   on --yes: would write the rules above that are missing or out of date"
   else
     if verasic_profile_scope_contains verasic-init "$scope_csv"; then
       if [[ -d "$skills_root/verasic-init" ]]; then

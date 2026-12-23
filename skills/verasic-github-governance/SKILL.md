@@ -2,11 +2,23 @@
 name: verasic-github-governance
 description: GitHub repo governance factory — soft hooks + CI bootstrap, plan-gated hard protection via OpenTofu. Use when creating GitHub repos, wiring branch governance, bootstrapping CI/hooks, applying branch protection, or preparing repo transfers for Verasic Labs / Milkywayrules.
 disable-model-invocation: true
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
 Security: see `references/scanner-notes.md` and upstream [SECURITY.md](https://github.com/Milkywayrules/verasic-skills/blob/main/SECURITY.md) for expected scanner signals and trust model.
 
 # Verasic GitHub Governance — Factory + Soft Enforcement
+
+## Claude Code
+
+Where this skill names `.cursor/skills/<name>/`, use `${CLAUDE_SKILL_DIR}/../<name>/`. For example:
+
+```bash
+bash "${CLAUDE_SKILL_DIR}/../verasic-github-governance-init/scripts/factory.sh"
+bash "${CLAUDE_SKILL_DIR}/scripts/doctor.sh"
+```
+
+For a mutating operation, get the user's approval first, then hand it to the `verasic-skills:verasic-github-governor` agent and say what they approved. Without that agent, do it in this conversation.
 
 ## Workflows
 

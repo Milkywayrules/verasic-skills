@@ -2,6 +2,7 @@
 name: verasic-bugbot
 description: Bugbot-like local code review. Use when the user asks to "review changes", "bugbot review", "check my diff", "find bugs in my changes", or after completing a significant code change and wanting verification before commit/PR.
 disable-model-invocation: true
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
 Security: see `references/scanner-notes.md` and upstream [SECURITY.md](https://github.com/Milkywayrules/verasic-skills/blob/main/SECURITY.md) for expected scanner signals and trust model.
@@ -11,9 +12,25 @@ Security: see `references/scanner-notes.md` and upstream [SECURITY.md](https://g
 ## Workflow
 
 1. Determine scope from the user's message: branch changes (default) or uncommitted changes. A narrower user request (e.g. "only the API layer") filters which findings to report — the diff scope stays one of the two above.
-2. In Cursor: launch the `verasic-bugbot-reviewer` subagent (`.cursor/agents/verasic-bugbot-reviewer.md`) with the repository path and scope, in the foreground, then relay its report unchanged **except** strip harness paths, skill/rule names, protocol dumps, and internal config per `verasic-agent-disclosure`.
+2. In Cursor and Claude Code: launch the `verasic-bugbot-reviewer` subagent (see the orchestration section for your host) with the repository path and scope, in the foreground, then relay its report unchanged **except** strip harness paths, skill/rule names, protocol dumps, and internal config per `verasic-agent-disclosure`.
 3. After relay: if the diff touches auth, crypto, webhooks, or user-input validation, add one cross-tip line to `/verasic-secbot` for STRIDE depth. Never auto-chain.
 4. In any agent without subagents: read `references/review-protocol.md` and execute the review yourself in this conversation, following it exactly.
+
+## Orchestration (Claude Code)
+
+In Claude Code, follow this section and skip `## Orchestration (Cursor)`. When a file of this skill names `.cursor/skills/<name>/` or `.agents/skills/<name>/`, use `${CLAUDE_SKILL_DIR}/../<name>/`.
+
+Launch the `verasic-skills:verasic-bugbot-reviewer` agent with `run_in_background: false` and this prompt:
+
+```text
+Full Repository Path: <current workspace root>
+Diff: branch changes (use 'uncommitted changes' if I said so in my message)
+Follow your system prompt fully: read full files, trace callers, apply every checklist, filter aggressively, and report in your standard output format.
+```
+
+If that agent type does not exist, launch a `general-purpose` agent instead and add: "Read `${CLAUDE_SKILL_DIR}/references/review-protocol.md` first and follow it exactly. Report only; change nothing."
+
+Then relay the report as steps 2 and 3 of the workflow above say.
 
 ## Orchestration (Cursor)
 

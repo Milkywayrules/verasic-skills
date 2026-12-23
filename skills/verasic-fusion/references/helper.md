@@ -11,6 +11,8 @@ models: <comma-separated model slugs, minimum 2>
 <your question>
 ```
 
+In Claude Code only Claude models can run: `models: opus, sonnet` (also `haiku`, `fable`).
+
 No default models. No default mode. Missing fields → the agent asks before spawning.
 
 ## Optional

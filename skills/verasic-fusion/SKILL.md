@@ -2,6 +2,7 @@
 name: verasic-fusion
 description: Multi-model fusion for exploration and decision support. Use when the user asks to "fuse", "fusion", "multi-model", "ask several models", runs /verasic-fusion, or wants board-verdict, rfc-review, tradeoff-matrix, brief-research, risk-register, devils-advocate, premortem, stakeholder-lens, or compare-to-status-quo templates across named models (e.g. composer-2.5-fast, glm-5.2-high, gemini-3-flash).
 disable-model-invocation: true
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
 Security: see `references/scanner-notes.md` and upstream [SECURITY.md](https://github.com/Milkywayrules/verasic-skills/blob/main/SECURITY.md) for expected scanner signals and trust model.
@@ -40,6 +41,20 @@ Never duplicate the protocol in chat — follow it.
 7. **Refuse** — if all subagent outputs are unusable, say so; do not invent fusion.
 8. **Degraded** — if Task/subagents unavailable, ask upfront before sequential
    single-context simulation.
+
+## Orchestration (Claude Code)
+
+In Claude Code, follow this section and skip `## Orchestration (Cursor)`. When a file of this skill names `.cursor/skills/<name>/` or `.agents/skills/<name>/`, use `${CLAUDE_SKILL_DIR}/../<name>/`.
+
+Same pre-flight, template, curation and delivery rules as the workflow above. Differences:
+
+- **Read first:** before you ask the user anything, read `references/fusion-protocol.md` and the template this run needs. The skill's read permission ends with the turn that started it.
+- **Models:** agents here run Claude models only. Accept `opus`, `sonnet`, `haiku`, `fable`, and the Claude Code aliases in `${CLAUDE_SKILL_DIR}/references/models.md`. Any other slug (`composer-2.5-fast`, `gemini-…`, `gpt-…`) is unavailable: say so before spawning and suggest a Claude roster. No silent substitution.
+- **Spawn:** one `verasic-skills:verasic-readonly-worker` agent per model, all in the same message, each with `model` set to the alias and `run_in_background: false`. If that agent type does not exist, use the `Explore` agent type.
+- **Prompt:** the subagent task prompt from the Cursor section, with `<skill-root>` = `${CLAUDE_SKILL_DIR}`.
+- **Attribution:** in `## by model`, use the names the user gave.
+
+For help, relay `${CLAUDE_SKILL_DIR}/references/helper.md` with `opus, sonnet` in place of the model names in its examples.
 
 ## Orchestration (Cursor)
 

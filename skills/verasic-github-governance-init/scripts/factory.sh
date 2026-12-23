@@ -66,6 +66,7 @@ find_skill_root() {
   local roots=(
     "$REPO_ROOT/.agents/skills/$name"
     "$REPO_ROOT/.cursor/skills/$name"
+    "$(dirname "$INIT_ROOT")/$name"   # next to this skill: plugin and other install roots
   )
   local r
   for r in "${roots[@]}"; do
@@ -79,7 +80,7 @@ find_skill_root() {
 
 GOV_ROOT="$(find_skill_root verasic-github-governance || true)"
 if [[ -z "$GOV_ROOT" ]]; then
-  echo "factory: verasic-github-governance not installed (.agents/skills or .cursor/skills)" >&2
+  echo "factory: verasic-github-governance not installed (.agents/skills, .cursor/skills, or next to this skill)" >&2
   exit 1
 fi
 

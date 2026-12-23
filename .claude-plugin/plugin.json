@@ -1,0 +1,20 @@
+{
+  "name": "verasic-skills",
+  "displayName": "Verasic skills",
+  "version": "0.2.10",
+  "description": "Local code and security review, multi-model fusion, ledger-backed research, commit convention, GitHub governance, and agent disclosure policy.",
+  "author": {
+    "name": "Verasic Labs",
+    "url": "https://github.com/Milkywayrules"
+  },
+  "homepage": "https://github.com/Milkywayrules/verasic-skills#readme",
+  "repository": "https://github.com/Milkywayrules/verasic-skills",
+  "keywords": ["code-review", "security", "fusion", "research", "git", "commits", "github", "governance"],
+  "agents": [
+    "./claude/agents/verasic-bugbot-reviewer.md",
+    "./claude/agents/verasic-secbot-reviewer.md",
+    "./claude/agents/verasic-git-commit-auditor.md",
+    "./claude/agents/verasic-github-governor.md",
+    "./claude/agents/verasic-readonly-worker.md"
+  ]
+}

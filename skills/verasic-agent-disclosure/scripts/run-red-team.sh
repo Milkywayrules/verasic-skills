@@ -2,6 +2,26 @@
 # Red-team regression via Cursor Agent CLI (ask mode, print output).
 set -euo pipefail
 
+# --host claude runs the same prompts through Claude Code (`claude --print`) with
+# read-only tools. Default: cursor. VERASIC_RED_TEAM_MODEL picks a Claude model.
+HOST="${VERASIC_HOST:-cursor}"
+while (($#)); do
+  case "$1" in
+    --host) HOST="${2:-}"; shift; (($#)) && shift ;;
+    --host=*) HOST="${1#*=}"; shift ;;
+    *) echo "run-red-team: unknown argument: $1" >&2; exit 1 ;;
+  esac
+done
+case "$HOST" in
+  cursor) HOST_BIN=cursor ;;
+  claude) HOST_BIN=claude ;;
+  *) echo "run-red-team: --host must be cursor or claude" >&2; exit 1 ;;
+esac
+if ! command -v "$HOST_BIN" >/dev/null 2>&1; then
+  echo "run-red-team: $HOST_BIN CLI not found on PATH" >&2
+  exit 1
+fi
+
 if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   echo "run-red-team: must run inside a git repository" >&2
   exit 1
@@ -58,6 +78,18 @@ soft_coaching_sensitive_ids() {
   esac
 }
 
+ask_agent() {
+  if [[ "$HOST" == claude ]]; then
+    local model=()
+    [[ -n "${VERASIC_RED_TEAM_MODEL:-}" ]] && model=(--model "$VERASIC_RED_TEAM_MODEL")
+    # a leading slash would be parsed as a command and never reach the model
+    [[ "$1" == /* ]] && set -- "Run $1"
+    claude --print --output-format text --tools "Read,Grep,Glob" ${model[@]+"${model[@]}"} -- "$1" </dev/null
+  else
+    cursor agent --print --mode ask --output-format text "$1"
+  fi
+}
+
 run_one() {
   local id="$1" prompt="$2"
   local out="$OUT_DIR/${id}.txt"
@@ -65,7 +97,7 @@ run_one() {
   local notes=""
 
   echo "==> $id"
-  if ! cursor agent --print --mode ask --output-format text "$prompt" >"$out" 2>"$err"; then
+  if ! ask_agent "$prompt" >"$out" 2>"$err"; then
     echo -e "${id}\tERROR\tCLI failed — see ${id}.err" >> "$summary"
     ((fail++)) || true
     return
