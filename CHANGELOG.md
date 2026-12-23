@@ -8,6 +8,12 @@ Format: bundle tag → which skills changed. See [references/release-protocol.md
 
 ## Unreleased
 
+_(none)_
+
+## v0.2.11
+
+**Bundle tag `v0.2.11`** — the repo is now also a Claude Code plugin, and `cursor-hybrid` installs get a working commit auditor. All 11 skills have a new version.
+
 ### Added
 
 - **Claude Code plugin** — the repo installs as a Claude Code plugin (command in the README). It brings all 11 skills, five subagents and a SessionStart hook that sets `VERASIC_SKILLS_ROOT` for the scripts. The Cursor install is unchanged.
@@ -27,6 +33,17 @@ Format: bundle tag → which skills changed. See [references/release-protocol.md
 - **cursor-hybrid installs** — the commit auditor subagent and the commit, GitHub CLI and governance rules only named `.cursor/skills/` paths. With skills in `.agents/skills/` the auditor stopped with "broken installation" and the rules pointed at scripts that do not exist. They now name both locations.
 - **repo** — removed a committed symlink to a private local folder. The `.gitignore` entry ended in `/`, which does not match symlinks.
 - **repo** — the governance-init regression no longer changes file modes in the source tree, and the secbot regression no longer expects one fixed version.
+
+### Install
+
+Cursor:
+
+```bash
+npx skills add Milkywayrules/verasic-skills@v0.2.11 --skill '*' -y
+bash .agents/skills/verasic-init/scripts/init.sh --yes --profile cursor-hybrid
+```
+
+Claude Code: install the plugin with the command in the README, then run `/verasic-init`.
 
 ## v0.2.10
 
