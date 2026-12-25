@@ -15,7 +15,7 @@ Format: bundle tag → which skills changed. See [references/release-protocol.md
 ### Changed
 
 - **verasic-init** `0.2.5` — knows the new skill.
-- **verasic-improve-and-extract** `0.1.1` — checks that content can be recovered before it deletes or overwrites it, lets the latest explicit decision win when sources conflict, searches for old names after changes, and stops for questions only when the answer affects most of the proposal.
+- **verasic-improve-and-extract** `0.1.1` — checks again, as a separate step, that content can be recovered before it deletes or overwrites it, lets the latest explicit decision win when sources conflict, searches for old names after changes, and stops for questions only when the answer affects most of the proposal.
 
 ## v0.2.11
 

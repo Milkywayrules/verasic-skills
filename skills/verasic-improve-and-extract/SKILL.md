@@ -124,7 +124,10 @@ Reply with:
 Once the user approves:
 
 1. Apply only the approved items. A general "go ahead" approves every item without a **risk** line. An item with one needs its own yes, by number or by name; list any you held back under `## skipped`.
-2. Before you delete or overwrite anything, confirm that its current content can be recovered through git or a backup. Git cannot recover untracked files or uncommitted changes. If it cannot be recovered, leave it alone and ask.
+2. Before you delete or overwrite anything, confirm that its current content can be recovered through git or a backup. Git cannot recover untracked files or uncommitted changes.
+   - Check again now, even if the proposal said it was safe. Files may have changed since.
+   - Run the check on its own and read the result before you delete. Never put the check and the delete in the same command or script.
+   - If it cannot be recovered, leave it alone and ask.
 3. Update every reference affected by a rename, move, or removal.
 4. Verify: search for every old name and path, check that links resolve, and run the project's own checks where they exist.
 5. Reply with `## changed`, `## verified` (what you ran and the result), `## skipped`, and `## failed or unverified`. Omit empty sections.
