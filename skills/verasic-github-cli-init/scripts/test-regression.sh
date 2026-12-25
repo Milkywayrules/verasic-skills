@@ -377,6 +377,25 @@ else
   fail=$((fail + 1))
 fi
 
+# --- changing repo in the same shell ---
+for name in one two; do
+  mkdir -p "$TMP/switch-$name"
+  setup_repo "$TMP/switch-$name"
+  printf '%s\n' "GH_TOKEN=\"token-$name\"" "GH_REPO='acme/$name'" > .github-agent.local
+  chmod 600 .github-agent.local
+done
+LOADER="$SKILL_ROOT/scripts/load-gh-env.sh"
+for sh in bash zsh; do
+  if ! command -v "$sh" >/dev/null 2>&1; then
+    echo "SKIP: $sh not installed"
+    continue
+  fi
+  got="$("$sh" -c 'cd "$1/switch-one" && . "$2" && cd "$1/switch-two" && . "$2" && . "$2" && echo "$GH_TOKEN $GH_REPO"' _ "$TMP" "$LOADER" 2>&1)" || true
+  assert "$sh: the second repo gets its own token and slug" "test '$got' = 'token-two acme/two'"
+  got="$("$sh" -c 'export GH_TOKEN=from-ci; cd "$1/switch-one" && . "$2" && cd "$1/switch-two" && . "$2" && echo "$GH_TOKEN $GH_REPO"' _ "$TMP" "$LOADER" 2>&1)" || true
+  assert "$sh: a token set outside the loader wins" "test '$got' = 'from-ci acme/two'"
+done
+
 echo "---"
 echo "regression: $pass passed, $fail failed"
 [[ "$fail" -eq 0 ]]

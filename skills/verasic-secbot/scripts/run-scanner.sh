@@ -20,7 +20,8 @@ declare -a FILES=("$@")
 TIMEOUT="${VERASIC_SCANNER_TIMEOUT:-120}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-RULES_DIR="$SKILL_ROOT/rules/opengrep"
+# Own rules survive plugin updates when they live outside the skill folder.
+RULES_BASE="${VERASIC_SCANNER_RULES:-$SKILL_ROOT/rules}"
 
 skip() {
   echo "Scanner: $*" >&2
@@ -35,78 +36,73 @@ if ((${#FILES[@]} == 0)); then
   skip "skipped (no changed source files)"
 fi
 
+# stock macOS has no timeout(1)
+limited() {
+  if command -v timeout >/dev/null 2>&1; then timeout "$TIMEOUT" "$@"; else "$@"; fi
+}
+
 run_opengrep() {
-  local -a args=(scan --json --quiet --)
-  if [[ -d "$RULES_DIR" ]]; then
-    args=(-f "$RULES_DIR" "${args[@]}")
-  else
-    args=(-f p/default "${args[@]}")
-  fi
-  # p/default may fetch registry rules — prefer shipping rules/opengrep/ for offline use
-  timeout "$TIMEOUT" opengrep "${args[@]}" "${FILES[@]}" 2>/dev/null
+  local rules=p/default   # fetched from the registry; add your own rules for offline scans
+  [[ -d "$RULES_BASE/opengrep" ]] && rules="$RULES_BASE/opengrep"
+  limited opengrep scan --json --quiet -f "$rules" -- "${FILES[@]}" 2>/dev/null
 }
 
 run_semgrep() {
-  if [[ -d "$SKILL_ROOT/rules/semgrep" ]]; then
-    timeout "$TIMEOUT" semgrep scan --config "$SKILL_ROOT/rules/semgrep" --json --quiet -- "${FILES[@]}" 2>/dev/null
-  else
-    return 1
-  fi
+  limited semgrep scan --json --quiet --metrics=off --config "$RULES_BASE/semgrep" -- "${FILES[@]}" 2>/dev/null
 }
 
+# JSON on stdin -> findings on stdout. Fails on anything that is not a scan result,
+# so a broken scan is never mistaken for a clean one. The program goes in through -c:
+# a heredoc would take over stdin and drop the scanner output.
 emit_from_json() {
-  python3 - <<'PY'
+  python3 -c '
 import json, sys
 
-raw = sys.stdin.read().strip()
-if not raw:
-    sys.exit(0)
 try:
-    data = json.loads(raw)
-except json.JSONDecodeError:
-    sys.exit(0)
-
-results = data.get("results") or data.get("matches") or []
+    results = json.load(sys.stdin)["results"]
+except (ValueError, KeyError, TypeError):
+    sys.exit(1)
 for hit in results:
-    path = hit.get("path") or hit.get("file") or "?"
-    start = hit.get("start") or {}
-    line = start.get("line") or hit.get("line") or "?"
-    rule = hit.get("check_id") or hit.get("rule_id") or hit.get("rule") or "rule"
-    msg = hit.get("extra", {}).get("message") or hit.get("message") or str(rule)
-    print(f"Source: Deterministic")
-    print(f"Category: {rule}")
-    print(f"Location: {path}:{line}")
-    print(f"Confidence: High (9/10)")
-    print(f"Finding: {msg}")
+    rule = hit.get("check_id") or "rule"
+    line = (hit.get("start") or {}).get("line") or "?"
+    message = (hit.get("extra") or {}).get("message") or rule
+    print("Source: Deterministic")
+    print("Category:", rule)
+    print("Location: %s:%s" % (hit.get("path") or "?", line))
+    print("Confidence: High (9/10)")
+    print("Finding:", " ".join(message.split()))
     print("---")
-PY
+print("Scanner: %s ran, %d finding(s)" % (sys.argv[1], len(results)), file=sys.stderr)
+' "$1"
 }
+
+# scan name -> print findings; returns 1 when the scan failed. Scanners exit
+# non-zero for some partial scans, so the JSON decides, not the exit code.
+scan() {
+  local out
+  out="$("run_$1")" || true
+  printf '%s' "$out" | emit_from_json "$1"
+}
+
+have() { command -v "$1" >/dev/null 2>&1; }
+
+command -v python3 >/dev/null 2>&1 || skip "skipped (python3 not installed)"
 
 case "$SCANNER" in
   opengrep)
-    command -v opengrep >/dev/null 2>&1 || skip "skipped (opengrep not installed)"
-    run_opengrep | emit_from_json || skip "skipped (opengrep failed)"
+    have opengrep || skip "skipped (opengrep not installed)"
+    scan opengrep || skip "skipped (opengrep failed)"
     ;;
   semgrep)
-    command -v semgrep >/dev/null 2>&1 || skip "skipped (semgrep not installed)"
-    run_semgrep | emit_from_json || skip "skipped (semgrep failed)"
+    have semgrep || skip "skipped (semgrep not installed)"
+    [[ -d "$RULES_BASE/semgrep" ]] || skip "skipped (semgrep has no rules: $RULES_BASE/semgrep is missing)"
+    scan semgrep || skip "skipped (semgrep failed)"
     ;;
   auto)
-    if command -v opengrep >/dev/null 2>&1; then
-      if out="$(run_opengrep)" && [[ -n "$out" ]]; then
-        echo "$out" | emit_from_json
-        exit 0
-      fi
-      if command -v semgrep >/dev/null 2>&1; then
-        run_semgrep | emit_from_json || skip "skipped (auto: opengrep empty, semgrep failed)"
-      else
-        skip "skipped (auto: opengrep empty, semgrep not installed)"
-      fi
-    elif command -v semgrep >/dev/null 2>&1; then
-      run_semgrep | emit_from_json || skip "skipped (semgrep failed)"
-    else
-      skip "skipped (no opengrep or semgrep on PATH)"
-    fi
+    if have opengrep && scan opengrep; then exit 0; fi
+    if have semgrep && [[ -d "$RULES_BASE/semgrep" ]] && scan semgrep; then exit 0; fi
+    have opengrep || have semgrep || skip "skipped (no opengrep or semgrep on PATH)"
+    skip "skipped (auto: no scanner finished; semgrep also needs rules in $RULES_BASE/semgrep)"
     ;;
   *)
     echo "run-scanner: unknown scanner: $SCANNER" >&2

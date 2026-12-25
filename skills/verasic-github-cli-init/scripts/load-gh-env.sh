@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # shellcheck shell=bash
-# Source-only GH var loader — side-effect free except exporting GH_TOKEN/GH_REPO.
+# Source-only GH var loader for bash and zsh — side-effect free except exporting
+# GH_TOKEN/GH_REPO, and VERASIC_GH_ENV_* to remember which repo they came from.
 # Does not change shell options or cwd; its `_verasic_*` helpers are unset on exit
 # (a caller's own `_verasic_*` names would be clobbered — treat the prefix as reserved).
 # Safe when the caller has set -euo pipefail active.
@@ -20,11 +21,10 @@ _verasic_extract_var() {
     value="${line#*=}"
     value="${value#"${value%%[![:space:]]*}"}"
     value="${value%"${value##*[![:space:]]}"}"
-    if [[ "$value" =~ ^\"(.*)\"$ ]]; then
-      value="${BASH_REMATCH[1]}"
-    elif [[ "$value" =~ ^\'(.*)\'$ ]]; then
-      value="${BASH_REMATCH[1]}"
-    fi
+    case "$value" in
+      \"*\") value="${value#?}"; value="${value%?}" ;;
+      \'*\') value="${value#?}"; value="${value%?}" ;;
+    esac
     printf '%s' "$value"
     return 0
   done < "$file"
@@ -33,7 +33,8 @@ _verasic_extract_var() {
 
 _verasic_load_key() {
   local key="$1"
-  local current="${!key-}"
+  local current=""
+  eval "current=\"\${$key-}\""   # works in bash and zsh; key is one of our two literals
   [[ -n "$current" ]] && return 0
 
   local value=""
@@ -44,14 +45,24 @@ _verasic_load_key() {
   [[ -n "$value" ]] || return 1
   printf -v "$key" '%s' "$value"
   export "$key"
+  VERASIC_GH_ENV_KEYS="${VERASIC_GH_ENV_KEYS:-}$key "
 }
 
 _verasic_root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 _verasic_agent_file="$_verasic_root/.github-agent.local"
 _verasic_env_file="$_verasic_root/.env.local"
 
+# Values this loader took from another repo must not follow the shell into this one.
+# Values set outside the loader (CI, your shell profile) still win.
+if [[ -n "${VERASIC_GH_ENV_ROOT:-}" && "$VERASIC_GH_ENV_ROOT" != "$_verasic_root" ]]; then
+  case "${VERASIC_GH_ENV_KEYS:-}" in *GH_TOKEN*) unset GH_TOKEN ;; esac
+  case "${VERASIC_GH_ENV_KEYS:-}" in *GH_REPO*) unset GH_REPO ;; esac
+  VERASIC_GH_ENV_KEYS=""
+fi
+
 _verasic_load_key GH_TOKEN || true
 _verasic_load_key GH_REPO || true
+export VERASIC_GH_ENV_ROOT="$_verasic_root" VERASIC_GH_ENV_KEYS="${VERASIC_GH_ENV_KEYS:-}"
 
 unset -f _verasic_extract_var _verasic_load_key
 unset _verasic_root _verasic_agent_file _verasic_env_file

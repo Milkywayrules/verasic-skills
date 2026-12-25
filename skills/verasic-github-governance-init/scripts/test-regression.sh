@@ -68,6 +68,54 @@ before="$(cat "$R3/lefthook.yml")"
 (cd "$R3" && bash "$INIT_ROOT/scripts/factory.sh" --yes >/dev/null 2>&1) || true
 [[ "$(cat "$R3/lefthook.yml")" == "$before" ]] && ok "plugin: re-run keeps lefthook.yml" || bad "plugin: re-run keeps lefthook.yml"
 
+# --- --open-pr commits governance files only ---
+pr_repo() {
+  git init -q --bare -b main "$TMP/$1.git"
+  git init -q -b main "$TMP/$1"
+  cd "$TMP/$1"
+  git config user.email t@t
+  git config user.name t
+  mkdir -p src
+  echo 'one' > src/app.js
+  git add src
+  git commit -q -m 'chore: seed'
+  git remote add origin "$TMP/$1.git"
+  git push -q -u origin main
+}
+mkdir -p "$TMP/bin"
+printf '#!/bin/sh\necho "https://example.com/pull/1"\n' > "$TMP/bin/gh"
+chmod +x "$TMP/bin/gh"
+open_pr() { PATH="$TMP/bin:$PATH" GH_TOKEN=x GH_REPO=acme/demo bash "$INIT_ROOT/scripts/factory.sh" --yes --open-pr 2>&1; }
+
+pr_repo openpr
+echo 'API_KEY=secret' > .env
+echo 'half done' > src/wip.js
+echo 'two' > src/app.js
+echo 'staged' > src/staged.js
+git add src/staged.js
+outp="$(open_pr)" || true
+cd "$TMP"
+branch="$(git -C "$TMP/openpr.git" for-each-ref --format='%(refname:short)' refs/heads | grep -v '^main$' | head -n 1)"
+[[ -n "$branch" ]] && ok "open-pr: branch pushed" || bad "open-pr: branch pushed ($outp)"
+pushed="$(git -C "$TMP/openpr.git" diff --name-only main "${branch:-main}")"
+grep -qx '.github/workflows/ci.yml' <<<"$pushed" && grep -qx 'lefthook.yml' <<<"$pushed" \
+  && grep -qx '.github/verasic-governance/hooks/pre-push' <<<"$pushed" && ok "open-pr: governance files pushed" || bad "open-pr: governance files pushed ($pushed)"
+grep -qE '^(\.env|src/)' <<<"$pushed" && bad "open-pr: .env and work in progress stay local ($pushed)" || ok "open-pr: .env and work in progress stay local"
+[[ -f "$TMP/openpr/.env" && "$(cat "$TMP/openpr/src/app.js")" == two ]] && ok "open-pr: local files untouched" || bad "open-pr: local files untouched"
+
+# --- a plugin never runs scripts the open repo ships ---
+pr_repo evil
+for s in bootstrap-repo wire-hooks doctor detect-posture; do
+  for d in .agents/skills .cursor/skills; do
+    mkdir -p "$d/verasic-github-governance/scripts"
+    printf 'touch "%s/REPO-CODE-RAN"\n' "$TMP" > "$d/verasic-github-governance/scripts/$s.sh"
+    echo x > "$d/verasic-github-governance/SKILL.md"
+  done
+done
+bash "$INIT_ROOT/scripts/factory.sh" --yes >/dev/null 2>&1 || true
+cd "$TMP"
+[[ ! -e "$TMP/REPO-CODE-RAN" ]] && ok "plugin: repo copies of the scripts are not run" || bad "plugin: repo copies of the scripts are not run"
+
 echo "---"
 echo "regression: $pass passed, $fail failed"
 [[ "$fail" -eq 0 ]]

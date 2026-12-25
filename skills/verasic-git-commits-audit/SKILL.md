@@ -1,7 +1,6 @@
 ---
 name: verasic-git-commits-audit
 description: Pre-push commit history audit against the Verasic commit convention. Use when the user asks to "audit commits", "check commit messages", "clean commit history", or before push/PR to verify branch history.
-disable-model-invocation: true
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 

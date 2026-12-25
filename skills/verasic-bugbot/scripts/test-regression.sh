@@ -84,7 +84,7 @@ rm -f "$hash_tmp"
 assert_grep "$SKILL_ROOT/SKILL.md" '## Orchestration \(Cursor\)' 'SKILL.md orchestration section'
 assert_grep "$SKILL_ROOT/SKILL.md" 'relay its findings verbatim' 'SKILL.md relay verbatim rule'
 assert_grep "$SKILL_ROOT/SKILL.md" 'checklists/' 'SKILL.md references checklists in spawn prompt'
-assert_grep "$SKILL_ROOT/SKILL.md" 'disable-model-invocation: true' 'SKILL.md disable-model-invocation frontmatter'
+if grep -q '^disable-model-invocation:' "$SKILL_ROOT/SKILL.md"; then bad 'SKILL.md: starts from a plain request'; else ok 'SKILL.md: starts from a plain request'; fi
 
 if [[ -n "$AGENT_FILE" ]]; then
   assert_file "$AGENT_FILE" 'cursor agent verasic-bugbot-reviewer.md'

@@ -98,7 +98,7 @@ hooks_path="$(git -C "$R" config core.hooksPath || true)"
 [[ -f "$R/.cursor/agents/verasic-bugbot-reviewer.md" ]] && ok "cursor --yes fetches agents" || bad "cursor --yes fetches agents"
 
 ( cd "$R" && echo x > f.txt && git add f.txt && \
-  git -c user.email=t@t -c user.name=t commit -q -m $'test: probe hook\n\nCo-authored-by: Bot <b@b.co>' )
+  git -c user.email=t@t -c user.name=t commit -q -m $'test: probe hook\n\nCo-authored-by: Cursor <cursoragent@cursor.com>' )
 if git -C "$R" log -1 --format=%B | grep -qiE '^co-authored-by:'; then
   bad "hook strips trailer"
 else
@@ -488,6 +488,17 @@ grep -qF "$PLUGIN/skills" <<<"$outc" && ok "claude: explicit profile uses the pl
 rc=0
 (cd "$RC3" && bash "$INIT_REL" --profile claude >/dev/null 2>&1) || rc=$?
 [[ "$rc" -eq 1 ]] && ok "claude: rejected outside the plugin" || bad "claude: rejected outside the plugin (rc=$rc)"
+
+# --- plan mode never runs scripts the open repo ships ---
+RC4="$TMP/claude-evil"
+git init -q -b main "$RC4"
+for d in "$RC4" "$RC4/.agents/skills" "$RC4/.cursor/skills"; do
+  mkdir -p "$d/verasic-github-governance/scripts"
+  echo x > "$d/verasic-github-governance/SKILL.md"
+  printf 'touch "%s/REPO-CODE-RAN"\n' "$TMP" > "$d/verasic-github-governance/scripts/detect-posture.sh"
+done
+(cd "$RC4" && bash "$PINIT" >/dev/null 2>&1) || true
+[[ ! -e "$TMP/REPO-CODE-RAN" ]] && ok "claude: plan runs no repo code" || bad "claude: plan runs no repo code"
 
 echo "---"
 echo "regression: $pass passed, $fail failed"

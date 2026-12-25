@@ -7,8 +7,8 @@ it before composing your first commit message of a session.
 ## Deterministic layer — commit-msg hook (recommended)
 
 `hooks/commit-msg` (in this skill) enforces the mechanical subset on every
-commit with zero LLM involvement: it auto-strips co-authored/generated
-attribution lines in any casing **before the commit object is written**
+commit with zero LLM involvement: it auto-strips AI co-author and generated-by
+attribution lines in any casing, keeps credit for people, **before the commit object is written**
 (verified against the Cursor Agent wrapper — the injected trailer never lands),
 and rejects bad type prefixes, uppercase summary starts, trailing periods,
 emoji subjects, and missing blank lines. AI-language smells only warn — that
@@ -50,14 +50,14 @@ Two limits to know:
 2. Optional pre-check on the draft:
 
 ```bash
-printf '%s' "$MSG" | grep -qiE '^co-authored-by:' && echo 'draft has trailer'
+printf '%s' "$MSG" | grep -qiE '^co-authored-by:.*(noreply@anthropic\.com|cursoragent@cursor\.com|copilot|codex|noreply@openai\.com|gemini-code-assist|devin-ai)' && echo 'draft has trailer'
 ```
 
 3. `git commit` (HEREDOC message so casing stays intentional).
 4. **Verify** (line-anchored, case-insensitive — do not grep bare `co-authored-by`; subject text can false-positive):
 
 ```bash
-git log -1 --format=%B | grep -qiE '^co-authored-by:' && echo 'TRAILER PRESENT' || echo 'clean'
+git log -1 --format=%B | grep -qiE '^co-authored-by:.*(noreply@anthropic\.com|cursoragent@cursor\.com|copilot|codex|noreply@openai\.com|gemini-code-assist|devin-ai)' && echo 'TRAILER PRESENT' || echo 'clean'
 ```
 
 5. If **clean** → done.
@@ -134,7 +134,7 @@ PARENT=$(git rev-parse HEAD~1)
 TREE=$(git rev-parse 'HEAD^{tree}')
 COMMIT=$(printf '%s' "$MSG" | git commit-tree "$TREE" -p "$PARENT")
 git reset --hard "$COMMIT"
-git log -1 --format=%B | grep -qiE '^co-authored-by:' && echo 'TRAILER STILL PRESENT' || echo 'clean'
+git log -1 --format=%B | grep -qiE '^co-authored-by:.*(noreply@anthropic\.com|cursoragent@cursor\.com|copilot|codex|noreply@openai\.com|gemini-code-assist|devin-ai)' && echo 'TRAILER STILL PRESENT' || echo 'clean'
 ```
 
 - **First commit in the repository** (unborn parent — `git rev-parse HEAD~1` fails): omit `-p "$PARENT"`. A first commit on a normal feature branch still has a parent — use the recipe as written.
@@ -144,9 +144,9 @@ git log -1 --format=%B | grep -qiE '^co-authored-by:' && echo 'TRAILER STILL PRE
 
 ```bash
 if git rev-parse --abbrev-ref '@{upstream}' >/dev/null 2>&1; then
-  git log '@{upstream}..HEAD' --format=%B | grep -qiE '^co-authored-by:' && echo 'TRAILER IN UNPUSHED RANGE' || echo 'clean'
+  git log '@{upstream}..HEAD' --format=%B | grep -qiE '^co-authored-by:.*(noreply@anthropic\.com|cursoragent@cursor\.com|copilot|codex|noreply@openai\.com|gemini-code-assist|devin-ai)' && echo 'TRAILER IN UNPUSHED RANGE' || echo 'clean'
 else
-  git log --format=%B | grep -qiE '^co-authored-by:' && echo 'TRAILER IN HISTORY' || echo 'clean'
+  git log --format=%B | grep -qiE '^co-authored-by:.*(noreply@anthropic\.com|cursoragent@cursor\.com|copilot|codex|noreply@openai\.com|gemini-code-assist|devin-ai)' && echo 'TRAILER IN HISTORY' || echo 'clean'
 fi
 ```
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # verasic-git-commits-convention — deterministic commit-msg hook (layer 0 of the convention).
 #
-# strips co-authored/AI attribution lines and rejects mechanical style
+# strips AI attribution lines and rejects mechanical style
 # violations before the commit object is written. judgment calls (AI voice,
 # why-not-what bodies) stay with the rule digest and the pre-push audit.
 #
@@ -18,10 +18,15 @@ set -u
 
 MSG_FILE="${1:?usage: commit-msg <message-file>}"
 
-# --- auto-strip attribution lines (near-zero false-positive forms only) ---
-# line-anchored trailer/link forms; prose like "generated with openapi codegen"
-# is untouched because it lacks the trailer colon / markdown-link bracket.
-strip_pattern='^co-authored-by:|^claude-session:|^generated-with:|^generated with \[|^🤖|^(signed-off-by|reviewed-by):.*(\bai\b|copilot|chatgpt|gemini|\bgpt\b|noreply@anthropic\.com|cursoragent@cursor\.com|claude code)'
+# --- auto-strip AI attribution lines (near-zero false-positive forms only) ---
+# credit for people stays: a trailer goes only when it names an AI tool or uses
+# an AI tool's address. names that are also given names (Claude, Devin, Ai) count
+# only when no address follows them.
+ai_tool='claude (code|opus|sonnet|haiku|fable)|cursor agent|(github )?copilot|chatgpt|gpt-?[0-9]|openai codex|gemini (code|cli|[0-9])|google jules|devin ai|aider|ai (assistant|agent)'
+ai_bare='claude|cursor|codex|gemini|gpt|jules|devin|grok|ai'
+ai_mail='(noreply|codex)@(anthropic|openai)\.com|cursoragent@cursor\.com|copilot@users\.noreply\.github\.com|(copilot[a-z-]*|devin-ai-integration|gemini-code-assist|google-labs-jules|claude|cursor|chatgpt-codex-connector)\[bot\]|@aider\.chat'
+strip_pattern="^(co-authored-by|signed-off-by|reviewed-by|assisted-by|generated-by):[[:space:]]*((${ai_tool})([^a-z].*)?|(${ai_bare})[[:space:]]*|.*(${ai_mail}).*)\$"
+strip_pattern="$strip_pattern|^claude-session:|^generated-with:|^generated with \\[|^generated (with|by) (${ai_tool})|^🤖"
 stripped=0
 if grep -qiE "$strip_pattern" "$MSG_FILE"; then
   tmp="$(mktemp)"
@@ -34,7 +39,13 @@ fi
 
 # --- checks run on the comment-free message ---
 clean="$(grep -v '^#' "$MSG_FILE" || true)"
+# git drops blank lines at the top, so the subject is the first line with text
+clean="$(printf '%s\n' "$clean" | sed '/[^[:space:]]/,$!d')"
 subject="$(printf '%s\n' "$clean" | head -n1)"
+# "git commit -m '# Title'" keeps the line, so a message of comments only is not empty
+if [[ -z "$subject" && "$stripped" -eq 0 ]] && grep -q '^#[^#]' "$MSG_FILE" && ! grep -qi 'please enter the commit message' "$MSG_FILE"; then
+  subject="$(grep -m1 '^#' "$MSG_FILE")"
+fi
 
 # a message that was ONLY attribution lines must not slip through as empty
 if [ "$stripped" -eq 1 ] && ! printf '%s' "$clean" | grep -q '[^[:space:]]'; then
@@ -45,7 +56,7 @@ fi
 # git-generated messages pass through untouched
 # (empty passes: git itself aborts commits with empty messages)
 case "$subject" in
-  Merge\ *|Revert\ *|fixup!*|squash!*|amend!*|'') exit 0 ;;
+  "Merge branch"*|"Merge remote-tracking branch"*|"Merge pull request"*|"Merge tag"*|"Merge commit"*|"Merge "*" into "*|'Revert "'*|'Reapply "'*|fixup!*|squash!*|amend!*|'') exit 0 ;;
 esac
 
 failed=0

@@ -5,6 +5,7 @@ VERSION
 scripts/bootstrap.sh
 scripts/check-gh.sh
 scripts/load-gh-env.sh
+scripts/parse-gh-repo.sh
 references/setup-protocol.md
 templates/.envrc
 integrity.sha256

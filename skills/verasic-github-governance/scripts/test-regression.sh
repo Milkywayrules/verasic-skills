@@ -416,6 +416,34 @@ cd "$TMP/repo"
 printf '# my own job\n' >> .github/workflows/ci.yml
 assert "re-running bootstrap keeps an edited ci.yml" "bash $BOOT >/dev/null 2>&1; grep -q 'my own job' .github/workflows/ci.yml"
 
+# --- a failed job must fail 'ci', not skip it ---
+DOCTOR=".cursor/skills/verasic-github-governance/scripts/doctor.sh"
+WIRE=".cursor/skills/verasic-github-governance/scripts/wire-hooks.sh"
+for t in ci.yml ci-turborepo.yml; do
+  tpl="$SKILL_ROOT/templates/.github/workflows/$t"
+  assert "$t: ci runs after a failed job" "sed -n '/^  ci:/,\$p' '$tpl' | grep -qE '^    if: always\\(\\)'"
+  sed -n '/^  ci:/,$p' "$tpl" | awk '/^        run: \|/ { on = 1; next } on && !/^          / { exit } on { print substr($0, 11) }' > "$TMP/gate.sh"
+  assert "$t: all success passes" "RESULTS='success success' bash '$TMP/gate.sh' >/dev/null"
+  for res in failure cancelled skipped; do
+    assert "$t: $res fails" "! RESULTS='success $res' bash '$TMP/gate.sh' >/dev/null"
+  done
+done
+setup_repo "$TMP/skipgate"
+bash "$BOOT" >/dev/null 2>&1 || true
+out="$(bash $DOCTOR 2>&1 || true)"
+assert "doctor accepts the shipped ci job" "grep -q \"CI job named 'ci'\" <<<\"\$out\" && ! grep -q \"job 'ci' is skipped\" <<<\"\$out\""
+sed '/if: always()/d' .github/workflows/ci.yml > ci.tmp && mv ci.tmp .github/workflows/ci.yml
+out="$(bash $DOCTOR 2>&1 || true)"
+assert "doctor warns when ci can be skipped" "grep -q \"job 'ci' is skipped\" <<<\"\$out\""
+
+# --- commit-msg wired first, lefthook later ---
+setup_repo "$TMP/order"
+git config core.hooksPath .cursor/skills/verasic-git-commits-convention/hooks
+mkdir -p .cursor/skills/verasic-git-commits-convention/hooks
+[[ -f .cursor/skills/verasic-git-commits-convention/hooks/commit-msg ]] || cp "$SKILL_ROOT/../verasic-git-commits-convention/hooks/commit-msg" .cursor/skills/verasic-git-commits-convention/hooks/
+bash "$BOOT" >/dev/null 2>&1 || true
+assert "our own core.hooksPath gives way to lefthook" "bash $WIRE >/dev/null 2>&1; test -z \"\$(git config --local core.hooksPath)\" && test -f .git/hooks/pre-push"
+
 echo "---"
 echo "regression: $pass passed, $fail failed"
 [[ "$fail" -eq 0 ]]

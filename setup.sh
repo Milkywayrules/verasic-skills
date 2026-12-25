@@ -5,7 +5,14 @@ REPO="https://github.com/Milkywayrules/verasic-skills"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-git clone --quiet --depth 1 "$REPO" "$TMP"
+# Install the release this script belongs to, not whatever main holds today.
+# VERASIC_REF picks another tag or branch.
+RELEASE=v0.2.11
+REF="${VERASIC_REF:-$RELEASE}"
+if ! git clone --quiet --depth 1 --branch "$REF" "$REPO" "$TMP" 2>/dev/null; then
+  echo "setup: could not fetch $REF from $REPO. Nothing was installed. If the release is not published yet, run with VERASIC_REF=main." >&2
+  exit 1
+fi
 
 mkdir -p .cursor/agents .cursor/rules .cursor/skills
 cp -r "$TMP/cursor/agents/." .cursor/agents/

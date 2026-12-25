@@ -1,7 +1,7 @@
 # Verasic Git Commits Convention
 
 Hard commit convention for AI-assisted workflows. Every commit — human or
-agent — follows one message style, carries no co-authored/AI trailers, and
+agent — follows one message style, carries no AI co-author trailers, and
 reads like a teammate explaining why, never like a session log.
 
 Battle-tested daily on Verasic and Autopedia repos for months before being

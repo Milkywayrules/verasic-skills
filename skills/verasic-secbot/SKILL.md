@@ -1,7 +1,6 @@
 ---
 name: verasic-secbot
-description: STRIDE security review on git diff with optional deterministic scanner. Use when the user asks to "security review", "review for security", "STRIDE review", "check my diff for vulnerabilities", or before commit/PR when auth, crypto, webhooks, or untrusted input changed.
-disable-model-invocation: true
+description: Find security holes in the current git changes. STRIDE and OWASP pass over the diff with exploit scenarios, confidence scores and an optional scanner. Use whenever the user asks for a security review or about vulnerabilities in their changes, diff, branch or PR ("security review", "is this diff safe", "STRIDE review"), or before commit when auth, crypto, webhooks or untrusted input changed.
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 

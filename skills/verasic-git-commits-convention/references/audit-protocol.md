@@ -100,11 +100,11 @@ trailers and AI-session language.
 ### B. Forbidden trailers and meta lines
 
 ```bash
-git log -1 --format=%B <hash> | grep -qiE '^co-authored-by:' && echo FAIL
+git log -1 --format=%B <hash> | grep -qiE '^co-authored-by:.*(noreply@anthropic\.com|cursoragent@cursor\.com|copilot|codex|noreply@openai\.com|gemini-code-assist|devin-ai)' && echo FAIL
 ```
 
-Any line-anchored `Co-authored-by:` in **any casing** fails (not bare
-`co-authored-by` mid-prose). Also fail on generation/meta lines anywhere in
+A line-anchored `Co-authored-by:` that credits an AI tool fails in **any casing**
+(not bare `co-authored-by` mid-prose). One that names a person passes. Also fail on generation/meta lines anywhere in
 the body: `Generated-with:`, `Generated with [`, `🤖 Generated`,
 `Signed-off-by: AI`, `Reviewed-by: Copilot`.
 
@@ -168,7 +168,7 @@ introduced them.
 
 | Tier            | Meaning                                                                                       |
 | --------------- | ---------------------------------------------------------------------------------------------- |
-| **Blocker**     | co-authored trailer (any casing), generation/meta lines, doc/AI files committed               |
+| **Blocker**     | AI co-author trailer (any casing), generation/meta lines, doc/AI files committed               |
 | **Style**       | Verasic casing / structure violations                                                          |
 | **AI language** | session, planning, orchestration, or assistant-voice references (rewrite message before push)  |
 
@@ -188,7 +188,7 @@ End with tallies: `clean: N`, `violations: N` per tier, and **PASS / FAIL** over
 BASE=$(git merge-base HEAD "$BASE_REF")
 NEW=$BASE
 for c in $(git rev-list --reverse --no-merges "$BASE..HEAD"); do
-  MSG=$(git log -1 --format=%B "$c" | grep -viE '^co-authored-by:' || true)
+  MSG=$(git log -1 --format=%B "$c" | grep -viE '^co-authored-by:.*(noreply@anthropic\.com|cursoragent@cursor\.com|copilot|codex|noreply@openai\.com|gemini-code-assist|devin-ai)' || true)
   NEW=$(printf '%s' "$MSG" | \
     GIT_AUTHOR_NAME="$(git log -1 --format=%an "$c")" \
     GIT_AUTHOR_EMAIL="$(git log -1 --format=%ae "$c")" \

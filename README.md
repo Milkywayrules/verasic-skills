@@ -17,7 +17,7 @@ Agent skills by Verasic Labs, built for AI-assisted development workflows.
   verify-before-cite, 5-axis confidence scoring, and optional drill rounds.
   T2 workers (Hunter, Practitioner, Skeptic, Arbiter) plus optional T3 fetch.
 - **verasic-git-commits-convention** — hard commit convention plus deterministic
-  commit-msg hook. One message style for humans and agents, no co-authored/AI trailers,
+  commit-msg hook. One message style for humans and agents, no AI co-author trailers,
   no AI-session language in messages.
 - **verasic-git-commits-audit** — pre-push commit history audit (spawn auditor subagent).
 - **verasic-agent-disclosure** — block harness, skill, router, and protocol
