@@ -5,12 +5,11 @@ REPO="https://github.com/Milkywayrules/verasic-skills"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-# Install the release this script belongs to, not whatever main holds today.
-# VERASIC_REF picks another tag or branch.
-RELEASE=v0.2.11
-REF="${VERASIC_REF:-$RELEASE}"
-if ! git clone --quiet --depth 1 --branch "$REF" "$REPO" "$TMP" 2>/dev/null; then
-  echo "setup: could not fetch $REF from $REPO. Nothing was installed. If the release is not published yet, run with VERASIC_REF=main." >&2
+# VERASIC_REF pins a release tag, for example VERASIC_REF=v0.2.11. Without it you get
+# the latest main, even when you fetched this script from a tag.
+REF="${VERASIC_REF:-main}"
+if ! git clone --quiet --depth 1 --branch "$REF" "$REPO" "$TMP"; then
+  echo "setup: could not fetch $REF from $REPO. Nothing was installed." >&2
   exit 1
 fi
 

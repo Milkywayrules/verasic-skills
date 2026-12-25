@@ -41,6 +41,7 @@ Agent skills by Verasic Labs, built for AI-assisted development workflows.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Milkywayrules/verasic-skills/main/setup.sh | bash
+# pin a release: … | VERASIC_REF=v0.2.11 bash
 ```
 
 Re-run the same command anytime to update (it overwrites shipped files; extra files you added survive).

@@ -45,6 +45,4 @@ if [[ -f "$PLUGIN_JSON" ]]; then
   sed -i "s/\"version\": \"[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\"/\"version\": \"${tag#v}\"/" "$PLUGIN_JSON"
 fi
 
-sed -i "s/^RELEASE=v[0-9][0-9.]*$/RELEASE=${tag}/" "$REPO_ROOT/setup.sh"
-
-echo "sync-bundle-tag: ${tag} → ${#PIN_FILES[@]} pin files + verasic-cursor-map.md + plugin.json + setup.sh"
+echo "sync-bundle-tag: ${tag} → ${#PIN_FILES[@]} pin files + verasic-cursor-map.md + plugin.json"

@@ -42,14 +42,6 @@ if [[ -f "$REPO_ROOT/skills/verasic-init/references/bundle-tag.txt" ]]; then
   bad "retired skills/verasic-init/references/bundle-tag.txt still present — remove it"
 fi
 
-if [[ -f "$REPO_ROOT/setup.sh" && -n "$expected_tag" ]]; then
-  if grep -qx "RELEASE=$expected_tag" "$REPO_ROOT/setup.sh"; then
-    ok "setup.sh installs $expected_tag"
-  else
-    bad "setup.sh does not install $expected_tag — run: bash scripts/sync-bundle-tag.sh"
-  fi
-fi
-
 declare -A PIN_BY_FILE=()
 pins=()
 

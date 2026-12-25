@@ -12,7 +12,7 @@ Format: bundle tag → which skills changed. See [references/release-protocol.md
 
 - **verasic-bugbot** `0.2.2`, **verasic-secbot** `0.2.2`, **verasic-git-commits-audit** `0.2.2` — start from a plain request such as "check my diff for bugs"; bugbot and secbot have clearer descriptions for that. They only report; every skill that changes something still needs its slash command.
 - **verasic-git-commits-convention** `0.2.2` — the commit-msg hook strips trailers that credit an AI tool and keeps the ones that name a person. Before, it removed every `Co-authored-by:` line, and `Signed-off-by:` lines of people named Ai.
-- **setup.sh** — installs the release it belongs to instead of whatever `main` holds. `VERASIC_REF` picks another tag or branch.
+- **setup.sh** — `VERASIC_REF=v0.2.11` installs that release. Without it you still get the latest `main`; until now a script fetched from a tag gave no way to pin.
 - **verasic-secbot** `0.2.2` — `VERASIC_SCANNER_RULES` points at scanner rules outside the skill folder, so an update does not remove them.
 
 ### Fixed

@@ -115,7 +115,7 @@ See `skills/verasic-github-cli-init/references/setup-protocol.md` for the full t
 ## Install paths
 
 - **`etc/cursor/agents/`** — maintainer-only standalone model-pinned subagent roster; not installed by `setup.sh` or skills.sh; markdown frontmatter only (no scripts, network, or executable content).
-- **Cursor full setup:** `curl …/setup.sh | bash` — clones the release it was written for and copies
+- **Cursor full setup:** `curl …/setup.sh | bash` — clones `main`, or the tag in `VERASIC_REF`, and copies
   rules, agents, and skills into `.cursor/`. Same trust model as
   `npx skills add`: read `SKILL.md` and scripts first; prefer a pinned tag URL over
   `main` when piping remote shell; verify `integrity.sha256` after install.
