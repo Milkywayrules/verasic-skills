@@ -415,6 +415,7 @@ verasic_profile_print_usage_scoped() {
   verasic_profile_scope_contains verasic-agent-disclosure "$scope_csv" && { has_skill=true; has_rule=true; }
   verasic_profile_scope_contains verasic-fusion "$scope_csv" && has_skill=true
   verasic_profile_scope_contains verasic-deep-research "$scope_csv" && has_skill=true
+  verasic_profile_scope_contains verasic-improve-and-extract "$scope_csv" && has_skill=true
 
   if [[ "$profile" == claude ]]; then
     local cs
@@ -435,6 +436,7 @@ verasic_profile_print_usage_scoped() {
     verasic_profile_scope_contains verasic-secbot "$scope_csv" && echo "   • verasic-secbot — STRIDE security review on git diff (read SKILL.md)"
     verasic_profile_scope_contains verasic-fusion "$scope_csv" && echo "   • verasic-fusion — multi-model fusion for exploration and decision support"
     verasic_profile_scope_contains verasic-deep-research "$scope_csv" && echo "   • verasic-deep-research — ledger-backed research with confidence scoring"
+    verasic_profile_scope_contains verasic-improve-and-extract "$scope_csv" && echo "   • verasic-improve-and-extract — improve the project and its agent setup, extract reusable assets"
     verasic_profile_scope_contains verasic-git-commits-convention "$scope_csv" && echo "   • verasic-git-commits-convention — commit convention + deterministic commit-msg hook"
     verasic_profile_scope_contains verasic-git-commits-audit "$scope_csv" && echo "   • verasic-git-commits-audit — commit history audit (read SKILL.md)"
     verasic_profile_scope_contains verasic-github-cli-init "$scope_csv" && echo "   • verasic-github-cli-init — GitHub CLI auth for local agent harnesses"
@@ -447,6 +449,7 @@ verasic_profile_print_usage_scoped() {
     verasic_profile_scope_contains verasic-secbot "$scope_csv" && slashed+=("/verasic-secbot")
     verasic_profile_scope_contains verasic-fusion "$scope_csv" && slashed+=("/verasic-fusion")
     verasic_profile_scope_contains verasic-deep-research "$scope_csv" && slashed+=("/verasic-deep-research")
+    verasic_profile_scope_contains verasic-improve-and-extract "$scope_csv" && slashed+=("/verasic-improve-and-extract")
     verasic_profile_scope_contains verasic-git-commits-audit "$scope_csv" && slashed+=("/verasic-git-commits-audit")
     verasic_profile_scope_contains verasic-github-cli-init "$scope_csv" && slashed+=("/verasic-github-cli-init")
     verasic_profile_scope_contains verasic-github-governance-init "$scope_csv" && slashed+=("/verasic-github-governance-init")

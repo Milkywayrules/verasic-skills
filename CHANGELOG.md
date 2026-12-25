@@ -8,7 +8,13 @@ Format: bundle tag → which skills changed. See [references/release-protocol.md
 
 ## Unreleased
 
-_(none)_
+### Added
+
+- **verasic-improve-and-extract** `0.1.0` — improves what a project already has, including its AI agent setup, and extracts reusable lessons into skills, agents, rules, hooks, plugins or protocols. It proposes a ranked list first and changes only what the user approves. Agents may start it, but must ask for a go-ahead before they inspect anything.
+
+### Changed
+
+- **verasic-init** `0.2.5` — knows the new skill.
 
 ## v0.2.11
 

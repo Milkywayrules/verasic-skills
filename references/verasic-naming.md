@@ -42,6 +42,12 @@ The convention skill keeps protocols (`conventions.md`, `commit-protocol.md`, `a
 | `verasic-github-governance-init` | skill    | Plan-first factory orchestrator                |
 | `verasic-github-governor`        | subagent | Governance mutations via subagent              |
 
+### Improve and extract
+
+| Name                          | Kind  | Why                                                             |
+| ----------------------------- | ----- | --------------------------------------------------------------- |
+| `verasic-improve-and-extract` | skill | Names its two outcomes; no shorter noun covers both of them |
+
 ### Init
 
 | Name           | Kind  | Why                                            |

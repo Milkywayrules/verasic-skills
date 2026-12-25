@@ -61,6 +61,7 @@ Full spec: [references/install-profiles.md](references/install-profiles.md)
 | `verasic-secbot`  | nothing — skill-only; UX via init fetch                                                                         |
 | `verasic-fusion`           | nothing — skill-only                                                                                            |
 | `verasic-deep-research`    | nothing — skill-only                                                                                            |
+| `verasic-improve-and-extract` | nothing — skill-only |
 | `verasic-agent-disclosure` | disclosure rule via `wire-rule.sh`                                                                              |
 
 Skills not installed are reported as `not installed` and skipped.

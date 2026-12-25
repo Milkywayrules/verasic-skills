@@ -12,4 +12,5 @@ verasic-bugbot|-|-|local bugbot-style code review (no repo wiring)
 verasic-secbot|-|-|STRIDE security review on git diff (skill-only wiring)
 verasic-fusion|-|-|multi-model fusion for exploration and decision support (no repo wiring)
 verasic-deep-research|-|-|verified deep research with source ledger and confidence scoring
+verasic-improve-and-extract|-|-|improve project and agent setup, extract reusable assets — proposal first (no repo wiring)
 verasic-init|-|-|this orchestrator (running it is the wiring)

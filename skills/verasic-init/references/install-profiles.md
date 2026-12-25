@@ -79,7 +79,7 @@ When you cherry-pick with `--skills` or install a subset via skills.sh, the init
 
 ### cursor
 
-- Skills-first slash: `/verasic-init`, `/verasic-bugbot`, `/verasic-secbot`, `/verasic-fusion`, `/verasic-deep-research`, `/verasic-git-commits-audit`, `/verasic-github-cli-init`, `/verasic-github-governance-init`, `/verasic-agent-disclosure`
+- Skills-first slash: `/verasic-init`, `/verasic-bugbot`, `/verasic-secbot`, `/verasic-fusion`, `/verasic-deep-research`, `/verasic-improve-and-extract`, `/verasic-git-commits-audit`, `/verasic-github-cli-init`, `/verasic-github-governance-init`, `/verasic-agent-disclosure`
 - Always-on rules: commit convention + GitHub CLI env + GitHub governance + agent disclosure (under `.cursor/rules/`)
 - Subagents: `verasic-bugbot-reviewer`, `verasic-secbot-reviewer`, `verasic-git-commit-auditor`, `verasic-github-governor` (under `.cursor/agents/`)
 

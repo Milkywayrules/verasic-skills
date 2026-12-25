@@ -7,6 +7,7 @@ on:
       - 'skills/verasic-github-governance/**'
       - 'skills/verasic-github-governance-init/**'
       - 'skills/verasic-github-cli-init/**'
+      - 'skills/verasic-improve-and-extract/**'
       - 'cursor/agents/verasic-github-governor.md'
       - 'cursor/rules/verasic-agent-disclosure.mdc'
       - 'cursor/rules/verasic-github-cli-env.mdc'
@@ -18,6 +19,7 @@ on:
       - 'skills/verasic-github-governance/**'
       - 'skills/verasic-github-governance-init/**'
       - 'skills/verasic-github-cli-init/**'
+      - 'skills/verasic-improve-and-extract/**'
       - 'cursor/agents/verasic-github-governor.md'
       - 'cursor/rules/verasic-agent-disclosure.mdc'
       - 'cursor/rules/verasic-github-cli-env.mdc'
@@ -34,6 +36,7 @@ jobs:
           - verasic-github-governance
           - verasic-github-governance-init
           - verasic-github-cli-init
+          - verasic-improve-and-extract
     steps:
       - uses: actions/checkout@v4
       - name: lefthook (governance tests push through real hooks)
