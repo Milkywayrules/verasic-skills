@@ -145,6 +145,9 @@ else
   ok 'manifest check skipped (installed layout)'
 fi
 
+assert_grep "$SKILL_ROOT/SKILL.md" '`report.promote` . `local`' 'reports stay out of git by default'
+if grep -rq 'mkdir -p verasic' "$SKILL_ROOT/references" "$SKILL_ROOT/SKILL.md"; then bad 'no tracked report folder by default'; else ok 'no tracked report folder by default'; fi
+
 # --- run-scanner.sh with stand-in scanners ---
 SCAN="$SKILL_ROOT/scripts/run-scanner.sh"
 T="$(mktemp -d)"

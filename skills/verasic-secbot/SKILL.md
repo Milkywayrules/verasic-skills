@@ -18,7 +18,7 @@ Security: see `references/scanner-notes.md` and upstream [SECURITY.md](https://g
 | `scanner` | `off` |
 | `strictness` | `strict` |
 | `report.write` | `true` |
-| `report.promote` | `both` |
+| `report.promote` | `local` |
 | `trackedDir` | `verasic` |
 | `localDir` | `.verasic` |
 

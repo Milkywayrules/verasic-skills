@@ -154,14 +154,17 @@ When `securityReview.report.write` is true (default), write markdown copies of t
 On first report write, ensure artifact dirs exist — no config file scaffold:
 
 ```bash
-mkdir -p verasic/security-reviews .verasic/security-reviews
+mkdir -p .verasic/security-reviews
+[ -e .verasic/.gitignore ] || printf '*\n' > .verasic/.gitignore
 ```
+
+A report describes holes that are still open, so it stays out of git unless the user says `save tracked`. The `.gitignore` inside the folder hides the folder itself, without touching the repo's own.
 
 | Destination | When |
 | --- | --- |
 | `{localDir}/security-reviews/<timestamp>-<slug>.md` | when `report.write` is true (default `.verasic/security-reviews/`) |
-| `{trackedDir}/security-reviews/<timestamp>-<slug>.md` | when `report.promote` is `tracked` or `both`, and findings exist OR user passed `save tracked` |
-| *(none — tracked)* | when `report.promote` is `local` — local artifact only, no tracked write |
+| `{trackedDir}/security-reviews/<timestamp>-<slug>.md` | only when the user passed `save tracked` (same as `report.promote: both`); create the folder then |
+| *(none — tracked)* | default (`report.promote: local`) |
 
 Use ISO-ish timestamp + short slug from branch or scope. Include the legend and full report body.
 

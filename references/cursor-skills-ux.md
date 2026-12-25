@@ -53,7 +53,7 @@ Centralized repo config may return later as **TBD** package-oriented tooling, fo
 
 **That tooling does not exist today.** Do not document or scaffold `verasic.config.ts` / `.verasicrc` as shipped product surface until a kit ships.
 
-Artifact directories (`verasic/security-reviews/`, `.verasic/security-reviews/`) are created on first secbot report write — no config file scaffold.
+The local report folder (`.verasic/security-reviews/`) is created on first secbot report write, `verasic/security-reviews/` only on `save tracked` — no config file scaffold.
 
 ## Maintainer checks
 
