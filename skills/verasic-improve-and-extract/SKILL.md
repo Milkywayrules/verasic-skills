@@ -67,11 +67,16 @@ Review the history and inspect the current state. Look for:
 - workflows, knowledge, preferences, and pitfalls worth reusing
 - past decisions that no longer make sense; challenge them, and explain why
 
+When sources conflict, the user's latest explicit decision wins. Code shows what happens now, not necessarily what was intended. If it is still unclear which one is current, ask as described in Phase 2.
+
 If there is too much for one pass, start with what matters most and list what remains.
 
 ## Phase 2: ask if blocked
 
-If you need the user's input before you can decide what to recommend, reply with **only** numbered questions, then stop and wait. No partial recommendations. Do not ask what you can find out yourself.
+Do not ask what you can find out yourself. For the rest:
+
+- **The answer affects most of the proposal:** reply with **only** numbered questions, then stop and wait. No partial recommendations.
+- **The answer affects only some items:** go on to Phase 3. Put the question under `## need from you` and name the items that depend on it. Those items are not approved until the user answers, even after a general "go ahead".
 
 ## Phase 3: propose
 
@@ -119,9 +124,13 @@ Reply with:
 Once the user approves:
 
 1. Apply only the approved items. A general "go ahead" approves every item without a **risk** line. An item with one needs its own yes, by number or by name; list any you held back under `## skipped`.
-2. Update every reference affected by a rename, move, or removal.
-3. Check that everything is still consistent and working, using the project's own checks where they exist.
-4. Reply with `## changed`, `## skipped`, and `## failed or unverified`. Omit empty sections.
+2. Before you delete or overwrite anything, confirm that its current content can be recovered through git or a backup. Git cannot recover untracked files or uncommitted changes.
+   - Check again now, even if the proposal said it was safe. Files may have changed since.
+   - Run the check on its own and read the result before you delete. Never put the check and the delete in the same command or script.
+   - If it cannot be recovered, leave it alone and ask.
+3. Update every reference affected by a rename, move, or removal.
+4. Verify: search for every old name and path, check that links resolve, and run the project's own checks where they exist.
+5. Reply with `## changed`, `## verified` (what you ran and the result), `## skipped`, and `## failed or unverified`. Omit empty sections.
 
 If you find something new along the way, propose it. Do not add it to the approved work.
 
