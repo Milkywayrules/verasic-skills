@@ -9,7 +9,7 @@
     {
       "name": "verasic-skills",
       "source": "./",
-      "description": "Local code and security review, multi-model fusion, ledger-backed research, commit convention, GitHub governance, and agent disclosure policy.",
+      "description": "Local code and security review, multi-model fusion, ledger-backed research, project and agent-setup improvement, commit convention, GitHub governance, and agent disclosure policy.",
       "category": "development"
     }
   ]

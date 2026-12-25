@@ -95,6 +95,7 @@ If any manifest verify script fails, init reports `verify: failed` in actions, t
 | `verasic-secbot` | —                  | —                      | skill-only; Cursor UX via init fetch (`verasic-secbot-reviewer`, `/verasic-secbot`)                                                         |
 | `verasic-fusion`      | —                      | —                      | skill-only; multi-model fusion orchestration                                                                                                           |
 | `verasic-deep-research` | —                      | —                      | skill-only; ledger-backed research                                                                                                                     |
+| `verasic-improve-and-extract` | — | — | skill-only; proposal-first improvement and extraction |
 | `verasic-init`        | —                      | —                      | this orchestrator; running it is the wiring                                                                                                            |
 
 ## Statuses in the report

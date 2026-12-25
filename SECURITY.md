@@ -41,6 +41,7 @@ as of mid-2026 — **expected harness noise**, not proof of a vulnerability.
 | **verasic-init** | — | 1 alert | Critical (bundle) | Yes — orchestrates hook/bootstrap + `curl` |
 | **verasic-fusion** | — | — | Critical (bundle) | Yes — bundle inheritance |
 | **verasic-deep-research** | — | — | Critical (bundle) | Yes — bundle + subagent/fetch protocol keywords |
+| **verasic-improve-and-extract** | — | — | Critical (bundle) | Yes — bundle inheritance; thin skill (no scanner-notes file) |
 | **verasic-bugbot** | — | — | Critical (bundle) | Yes — bundle + security checklist keywords |
 | **verasic-secbot** | — | — | Critical (bundle) | Yes — bundle + STRIDE/scanner protocol keywords |
 | **verasic-agent-disclosure** | — | — | Critical (bundle) | Yes — rule wiring + adversarial red-team catalog |
@@ -104,6 +105,7 @@ See `skills/verasic-github-cli-init/references/setup-protocol.md` for the full t
 | **verasic-git-commits-audit** | None (audit read-only by default) | None | Fix mode only after explicit approval |
 | **verasic-fusion** | None (decision support) | Subagent/model APIs only when you invoke fusion | No edits, commits, or deploys |
 | **verasic-deep-research** | None (research only) | Readonly web fetch + model APIs when invoked | Ledger-backed citations; no file writes in ask mode |
+| **verasic-improve-and-extract** | Files you approve from its proposal | None of its own | Proposal first; deletions need their own approval; no commit or push unless approved |
 | **verasic-bugbot** | None (review only) | None | Reads git diffs and full files; reports bugs |
 | **verasic-secbot** | Optional artifact dirs under `.verasic/` and `verasic/` when report writes enabled | Optional Semgrep/OpenGrep when installed and scanner enabled | STRIDE review on git diff; read-only by default; creates artifact dirs on first report write (no config file scaffold) |
 | **verasic-agent-disclosure** | Copies disclosure rule to `.cursor/rules/` via `wire-rule.sh` | None (red-team may invoke Cursor Agent CLI) | Policy + red-team catalog; confirm-first |

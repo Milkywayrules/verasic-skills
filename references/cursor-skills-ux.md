@@ -23,7 +23,7 @@ Canonical map: [verasic-cursor-map.md](verasic-cursor-map.md).
 | **Subagents** | `cursor/agents/*.md` | Optional direct subagent invoke; spawned by skills    |
 | **Rules**     | `cursor/rules/*.mdc` | Always-applied; `@mention` in chat; no slash required |
 
-Workflow skills (except git-commits-convention) set:
+Workflow skills set the line below, except git-commits-convention and `verasic-improve-and-extract` (an agent may load it, and it then asks for a go-ahead first):
 
 ```yaml
 disable-model-invocation: true
