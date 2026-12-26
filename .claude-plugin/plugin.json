@@ -1,7 +1,7 @@
 {
   "name": "verasic-skills",
   "displayName": "Verasic skills",
-  "version": "0.2.11",
+  "version": "0.2.12",
   "description": "Local code and security review, multi-model fusion, ledger-backed research, project and agent-setup improvement, commit convention, GitHub governance, and agent disclosure policy.",
   "author": {
     "name": "Verasic Labs",
