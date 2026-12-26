@@ -7,7 +7,7 @@ Guidance for AI agents and maintainers working in this repository.
 - **Orchestration lives in `skills/*/SKILL.md`** — slash entries come from skill folder names, not `cursor/commands/`.
 - **`cursor/` ships subagents and rules only** — 4 agents + 4 rules; see [references/verasic-cursor-map.md](references/verasic-cursor-map.md).
 - **Canonical slash map:** [references/verasic-cursor-map.md](references/verasic-cursor-map.md) — do not duplicate the table in README or skill docs; link it.
-- Workflow skills set `disable-model-invocation: true` in SKILL frontmatter (except `verasic-git-commits-convention`, which is rule-driven, and `verasic-improve-and-extract`, which agents may start but must confirm first).
+- Skills that change something or cost a lot set `disable-model-invocation: true` in SKILL frontmatter. The report-only ones (`verasic-bugbot`, `verasic-secbot`, `verasic-git-commits-audit`) and the rule-driven `verasic-git-commits-convention` do not, so a plain request such as "check my diff for bugs" starts them. `verasic-improve-and-extract` does not either: agents may start it, but it must ask for a go-ahead first.
 
 ## Claude Code plugin
 

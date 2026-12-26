@@ -41,7 +41,18 @@ jobs:
     name: ci
     needs: [lint, test]
     runs-on: ubuntu-latest
+    # without always() a failed job makes this one "skipped", and GitHub lets a
+    # skipped required check merge
+    if: always()
     steps:
+      - name: Require every job to succeed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          for r in $RESULTS; do
+            [ "$r" = success ] || { echo "::error::a required job ended as: $r"; exit 1; }
+          done
       - name: Summary
         run: |
           echo "ci job green — required status check name for branch protection"

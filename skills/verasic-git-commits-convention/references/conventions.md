@@ -51,7 +51,7 @@ notation: `--set` not `-set` or `set flag`.
 
 - lowercase first sentence (same punctuation rules as above)
 - complete sentences; focus on why the change matters
-- no `Co-authored-by:` trailer (see Forbidden trailers below)
+- no AI `Co-authored-by:` trailer (see Forbidden trailers below)
 - **multiple items:** use a list — one item per line with `- `; do not cram several points into one long wrapped line
 
 **Example (prose body):**
@@ -96,7 +96,7 @@ teammate explaining **why** the change matters, not as a session log.
 | **assistant register / AI voice**       | first-person assistant (`I added`, `I've updated`, `I will`, `let me`, `here is`, `this commit`), filler openers (`Additionally,`, `Furthermore,`, `It's worth noting`, `In order to`, `This ensures that`), hype adjectives (`robust`, `comprehensive`, `seamless`, `leverage`, `delve into`, `utilize` when stacked or clearly filler) |
 | **commit meta-narration**               | body that reads like a change ledger — long file lists, `files changed:`, `updated the following`, `changes include:` followed by paths, `modified: src/...` dumps without **why**                                                                                                                                                       |
 | **emoji subjects**                      | decorative emoji in subject (`✨`, `🚀`, `🤖`, `🔧`) — use plain conventional subjects                                                                                                                                                                                                                                                   |
-| **session trailers / meta lines**       | any `Co-authored-by:` (see below), `Signed-off-by: AI`, `Reviewed-by: Copilot`, `Generated-with:`, `Generated with [Claude Code]`, `🤖 Generated with`                                                                                                                                                                                   |
+| **session trailers / meta lines**       | `Co-authored-by:` naming an AI tool (see below), `Signed-off-by: AI`, `Reviewed-by: Copilot`, `Generated-with:`, `Generated with [Claude Code]`, `🤖 Generated with`                                                                                                                                                                                   |
 
 ### Allowed (common false positives)
 
@@ -110,7 +110,8 @@ teammate explaining **why** the change matters, not as a session log.
 
 ## Forbidden trailers and meta lines
 
-- no `Co-authored-by:` trailer in **any casing** — `Co-Authored-By: Claude <noreply@anthropic.com>` (Claude Code's exact form) counts the same as `Co-authored-by: Cursor <cursoragent@cursor.com>`; always match case-insensitively on the line start
+- no `Co-authored-by:` trailer that credits an AI tool, in **any casing** — `Co-Authored-By: Claude <noreply@anthropic.com>` (Claude Code's exact form) counts the same as `Co-authored-by: Cursor <cursoragent@cursor.com>`; always match case-insensitively on the line start
+- credit for a person stays: keep `Co-authored-by:`, `Signed-off-by:` and `Reviewed-by:` lines that name a human
 - no generation-attribution lines: `Generated-with:`, `Generated with [Claude Code](...)`, `🤖 Generated with ...`
 - no `Claude-Session:` trailer (Claude Code cloud sessions add one with a session link)
 - no `Signed-off-by: AI`, `Reviewed-by: Copilot`, or similar session meta trailers

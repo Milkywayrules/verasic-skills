@@ -22,7 +22,7 @@ export default {
     strictness: 'strict', // 'strict' | 'assertive'
     report: {
       write: true,
-      promote: 'both', // 'tracked' | 'local' | 'both'
+      promote: 'local', // 'local' | 'tracked' | 'both'
     },
   },
 };
@@ -37,11 +37,11 @@ Report subdir is fixed: `{localDir}/security-reviews/` and `{trackedDir}/securit
 | `scanner` | `off` |
 | `strictness` | `strict` |
 | `report.write` | `true` |
-| `report.promote` | `both` |
+| `report.promote` | `local` |
 | `trackedDir` | `verasic` |
 | `localDir` | `.verasic` |
 | `indexLocal` | `false` |
 
 ## Artifact dirs
 
-On first report write, ensure `verasic/security-reviews/` and `.verasic/security-reviews/` exist (`mkdir -p`).
+On first report write, create `.verasic/security-reviews/` and a `.gitignore` in `.verasic/` with the single line `*`, so git never picks up the reports. Create `verasic/security-reviews/` only for a tracked report.

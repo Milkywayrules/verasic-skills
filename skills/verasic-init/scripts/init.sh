@@ -99,6 +99,11 @@ parse_manifest_line() {
   fi
 }
 
+# macOS ships shasum, not sha256sum
+verasic_sha256() {
+  if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1"; else shasum -a 256 "$1"; fi
+}
+
 # check_integrity skill_dir -> prints missing/empty lines; returns 0 when ok
 check_integrity() {
   local skill_dir="$1"
@@ -123,10 +128,10 @@ check_integrity() {
   done < "$integrity_file"
 
   local item
-  for item in "${missing[@]}"; do
+  for item in ${missing[@]+"${missing[@]}"}; do
     printf 'missing:%s\n' "$item"
   done
-  for item in "${empty[@]}"; do
+  for item in ${empty[@]+"${empty[@]}"}; do
     printf 'empty:%s\n' "$item"
   done
   ((${#missing[@]} + ${#empty[@]} == 0))
@@ -155,12 +160,12 @@ check_hash_integrity() {
       modified+=("$rel")
       continue
     fi
-    computed="$(sha256sum "$skill_dir/$rel" | awk '{print $1}')"
+    computed="$(verasic_sha256 "$skill_dir/$rel" | awk '{print $1}')"
     [[ "$computed" != "$stored" ]] && modified+=("$rel")
   done < "$hash_file"
 
   local item
-  for item in "${modified[@]}"; do
+  for item in ${modified[@]+"${modified[@]}"}; do
     printf 'modified:%s\n' "$item"
   done
   ((${#modified[@]} == 0))
@@ -259,24 +264,25 @@ discover_skill_roots() {
   shopt -u nullglob dotglob
 
   local -a unique=() item seen
-  for item in "${found[@]}"; do
+  for item in ${found[@]+"${found[@]}"}; do
     seen=false
-    for path in "${unique[@]}"; do
+    for path in ${unique[@]+"${unique[@]}"}; do
       [[ "$path" == "$item" ]] && seen=true && break
     done
     $seen || unique+=("$item")
   done
-  printf '%s\n' "${unique[@]}"
+  printf '%s\n' ${unique[@]+"${unique[@]}"}
 }
 
 resolve_skill_dir() {
   local name="$1"
   local root skill_path="$REPO_ROOT/$name"
-  if [[ -d "$skill_path" && -f "$skill_path/SKILL.md" ]]; then
+  # run from outside the repo (a plugin): never use scripts the open repo brings along
+  if [[ "$INVOKED_SKILLS_ROOT/" == "$REPO_ROOT/"* && -d "$skill_path" && -f "$skill_path/SKILL.md" ]]; then
     printf '%s' "$skill_path"
     return 0
   fi
-  for root in "${DISCOVERED_ROOTS[@]}"; do
+  for root in ${DISCOVERED_ROOTS[@]+"${DISCOVERED_ROOTS[@]}"}; do
     skill_path="$root/$name"
     if [[ -d "$skill_path" ]]; then
       printf '%s' "$skill_path"
@@ -327,10 +333,13 @@ run_manifest_verify() {
 EXTERNAL_INVOKER=false
 [[ "$INVOKED_SKILLS_ROOT" != "$REPO_ROOT/"* ]] && EXTERNAL_INVOKER=true
 
-mapfile -t DISCOVERED_ROOTS < <(discover_skill_roots)
+DISCOVERED_ROOTS=()
+while IFS= read -r root; do
+  [[ -n "$root" ]] && DISCOVERED_ROOTS+=("$root")
+done < <(discover_skill_roots)
 
 LOCAL_INIT_ROOTS=()
-for root in "${DISCOVERED_ROOTS[@]}"; do
+for root in ${DISCOVERED_ROOTS[@]+"${DISCOVERED_ROOTS[@]}"}; do
   [[ -f "$root/verasic-init/scripts/init.sh" ]] && LOCAL_INIT_ROOTS+=("$root")
 done
 
@@ -367,7 +376,7 @@ fi
 if [[ "$PROFILE" == claude ]]; then
   SKILLS_ROOT="$INVOKED_SKILLS_ROOT"
 else
-  SKILLS_ROOT="$(verasic_profile_select_skills_root "$PROFILE" "${LOCAL_INIT_ROOTS[@]}")"
+  SKILLS_ROOT="$(verasic_profile_select_skills_root "$PROFILE" ${LOCAL_INIT_ROOTS[@]+"${LOCAL_INIT_ROOTS[@]}"})"
 fi
 
 PLAN_ONLY=false
@@ -400,14 +409,14 @@ compute_effective_scope() {
   local -a scope=() name
   if $SELECT_GIVEN; then
     IFS=',' read -ra requested <<< "$SELECT"
-    for req in "${requested[@]}"; do
+    for req in ${requested[@]+"${requested[@]}"}; do
       [[ -z "$req" ]] && continue
       scope+=("$req")
     done
     EFFECTIVE_SCOPE="$(IFS=,; echo "${scope[*]}")"
     SCOPE_SOURCE="--skills"
   else
-    for name in "${manifest_entries[@]}"; do
+    for name in ${manifest_entries[@]+"${manifest_entries[@]}"}; do
       if resolve_skill_dir "$name" >/dev/null 2>&1; then
         scope+=("$name")
       fi
@@ -457,7 +466,7 @@ verify_failed=0
 list_ok=0
 wire_ran=0
 
-for mline in "${MANIFEST_LINES[@]}"; do
+for mline in ${MANIFEST_LINES[@]+"${MANIFEST_LINES[@]}"}; do
   IFS='|' read -r raw_name raw_wire raw_f3 raw_f4 <<< "$mline"
   parse_manifest_line "$raw_name" "$raw_wire" "$raw_f3" "${raw_f4:-}"
   name="$MANIFEST_NAME"
@@ -680,7 +689,7 @@ done
 
 if [[ -n "$SELECT" ]]; then
   IFS=',' read -ra requested <<< "$SELECT"
-  for req in "${requested[@]}"; do
+  for req in ${requested[@]+"${requested[@]}"}; do
     [[ -z "$req" ]] && continue
     if [[ "$manifest_names" != *",$req,"* ]]; then
       names+=("$req"); statuses+=("unknown"); summaries+=("not in manifest — check spelling")
@@ -757,7 +766,7 @@ echo " -----------"
 if ((${#DISCOVERED_ROOTS[@]} == 0)); then
   echo "   (none found under repo root)"
 else
-  for root in "${DISCOVERED_ROOTS[@]}"; do
+  for root in ${DISCOVERED_ROOTS[@]+"${DISCOVERED_ROOTS[@]}"}; do
     rel="${root#"$REPO_ROOT"/}"
     printf '   %-30s' "$rel"
     if [[ -f "$root/verasic-init/scripts/init.sh" ]]; then
@@ -766,7 +775,7 @@ else
       printf ' (no verasic-init)'
     fi
     echo
-    for rline in "${MANIFEST_LINES[@]}"; do
+    for rline in ${MANIFEST_LINES[@]+"${MANIFEST_LINES[@]}"}; do
       IFS='|' read -r rname rwire rf3 rf4 <<< "$rline"
       parse_manifest_line "$rname" "$rwire" "$rf3" "${rf4:-}"
       [[ -z "$MANIFEST_NAME" || "$MANIFEST_NAME" == \#* ]] && continue
@@ -789,7 +798,7 @@ if [[ -n "$EFFECTIVE_SCOPE" ]]; then
   IFS=',' read -ra scope_versions <<< "$EFFECTIVE_SCOPE"
 fi
 manifest_omitted=()
-for mname in "${manifest_entries[@]}"; do
+for mname in ${manifest_entries[@]+"${manifest_entries[@]}"}; do
   in_effective_scope "$mname" || {
     manifest_omitted+=("$mname")
     continue

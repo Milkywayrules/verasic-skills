@@ -56,19 +56,30 @@ vendor_hook() {
 
 # Lefthook manages git hooks itself — never override it, hand the user the snippet.
 lefthook_file=""
-for f in lefthook.yml .lefthook.yml lefthook.yaml .lefthook.yaml lefthook.json lefthook.toml; do
-  [[ -f "$f" ]] && lefthook_file="$f" && break
+for base in lefthook .lefthook .config/lefthook; do
+  for ext in yml yaml toml json jsonc; do
+    [[ -z "$lefthook_file" && -f "$base.$ext" ]] && lefthook_file="$base.$ext"
+  done
 done
+
+# lefthook_runs path -> true when the config names the hook outside a comment
+lefthook_runs() { grep -vE '^[[:space:]]*(#|//)' "$lefthook_file" | grep -qF "$1"; }
+
+# The config alone does nothing: git runs lefthook only after 'lefthook install'.
+lefthook_done() {
+  local dir
+  dir="$(git config core.hooksPath 2>/dev/null || git rev-parse --git-path hooks)"
+  if [[ -f "$dir/commit-msg" ]] && grep -qi lefthook "$dir/commit-msg"; then
+    echo "wire-hook: lefthook already runs the verasic commit-msg hook ($lefthook_file)"
+    exit 0
+  fi
+  echo "wire-hook: $lefthook_file names the verasic commit-msg hook, but git does not run it yet: run 'lefthook install'"
+  exit 3
+}
 if [[ -n "$lefthook_file" ]]; then
-  if grep -qF 'verasic-git-commits-convention/hooks/commit-msg' "$lefthook_file"; then
-    echo "wire-hook: lefthook already runs the verasic commit-msg hook ($lefthook_file)"
-    exit 0
-  fi
+  ! lefthook_runs 'verasic-git-commits-convention/hooks/commit-msg' || lefthook_done
   vendor_hook
-  if grep -qF "$VENDOR_DIR/commit-msg" "$lefthook_file" && [[ -f "$VENDOR_DIR/commit-msg" ]]; then
-    echo "wire-hook: lefthook already runs the verasic commit-msg hook ($lefthook_file)"
-    exit 0
-  fi
+  if lefthook_runs "$VENDOR_DIR/commit-msg" && [[ -f "$VENDOR_DIR/commit-msg" ]]; then lefthook_done; fi
   cat <<EOF
 wire-hook: lefthook detected — add this commit-msg command to $lefthook_file (YAML shown; adapt for json/toml), then run 'lefthook install':
 
@@ -113,7 +124,7 @@ git_hooks_dir="$(git rev-parse --git-path hooks)"
 # With a copy, the plain git hooks dir is enough: other hooks there keep working.
 if $external; then
   if copy_hook "$git_hooks_dir/commit-msg"; then
-    echo "wire-hook: commit-msg hook active — strips co-authored/AI trailers, rejects style breaks"
+    echo "wire-hook: commit-msg hook active — strips AI trailers, rejects style breaks"
     echo "wire-hook: note — this copy is per clone; re-run init in a new clone or after a skills update"
     exit 0
   fi
@@ -142,5 +153,5 @@ fi
 
 git config core.hooksPath "$target"
 echo "wire-hook: core.hooksPath → $target"
-echo "wire-hook: commit-msg hook active — strips co-authored/AI trailers, rejects style breaks"
+echo "wire-hook: commit-msg hook active — strips AI trailers, rejects style breaks"
 echo "wire-hook: note — a relative hooksPath does not follow into 'git worktree' checkouts; re-run init inside a worktree if you commit from one"

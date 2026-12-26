@@ -20,7 +20,7 @@ Agent skills by Verasic Labs, built for AI-assisted development workflows.
   AI agent setup, and extracts reusable lessons into skills, agents, rules, hooks, and more.
   Ranked proposal first; it changes only what you approve.
 - **verasic-git-commits-convention** — hard commit convention plus deterministic
-  commit-msg hook. One message style for humans and agents, no co-authored/AI trailers,
+  commit-msg hook. One message style for humans and agents, no AI co-author trailers,
   no AI-session language in messages.
 - **verasic-git-commits-audit** — pre-push commit history audit (spawn auditor subagent).
 - **verasic-agent-disclosure** — block harness, skill, router, and protocol
@@ -44,6 +44,7 @@ Agent skills by Verasic Labs, built for AI-assisted development workflows.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Milkywayrules/verasic-skills/main/setup.sh | bash
+# pin a release: … | VERASIC_REF=v0.2.11 bash
 ```
 
 Re-run the same command anytime to update (it overwrites shipped files; extra files you added survive).

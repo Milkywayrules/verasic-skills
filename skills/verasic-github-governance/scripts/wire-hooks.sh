@@ -30,9 +30,12 @@ find_git_commits_hook() {
     "$REPO_ROOT/.cursor/skills/verasic-git-commits-convention/hooks/commit-msg"
   )
   local p
-  for p in "${roots[@]}"; do
-    [[ -f "$p" ]] && { echo "$p"; return 0; }
-  done
+  # run from outside the repo (a plugin): use the plugin's own hook, below
+  if [[ "$SCRIPT_DIR" == "$REPO_ROOT/"* ]]; then
+    for p in "${roots[@]}"; do
+      [[ -f "$p" ]] && { echo "$p"; return 0; }
+    done
+  fi
   # Skills outside the repo (a plugin): git must not point into a folder that
   # changes on every update, so keep a copy next to the governance hooks.
   local sibling copy="$REPO_ROOT/$REPO_GOV_HOOKS/commit-msg"
@@ -44,6 +47,9 @@ find_git_commits_hook() {
   fi
   # also covers a teammate without the skill, once the copy is committed
   [[ -f "$copy" ]] && { echo "$copy"; return 0; }
+  for p in "${roots[@]}"; do
+    [[ -f "$p" ]] && { echo "$p"; return 0; }
+  done
   return 1
 }
 
@@ -151,7 +157,9 @@ ensure_commit_msg_in_lefthook() {
   local lefthook_file="$1" hook_rel="$2" section
   section="$(gov_config_text "$lefthook_file" | gov_yaml_section commit-msg)"
   if grep -qE 'run: bash .*verasic-(git-commits(-convention)?|governance)/hooks/commit-msg' <<<"$section"; then
-    sed -i -E "s#run: bash .*verasic-(git-commits(-convention)?|governance)/hooks/commit-msg \{1\}#run: bash ${hook_rel} {1}#" "$lefthook_file"
+    local edited
+    edited="$(sed -E "s#run: bash .*verasic-(git-commits(-convention)?|governance)/hooks/commit-msg \{1\}#run: bash ${hook_rel} {1}#" "$lefthook_file")"
+    printf '%s\n' "$edited" >"$lefthook_file"
     return 0
   fi
   if grep -qE "^[[:space:]]+(- name:[[:space:]]*)?[\"']?verasic[\"']?:?[[:space:]]*$" <<<"$section"; then
@@ -177,7 +185,7 @@ ensure_remote_head() {
   local limit=()
   command -v timeout >/dev/null 2>&1 && limit=(timeout 10)
   GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never GIT_SSH_COMMAND="${GIT_SSH_COMMAND:-ssh -o BatchMode=yes -o ConnectTimeout=5}" \
-    "${limit[@]}" git remote set-head origin -a </dev/null >/dev/null 2>&1 \
+    ${limit[@]+"${limit[@]}"} git remote set-head origin -a </dev/null >/dev/null 2>&1 \
     || echo "wire-hooks: origin/HEAD not set — if the default branch is not main or master, run: git remote set-head origin -a"
 }
 ensure_remote_head
@@ -222,6 +230,13 @@ if [[ -n "$lefthook_file" ]]; then
   if ! lefthook_bin="$(gov_lefthook_bin)"; then
     echo "wire-hooks: lefthook not found — install it, then run 'lefthook install'; no hook is active until then"
     exit 3
+  fi
+  # wire-hook.sh may have pointed git at the commit-msg hook folder before lefthook
+  # was here. lefthook runs that hook now, and the setting would hide every other one.
+  current="$(git config --local core.hooksPath 2>/dev/null || true)"
+  if [[ "$current" == *verasic-git-commits-convention/hooks ]] && gov_config_text "$lefthook_file" | grep -q 'hooks/commit-msg'; then
+    git config --local --unset core.hooksPath
+    echo "wire-hooks: removed core.hooksPath ($current) — lefthook runs that commit-msg hook now"
   fi
   if ! err="$("$lefthook_bin" dump 2>&1 >/dev/null)" || ! err="$("$lefthook_bin" install 2>&1)"; then
     echo "wire-hooks: lefthook could not install the hooks — nothing is active yet:"

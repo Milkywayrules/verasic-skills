@@ -1,7 +1,6 @@
 ---
 name: verasic-bugbot
-description: Bugbot-like local code review. Use when the user asks to "review changes", "bugbot review", "check my diff", "find bugs in my changes", or after completing a significant code change and wanting verification before commit/PR.
-disable-model-invocation: true
+description: Find real bugs in the current git changes. Reads the diff and the code around it, checks each suspicion, and reports only defects with a concrete failure. Use whenever the user asks to check, review or find bugs in their changes, diff, branch or PR ("check my changes for bugs", "review my diff", "bugbot review"), instead of reviewing by hand.
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 

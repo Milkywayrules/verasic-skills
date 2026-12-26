@@ -7,7 +7,7 @@ Pluggable deterministic pass before LLM STRIDE review. Config key: `securityRevi
 | Value | Behavior |
 | --- | --- |
 | `off` | Skip scanner — LLM only (default) |
-| `opengrep` | OpenGrep only; one-line skip if binary missing; expects user rules in `rules/opengrep/` until bundled packs ship |
+| `opengrep` | OpenGrep only; one-line skip if binary missing; uses your rules in `rules/opengrep/`, else `p/default` from the registry |
 | `semgrep` | Semgrep CE only; one-line skip if binary missing; **requires** user rules in `rules/semgrep/` until bundled packs ship |
 | `auto` | Try OpenGrep → Semgrep → one-line skip if neither on PATH |
 
@@ -43,7 +43,7 @@ Timeout: 120s per invoke; on timeout, one-line skip and continue LLM review.
 ### OpenGrep
 
 ```bash
-opengrep scan --json -f "${RULES_DIR}" --quiet -- "${CHANGED_FILES[@]}"
+opengrep scan --json --quiet -f "${RULES_DIR}" -- "${CHANGED_FILES[@]}"
 ```
 
 - `RULES_DIR`: skill-bundled `rules/opengrep/` if present, else `-f p/default` (may fetch registry rules — not silent offline)
@@ -57,7 +57,8 @@ bash .cursor/skills/verasic-secbot/scripts/run-scanner.sh semgrep -- "${CHANGED_
 ```
 
 - **Requires** user-supplied `rules/semgrep/` until bundled packs ship — no `--config auto` (network) by default
-- Without `rules/semgrep/`, emits `Scanner: skipped (semgrep failed)` on stderr; LLM review continues
+- Without `rules/semgrep/`, emits `Scanner: skipped (semgrep has no rules: …)` on stderr; LLM review continues
+- Keep your rules outside the skill folder and point `VERASIC_SCANNER_RULES` at the parent of `semgrep/` and `opengrep/`: a skill or plugin update replaces the skill folder
 - Parse JSON; map each result to **Deterministic** finding
 
 ### Canonical invoke
@@ -92,14 +93,14 @@ Merge into final report per protocol — dedupe with Heuristic findings on same 
 
 ## Skip behavior
 
-Emit exactly one line in the report body (not a finding):
+Emit exactly one line in the report body (not a finding). A scan that finished prints `Scanner: <name> ran, N finding(s)`; report "no scanner findings" only when you see that line:
 
 - `Scanner: off (config)`
 - `Scanner: skipped (opengrep not installed)`
 - `Scanner: skipped (semgrep not installed)`
-- `Scanner: skipped (semgrep failed)` — binary present but `rules/semgrep/` missing or scan error
+- `Scanner: skipped (semgrep has no rules: …)`
+- `Scanner: skipped (semgrep failed)` — scan error or timeout
 - `Scanner: skipped (no opengrep or semgrep on PATH)`
-- `Scanner: skipped (timeout after 120s)`
 
 Never fail the review when scanner is unavailable.
 

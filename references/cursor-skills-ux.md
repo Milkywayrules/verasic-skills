@@ -23,7 +23,7 @@ Canonical map: [verasic-cursor-map.md](verasic-cursor-map.md).
 | **Subagents** | `cursor/agents/*.md` | Optional direct subagent invoke; spawned by skills    |
 | **Rules**     | `cursor/rules/*.mdc` | Always-applied; `@mention` in chat; no slash required |
 
-Workflow skills set the line below, except git-commits-convention and `verasic-improve-and-extract` (an agent may load it, and it then asks for a go-ahead first):
+Workflow skills that change something or cost a lot set the line below. Bugbot, secbot, git-commits-audit and git-commits-convention do not, and neither does `verasic-improve-and-extract` (an agent may load it, and it then asks for a go-ahead first):
 
 ```yaml
 disable-model-invocation: true
@@ -53,7 +53,7 @@ Centralized repo config may return later as **TBD** package-oriented tooling, fo
 
 **That tooling does not exist today.** Do not document or scaffold `verasic.config.ts` / `.verasicrc` as shipped product surface until a kit ships.
 
-Artifact directories (`verasic/security-reviews/`, `.verasic/security-reviews/`) are created on first secbot report write — no config file scaffold.
+The local report folder (`.verasic/security-reviews/`) is created on first secbot report write, `verasic/security-reviews/` only on `save tracked` — no config file scaffold.
 
 ## Maintainer checks
 

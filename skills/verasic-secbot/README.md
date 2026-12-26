@@ -1,7 +1,7 @@
 # Verasic Secbot
 
 STRIDE security review on git diffs — optional deterministic scanner (OpenGrep / Semgrep),
-high-confidence filtering, and markdown artifacts under `verasic/` and `.verasic/`.
+high-confidence filtering, and a markdown report in `.verasic/`, which git ignores.
 Read-only: reports findings, never applies fixes.
 
 ## Parts
@@ -30,12 +30,12 @@ Day-to-day loop:
 2. Run `/verasic-secbot` (or say "security review my changes").
 3. Fix CRITICAL/HIGH findings, re-run until `✅ No security issues found`.
 4. Optionally run `/verasic-bugbot` for general bug hunting (sibling skill — not auto-chained).
-5. Commit / open PR; promote artifacts to `verasic/security-reviews/` when team-visible.
+5. Commit / open PR. To share a report with the team, add `save tracked`: it also goes to `verasic/security-reviews/`.
 
 ## Output
 
 Legend (severity + confidence bands), summary table, then expanded finding blocks with
-Category, Exploit, Reachability, and Remediation. Artifacts written per `report.promote` default.
+Category, Exploit, Reachability, and Remediation. The report is also saved to `.verasic/security-reviews/`; say `no file` to skip that.
 
 Security: [references/scanner-notes.md](references/scanner-notes.md) · upstream [SECURITY.md](https://github.com/Milkywayrules/verasic-skills/blob/main/SECURITY.md)
 

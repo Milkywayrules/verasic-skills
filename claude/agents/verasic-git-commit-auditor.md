@@ -1,6 +1,6 @@
 ---
 name: verasic-git-commit-auditor
-description: Verasic commit-history auditor. Scans the current branch's commits for message-style violations, forbidden co-authored/AI trailers, AI-session language, and committed artifact files — before push or PR. Use when the user asks to "audit commits" or "check commit messages".
+description: Verasic commit-history auditor. Scans the current branch's commits for message-style violations, forbidden AI trailers, AI-session language, and committed artifact files — before push or PR. Use when the user asks to "audit commits" or "check commit messages".
 tools: Read, Grep, Glob, Bash
 ---
 

@@ -16,6 +16,23 @@ Format: bundle tag → which skills changed. See [references/release-protocol.md
 
 - **verasic-init** `0.2.5` — knows the new skill.
 - **verasic-improve-and-extract** `0.1.1` — checks again, as a separate step, that content can be recovered before it deletes or overwrites it, lets the latest explicit decision win when sources conflict, searches for old names after changes, and stops for questions only when the answer affects most of the proposal.
+- **verasic-bugbot** `0.2.2`, **verasic-secbot** `0.2.2`, **verasic-git-commits-audit** `0.2.2` — start from a plain request such as "check my diff for bugs"; bugbot and secbot have clearer descriptions for that. They change no code; of the skills that do, only `verasic-improve-and-extract` starts from a plain request, and it asks for a go-ahead first.
+- **verasic-secbot** `0.2.2` — reports go only to `.verasic/`, which git ignores. Before, a copy with the open holes also landed in the tracked `verasic/` folder. `save tracked` still puts it there.
+- **verasic-git-commits-convention** `0.2.2` — the commit-msg hook strips trailers that credit an AI tool and keeps the ones that name a person. Before, it removed every `Co-authored-by:` line, and `Signed-off-by:` lines of people named Ai.
+- **setup.sh** — `VERASIC_REF=v0.2.11` installs that release. Without it you still get the latest `main`; until now a script fetched from a tag gave no way to pin.
+- **verasic-secbot** `0.2.2` — `VERASIC_SCANNER_RULES` points at scanner rules outside the skill folder, so an update does not remove them.
+
+### Fixed
+
+- **verasic-github-governance-init** `0.2.3` — `--open-pr` commits the governance files only. It used `git add -A`, which pushed `.env` and unfinished work when they were not ignored.
+- **verasic-init** `0.2.6`, **verasic-github-governance-init** `0.2.3`, **verasic-github-governance** `0.3.3` — the plugin never runs scripts that the open repo ships under a verasic name. `/verasic-init` did that even in plan mode.
+- **verasic-github-governance** `0.3.3` — the `ci` job in both templates fails when a job it needs fails. It was skipped, and GitHub lets a skipped required check merge. `doctor.sh` warns about repos that still have the old job; they need the change by hand or `--ci-strategy=replace`.
+- **verasic-secbot** `0.2.2` — scanner findings reach the report. The parser dropped them all, OpenGrep was called with wrong arguments, and a broken scan looked like a clean one.
+- **verasic-git-commits-convention** `0.2.2` — subjects such as `Merge bad stuff together.`, `Revert Everything.`, `# Title` or one after a blank line no longer skip the style checks. `wire-hook.sh` finds a lefthook config in the `.config` folder, ignores commented-out lines and says so when `lefthook install` is still missing.
+- **verasic-github-governance** `0.3.3` — `wire-hooks.sh` removes our own `core.hooksPath` once lefthook runs the commit-msg hook. The leftover setting kept the pre-push protection off.
+- **verasic-github-cli-init** `0.2.2` — changing to another repo in the same shell loads that repo's token and slug instead of keeping the first one. The loader works in zsh, and `parse-gh-repo.sh` is covered by the integrity check.
+- **macOS** — the scripts that users run work with its bash 3.2 and without `sha256sum` or `timeout`.
+- **verasic-init** `0.2.6` — the regression test no longer writes `core.hooksPath` to your real global git config when `GIT_CONFIG_GLOBAL` is set.
 
 ## v0.2.11
 

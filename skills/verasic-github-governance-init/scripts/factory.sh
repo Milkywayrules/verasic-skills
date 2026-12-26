@@ -62,12 +62,11 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 INIT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 find_skill_root() {
-  local name="$1"
-  local roots=(
-    "$REPO_ROOT/.agents/skills/$name"
-    "$REPO_ROOT/.cursor/skills/$name"
-    "$(dirname "$INIT_ROOT")/$name"   # next to this skill: plugin and other install roots
-  )
+  local name="$1" sibling
+  sibling="$(dirname "$INIT_ROOT")/$name"
+  local roots=("$REPO_ROOT/.agents/skills/$name" "$REPO_ROOT/.cursor/skills/$name" "$sibling")
+  # run from outside the repo (a plugin): never execute scripts the repo brings along
+  [[ "$INIT_ROOT" == "$REPO_ROOT/"* ]] || roots=("$sibling")
   local r
   for r in "${roots[@]}"; do
     if [[ -f "$r/SKILL.md" ]]; then
@@ -117,7 +116,7 @@ fi
 
 echo "== apply =="
 set +e
-bash "$GOV_ROOT/scripts/bootstrap-repo.sh" "${bootstrap_args[@]}"
+bash "$GOV_ROOT/scripts/bootstrap-repo.sh" ${bootstrap_args[@]+"${bootstrap_args[@]}"}
 rc=$?
 set -e
 if [[ "$rc" -eq 2 ]]; then
@@ -152,6 +151,22 @@ if [[ -x "$GOV_ROOT/scripts/detect-posture.sh" ]]; then
   bash "$GOV_ROOT/scripts/detect-posture.sh" 2>/dev/null | sed 's/^/   /' || true
 fi
 
+# Changed files that bootstrap-repo.sh or wire-hooks.sh may have written. Anything
+# else in the working tree (.env, unfinished work) stays out of the governance PR.
+governance_changes() {
+  local f config
+  config="$(gov_lefthook_config || true)"
+  git -c core.quotePath=false status --porcelain -uall | cut -c4- | while IFS= read -r f; do
+    case "$f" in
+      .github/verasic-governance/*|*/pre-push/verasic-governance|.github/pull_request_template.md|CONTRIBUTING.md|AGENTS.md|.gitignore|"$config")
+        printf '%s\n' "$f" ;;
+      .github/workflows/*)
+        grep -qF 'verasic-governance-ci: managed' "$f" 2>/dev/null && printf '%s\n' "$f" ;;
+    esac
+  done
+  return 0
+}
+
 if [[ "$OPEN_PR" -eq 1 ]]; then
   if [[ -z "$ENV_ROOT" ]]; then
     echo "factory: --open-pr requires verasic-github-cli-init" >&2
@@ -163,16 +178,25 @@ if [[ "$OPEN_PR" -eq 1 ]]; then
   fi
   branch="chore/governance-bootstrap"
   git checkout -B "$branch"
-  git add -A
-  if git diff --cached --quiet; then
+  # shellcheck source=/dev/null
+  source "$GOV_ROOT/scripts/lefthook-lib.sh"
+  files=()
+  while IFS= read -r f; do files+=("$f"); done < <(governance_changes)
+  if ((${#files[@]} == 0)); then
     echo "factory: nothing to commit for PR"
   else
+    echo "factory: files in the PR:"
+    printf '  %s\n' "${files[@]}"
+    git add -- "${files[@]}"
+    # the path list also keeps files you staged earlier out of this commit
     git commit -m "$(cat <<'EOF'
 chore: bootstrap verasic governance templates
 
 wire soft governance hooks and CI stub for first merge proof.
 EOF
-)"
+)" -- "${files[@]}"
+    left="$(git status --porcelain | wc -l | tr -d ' ')"
+    [[ "$left" == 0 ]] || echo "factory: left out of the PR: $left other changed file(s) in your working tree"
   fi
   git push -u origin "$branch"
   gh pr create --title "chore: bootstrap governance" --body "$(cat <<'EOF'

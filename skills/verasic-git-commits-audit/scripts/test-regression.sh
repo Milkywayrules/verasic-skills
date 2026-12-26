@@ -38,7 +38,7 @@ elif [[ -f "$REPO_ROOT/.cursor/agents/verasic-git-commit-auditor.md" ]]; then
 fi
 
 assert_grep "$SKILL_ROOT/SKILL.md" '^name: verasic-git-commits-audit' 'SKILL.md name frontmatter'
-assert_grep "$SKILL_ROOT/SKILL.md" 'disable-model-invocation: true' 'SKILL.md disable-model-invocation frontmatter'
+if grep -q '^disable-model-invocation:' "$SKILL_ROOT/SKILL.md"; then bad 'SKILL.md: starts from a plain request'; else ok 'SKILL.md: starts from a plain request'; fi
 assert_grep "$SKILL_ROOT/SKILL.md" 'verasic-git-commit-auditor' 'SKILL.md spawns verasic-git-commit-auditor'
 assert_grep "$SKILL_ROOT/SKILL.md" 'audit-protocol\.md' 'SKILL.md points to audit-protocol'
 assert_grep "$SKILL_ROOT/SKILL.md" 'verasic-git-commits-convention' 'SKILL.md references convention skill'

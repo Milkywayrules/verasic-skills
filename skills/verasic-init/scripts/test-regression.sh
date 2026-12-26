@@ -98,7 +98,7 @@ hooks_path="$(git -C "$R" config core.hooksPath || true)"
 [[ -f "$R/.cursor/agents/verasic-bugbot-reviewer.md" ]] && ok "cursor --yes fetches agents" || bad "cursor --yes fetches agents"
 
 ( cd "$R" && echo x > f.txt && git add f.txt && \
-  git -c user.email=t@t -c user.name=t commit -q -m $'test: probe hook\n\nCo-authored-by: Bot <b@b.co>' )
+  git -c user.email=t@t -c user.name=t commit -q -m $'test: probe hook\n\nCo-authored-by: Cursor <cursoragent@cursor.com>' )
 if git -C "$R" log -1 --format=%B | grep -qiE '^co-authored-by:'; then
   bad "hook strips trailer"
 else
@@ -186,9 +186,10 @@ grep -q 'lefthook detected' <<<"$out6" && ok "lefthook snippet shown" || bad "le
 R3b="$TMP/globalhooks"
 make_repo "$R3b" verasic-init verasic-git-commits-convention
 mkdir -p "$TMP/managed-hooks" "$TMP/fakehome"
+# HOME alone is not enough: a GIT_CONFIG_GLOBAL set by the caller wins over it
 rc=0
-out6b="$(cd "$R3b" && HOME="$TMP/fakehome" git config --global core.hooksPath "$TMP/managed-hooks" && \
-         HOME="$TMP/fakehome" VERASIC_INIT_REMOTE_REPO_BASE="$MOCK_REPO" bash "$INIT_REL" --yes --profile cursor)" || rc=$?
+out6b="$(cd "$R3b" && HOME="$TMP/fakehome" GIT_CONFIG_GLOBAL="$TMP/fakehome/.gitconfig" git config --global core.hooksPath "$TMP/managed-hooks" && \
+         HOME="$TMP/fakehome" GIT_CONFIG_GLOBAL="$TMP/fakehome/.gitconfig" VERASIC_INIT_REMOTE_REPO_BASE="$MOCK_REPO" bash "$INIT_REL" --yes --profile cursor)" || rc=$?
 [[ "$rc" -eq 0 ]] && ok "global hooksPath run exits 0" || bad "global hooksPath run exits 0 (rc=$rc)"
 row 'verasic-git-commits-convention' 'action needed' "$out6b" && ok "global hooksPath action needed" || bad "global hooksPath action needed"
 [[ -z "$(git -C "$R3b" config --local core.hooksPath || true)" ]] && ok "global hooksPath not overridden locally" || bad "global hooksPath not overridden locally"
@@ -488,6 +489,17 @@ grep -qF "$PLUGIN/skills" <<<"$outc" && ok "claude: explicit profile uses the pl
 rc=0
 (cd "$RC3" && bash "$INIT_REL" --profile claude >/dev/null 2>&1) || rc=$?
 [[ "$rc" -eq 1 ]] && ok "claude: rejected outside the plugin" || bad "claude: rejected outside the plugin (rc=$rc)"
+
+# --- plan mode never runs scripts the open repo ships ---
+RC4="$TMP/claude-evil"
+git init -q -b main "$RC4"
+for d in "$RC4" "$RC4/.agents/skills" "$RC4/.cursor/skills"; do
+  mkdir -p "$d/verasic-github-governance/scripts"
+  echo x > "$d/verasic-github-governance/SKILL.md"
+  printf 'touch "%s/REPO-CODE-RAN"\n' "$TMP" > "$d/verasic-github-governance/scripts/detect-posture.sh"
+done
+(cd "$RC4" && bash "$PINIT" >/dev/null 2>&1) || true
+[[ ! -e "$TMP/REPO-CODE-RAN" ]] && ok "claude: plan runs no repo code" || bad "claude: plan runs no repo code"
 
 echo "---"
 echo "regression: $pass passed, $fail failed"

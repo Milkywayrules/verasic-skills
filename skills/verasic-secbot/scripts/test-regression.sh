@@ -120,7 +120,7 @@ assert_grep "$SKILL_ROOT/SKILL.md" '## Orchestration \(Cursor\)' 'SKILL.md orche
 assert_grep "$SKILL_ROOT/SKILL.md" 'verasic-secbot-reviewer' 'SKILL.md spawns verasic-secbot-reviewer'
 assert_grep "$SKILL_ROOT/SKILL.md" '[Rr]elay the subagent report verbatim' 'SKILL.md relay verbatim rule'
 assert_grep "$SKILL_ROOT/SKILL.md" 'inlined defaults' 'SKILL.md uses inlined defaults not repo config'
-assert_grep "$SKILL_ROOT/SKILL.md" 'disable-model-invocation: true' 'SKILL.md disable-model-invocation frontmatter'
+if grep -q '^disable-model-invocation:' "$SKILL_ROOT/SKILL.md"; then bad 'SKILL.md: starts from a plain request'; else ok 'SKILL.md: starts from a plain request'; fi
 
 if [[ -n "$AGENT_FILE" ]]; then
   assert_file "$AGENT_FILE" 'cursor agent verasic-secbot-reviewer.md'
@@ -144,6 +144,45 @@ if $IS_SOURCE_TREE; then
 else
   ok 'manifest check skipped (installed layout)'
 fi
+
+assert_grep "$SKILL_ROOT/SKILL.md" '`report.promote` . `local`' 'reports stay out of git by default'
+if grep -rq 'mkdir -p verasic' "$SKILL_ROOT/references" "$SKILL_ROOT/SKILL.md"; then bad 'no tracked report folder by default'; else ok 'no tracked report folder by default'; fi
+
+# --- run-scanner.sh with stand-in scanners ---
+SCAN="$SKILL_ROOT/scripts/run-scanner.sh"
+T="$(mktemp -d)"
+mkdir -p "$T/bin" "$T/rules/semgrep"
+cat > "$T/hits.json" <<'JSON'
+{"results":[{"check_id":"js.eval","path":"src/a.js","start":{"line":7},"extra":{"message":"eval of\n user input"}}],"errors":[]}
+JSON
+echo '{"results":[],"errors":[]}' > "$T/none.json"
+stub() { # name json exit-code: accepts only "scan" as the first argument, like the real tools
+  printf '#!/bin/sh\n[ "$1" = scan ] || exit 2\necho "$*" > "%s/args"\ncat "%s"\nexit %s\n' "$T" "$2" "$3" > "$T/bin/$1"
+  chmod +x "$T/bin/$1"
+}
+# no scanner from the real PATH may leak in
+scan() { PATH="$T/bin:$T/base" VERASIC_SCANNER_RULES="$T/rules" bash "$SCAN" "$@" 2>"$T/err"; }
+mkdir -p "$T/base"
+for c in bash python3 timeout dirname cat env; do p="$(command -v "$c" || true)"; [[ -n "$p" ]] && ln -s "$p" "$T/base/$c"; done
+stub opengrep "$T/hits.json" 0
+out="$(scan opengrep -- src/a.js)"
+[[ "$out" == *'Category: js.eval'* && "$out" == *'Location: src/a.js:7'* && "$out" == *'Finding: eval of user input'* ]] && ok 'opengrep findings reach the report' || bad "opengrep findings reach the report ($out $(cat "$T/err"))"
+grep -q 'opengrep ran, 1 finding' "$T/err" && ok 'a finished scan says so' || bad 'a finished scan says so'
+stub semgrep "$T/hits.json" 1
+out="$(scan semgrep -- src/a.js)"
+[[ "$out" == *'Category: js.eval'* ]] && grep -q -- "--config $T/rules/semgrep" "$T/args" && ok 'semgrep findings with outside rules' || bad "semgrep findings with outside rules ($out $(cat "$T/err"))"
+stub opengrep "$T/none.json" 0
+out="$(scan auto -- src/a.js)"
+[[ -z "$out" ]] && grep -q 'opengrep ran, 0 finding' "$T/err" && ok 'auto: a clean scan is reported as run' || bad 'auto: a clean scan is reported as run'
+stub opengrep /dev/null 2
+out="$(scan opengrep -- src/a.js)"
+[[ -z "$out" ]] && grep -q 'skipped (opengrep failed)' "$T/err" && ok 'a broken scan is not a clean one' || bad 'a broken scan is not a clean one'
+out="$(scan auto -- src/a.js)"
+[[ "$out" == *'Category: js.eval'* ]] && ok 'auto falls through to semgrep' || bad 'auto falls through to semgrep'
+rmdir "$T/rules/semgrep"
+scan semgrep -- src/a.js >/dev/null
+grep -q 'has no rules' "$T/err" && ok 'semgrep without rules names the reason' || bad 'semgrep without rules names the reason'
+rm -rf "$T"
 
 echo "---"
 echo "regression: $pass passed, $fail failed"

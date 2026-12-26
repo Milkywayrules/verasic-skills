@@ -2,7 +2,7 @@
 # Sourced by init.sh — profile detection, checklist, UX install, usage guide.
 
 verasic_profile_normalize() {
-  case "${1,,}" in
+  case "$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')" in
     cursor) echo cursor ;;
     agent|skills|skills-only|generic) echo agent ;;
     cursor-hybrid|hybrid) echo cursor-hybrid ;;
@@ -108,7 +108,7 @@ verasic_profile_select_skills_root() {
 
   while IFS= read -r pref; do
     [[ -z "$pref" ]] && continue
-    for root in "${roots[@]}"; do
+    for root in ${roots[@]+"${roots[@]}"}; do
       if [[ "$root" == "$REPO_ROOT/$pref" ]]; then
         printf '%s' "$root"
         return
@@ -246,7 +246,7 @@ verasic_profile_scoped_ux_paths() {
   done < <(verasic_profile_skill_ux_map "$skill_root")
 
   if ((${#paths[@]} > 0)); then
-    printf '%s\n' "${paths[@]}"
+    printf '%s\n' ${paths[@]+"${paths[@]}"}
   fi
 }
 
@@ -289,7 +289,7 @@ verasic_profile_fetch_cursor_from_base() {
   local -a paths=("$@")
   local relpath dest url fetched=0 failed=0
 
-  for relpath in "${paths[@]}"; do
+  for relpath in ${paths[@]+"${paths[@]}"}; do
     dest="$REPO_ROOT/.cursor/$relpath"
     mkdir -p "$(dirname "$dest")"
     if [[ "$base" == http://* || "$base" == https://* ]]; then
@@ -325,7 +325,9 @@ verasic_profile_install_cursor_ux() {
   esac
 
   scope_csv="$(verasic_profile_scope_csv "$scope_csv")"
-  mapfile -t paths < <(verasic_profile_scoped_ux_paths "$skill_root" "$scope_csv") || return 1
+  while IFS= read -r base; do
+    [[ -n "$base" ]] && paths+=("$base")
+  done < <(verasic_profile_scoped_ux_paths "$skill_root" "$scope_csv")
 
   if ((${#paths[@]} == 0)); then
     echo "profile: no Cursor UX files for effective scope"
@@ -340,7 +342,7 @@ verasic_profile_install_cursor_ux() {
     echo "profile: Cursor UX install failed — upstream unreachable; set VERASIC_INIT_REMOTE_REPO_BASE or VERASIC_INIT_BUNDLE_TAG"
     return 1
   }
-  if verasic_profile_fetch_cursor_from_base "$base" "${paths[@]}"; then
+  if verasic_profile_fetch_cursor_from_base "$base" ${paths[@]+"${paths[@]}"}; then
     echo "profile: installed Cursor UX from upstream ($PROFILE_FETCHED file(s) for scope, base: $base)"
     return 0
   fi
@@ -355,7 +357,7 @@ verasic_profile_scope_has_repo_wiring() {
   local -a manifest_lines=("$@")
   local line name wire f3 f4
 
-  for line in "${manifest_lines[@]}"; do
+  for line in ${manifest_lines[@]+"${manifest_lines[@]}"}; do
     IFS='|' read -r name wire f3 f4 <<< "$line"
     name="${name//[[:space:]]/}"
     wire="${wire//[[:space:]]/}"
@@ -375,7 +377,7 @@ verasic_profile_print_scope_section() {
   else
     IFS=',' read -ra scoped <<< "$scope_csv"
     local s
-    for s in "${scoped[@]}"; do
+    for s in ${scoped[@]+"${scoped[@]}"}; do
       [[ -z "$s" ]] && continue
       printf '   • %s\n' "$s"
     done
@@ -422,7 +424,7 @@ verasic_profile_print_usage_scoped() {
     echo "   • Slash commands (scope); the full name is /verasic-skills:<name>:"
     IFS=',' read -ra cs <<< "$scope_csv"
     local c
-    for c in "${cs[@]}"; do
+    for c in ${cs[@]+"${cs[@]}"}; do
       case "$c" in
         ''|verasic-git-commits-convention|verasic-github-governance) ;;
         *) echo "       /$c" ;;
@@ -507,12 +509,12 @@ verasic_profile_print_section() {
     if [[ "$profile" == cursor || "$profile" == cursor-hybrid ]]; then
       if ((ux_count > 0)); then
         printf ' %-18s %s (confirmed — fetching %d Cursor UX file(s) for scope)\n' "profile" "$profile" "$ux_count"
-      elif verasic_profile_scope_has_repo_wiring "$scope_csv" "${MANIFEST_LINES[@]}"; then
+      elif verasic_profile_scope_has_repo_wiring "$scope_csv" ${MANIFEST_LINES[@]+"${MANIFEST_LINES[@]}"}; then
         printf ' %-18s %s (confirmed — applying)\n' "profile" "$profile"
       else
         printf ' %-18s %s (confirmed — scope has no repo wiring)\n' "profile" "$profile"
       fi
-    elif verasic_profile_scope_has_repo_wiring "$scope_csv" "${MANIFEST_LINES[@]}"; then
+    elif verasic_profile_scope_has_repo_wiring "$scope_csv" ${MANIFEST_LINES[@]+"${MANIFEST_LINES[@]}"}; then
       printf ' %-18s %s (confirmed — applying)\n' "profile" "$profile"
     else
       printf ' %-18s %s (confirmed — scope has no repo wiring)\n' "profile" "$profile"

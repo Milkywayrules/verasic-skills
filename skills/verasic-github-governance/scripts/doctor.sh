@@ -61,6 +61,12 @@ if [[ -f ".github/workflows/ci.yml" ]]; then
     echo "doctor: MISSING — CI job must be named 'ci' (jobs.ci)"
     missing+=("ci job name")
   fi
+  ci_job="$(sed -nE '/^  ci:[[:space:]]*$/,$p' .github/workflows/ci.yml | sed -E '1d;/^  [A-Za-z_-]+:[[:space:]]*$/,$d;/^[[:space:]]*#/d')"
+  if grep -qE '^    needs:' <<<"$ci_job" && ! grep -qE '^    if:.*always\(\)' <<<"$ci_job"; then
+    echo "doctor: WARN — job 'ci' is skipped when a job it needs fails, and GitHub does not block a merge on a skipped check"
+    echo "doctor:   fix: copy the 'if: always()' line and the 'Require every job to succeed' step from the ci.yml template"
+    warn+=("ci can be skipped")
+  fi
 fi
 
 # Is a push to the default branch really blocked? Follow the path git takes: the

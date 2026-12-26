@@ -1,6 +1,6 @@
 ---
 name: verasic-git-commits-convention
-description: Verasic git commit convention — message style, no co-authored/AI trailers, no AI-session language. Use when writing any git commit message or when the user asks to commit changes.
+description: Verasic git commit convention — message style, no AI co-author trailers, no AI-session language. Use when writing any git commit message or when the user asks to commit changes.
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
@@ -38,5 +38,5 @@ For pre-push history audit, use the sibling skill `/verasic-git-commits-audit`.
 
 ## Hard rules
 
-- Never commit with a `Co-authored-by:` trailer in any casing — verify after every commit.
+- Never commit with a `Co-authored-by:` trailer that credits an AI tool, in any casing — verify after every commit. Keep trailers that name a person.
 - Never write AI-session language in messages — no tool names, agent vocabulary, plan steps, chat narration, or assistant voice.

@@ -107,7 +107,7 @@ See `skills/verasic-github-cli-init/references/setup-protocol.md` for the full t
 | **verasic-deep-research** | None (research only) | Readonly web fetch + model APIs when invoked | Ledger-backed citations; no file writes in ask mode |
 | **verasic-improve-and-extract** | Files you approve from its proposal | None of its own | Proposal first; deletions need their own approval; no commit or push unless approved |
 | **verasic-bugbot** | None (review only) | None | Reads git diffs and full files; reports bugs |
-| **verasic-secbot** | Optional artifact dirs under `.verasic/` and `verasic/` when report writes enabled | Optional Semgrep/OpenGrep when installed and scanner enabled | STRIDE review on git diff; read-only by default; creates artifact dirs on first report write (no config file scaffold) |
+| **verasic-secbot** | Report in `.verasic/`, which ignores itself in git; `verasic/` only after `save tracked` | Optional Semgrep/OpenGrep when installed and scanner enabled | STRIDE review on git diff; read-only by default; creates `.verasic/` on first report write (no config file scaffold) |
 | **verasic-agent-disclosure** | Copies disclosure rule to `.cursor/rules/` via `wire-rule.sh` | None (red-team may invoke Cursor Agent CLI) | Policy + red-team catalog; confirm-first |
 | **verasic-github-governance** | Bootstrap copies CI/hook templates; `wire-hooks.sh` sets hook paths | Via `gh` when doctor hints at plan or `--open-pr` factory path | Soft-first; OpenTofu hard path is plan-gated and not copied to product repos |
 | **verasic-github-governance-init** | Runs governance factory scripts with `--yes` only | Via `gh` when `--open-pr` | Plan-first orchestrator; never auto-applies without confirmation |
@@ -117,7 +117,7 @@ See `skills/verasic-github-cli-init/references/setup-protocol.md` for the full t
 ## Install paths
 
 - **`etc/cursor/agents/`** — maintainer-only standalone model-pinned subagent roster; not installed by `setup.sh` or skills.sh; markdown frontmatter only (no scripts, network, or executable content).
-- **Cursor full setup:** `curl …/setup.sh | bash` — clones this repo shallowly and copies
+- **Cursor full setup:** `curl …/setup.sh | bash` — clones `main`, or the tag in `VERASIC_REF`, and copies
   rules, agents, and skills into `.cursor/`. Same trust model as
   `npx skills add`: read `SKILL.md` and scripts first; prefer a pinned tag URL over
   `main` when piping remote shell; verify `integrity.sha256` after install.
