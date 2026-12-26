@@ -66,6 +66,9 @@ Do **not** fetch sources or spawn workers until all required fields are present.
 
 If any required field is missing → ask once, stop. **No default output format. No default source boundary.**
 
+An agent may start this skill without a slash command. It then says so and that a run is costly, and asks
+the user for the missing fields. It never picks `depth`, `output` or `source-boundary` for the user.
+
 ### Honesty at pre-flight
 
 At each pre-flight step, include a **1–2 line honesty notice** from

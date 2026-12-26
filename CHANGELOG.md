@@ -8,6 +8,10 @@ Format: bundle tag → which skills changed. See [references/release-protocol.md
 
 ## Unreleased
 
+### Changed
+
+- **verasic-deep-research** `0.2.2` — agents may start it themselves. It still asks for depth, output and source boundary before it fetches anything, and an agent may not answer those for you. The description says that a run is costly and when not to use it.
+
 ## v0.2.12
 
 **Bundle tag `v0.2.12`** — adds `/verasic-improve-and-extract` and closes security and safety holes in the governance scripts, the plugin and the secbot scanner. `verasic-agent-disclosure`, `verasic-fusion` and `verasic-deep-research` are unchanged from `v0.2.11`.

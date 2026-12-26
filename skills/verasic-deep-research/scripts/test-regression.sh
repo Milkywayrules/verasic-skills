@@ -229,7 +229,11 @@ assert_grep "$SKILL_ROOT/SKILL.md" 'Pre-flight' 'SKILL.md pre-flight rules'
 assert_grep "$SKILL_ROOT/SKILL.md" 'Ask mode' 'SKILL.md ask mode rule'
 assert_grep "$SKILL_ROOT/SKILL.md" 'Dispatch T2 workers' 'SKILL.md T2 dispatch'
 assert_grep "$SKILL_ROOT/SKILL.md" 'verify-one-claim' 'SKILL.md T3 verify-one-claim job'
-assert_grep "$SKILL_ROOT/SKILL.md" 'disable-model-invocation: true' 'SKILL.md disable-model-invocation frontmatter'
+# agents may start this skill on purpose; the questions before a run are what makes that safe
+if grep -q '^disable-model-invocation:' "$SKILL_ROOT/SKILL.md"; then bad 'agents may start the skill'; else ok 'agents may start the skill'; fi
+assert_grep "$SKILL_ROOT/SKILL.md" 'If you started this skill yourself' 'agent-started run asks first'
+assert_grep "$SKILL_ROOT/references/research-protocol.md" 'never picks `depth`, `output` or `source-boundary`' 'agent does not answer for the user'
+assert_grep "$SKILL_ROOT/SKILL.md" '^description: .*Costly.*Not for a quick lookup' 'description says when not to use it'
 
 # --- Manifest (source tree) ---
 if $IS_SOURCE_TREE; then
