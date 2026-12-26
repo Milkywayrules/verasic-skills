@@ -7,7 +7,7 @@ Guidance for AI agents and maintainers working in this repository.
 - **Orchestration lives in `skills/*/SKILL.md`** — slash entries come from skill folder names, not `cursor/commands/`.
 - **`cursor/` ships subagents and rules only** — 4 agents + 4 rules; see [references/verasic-cursor-map.md](references/verasic-cursor-map.md).
 - **Canonical slash map:** [references/verasic-cursor-map.md](references/verasic-cursor-map.md) — do not duplicate the table in README or skill docs; link it.
-- Skills that change something or cost a lot set `disable-model-invocation: true` in SKILL frontmatter. The report-only ones (`verasic-bugbot`, `verasic-secbot`, `verasic-git-commits-audit`) and the rule-driven `verasic-git-commits-convention` do not, so a plain request such as "check my diff for bugs" starts them.
+- Skills that change something or cost a lot set `disable-model-invocation: true` in SKILL frontmatter. The report-only ones (`verasic-bugbot`, `verasic-secbot`, `verasic-git-commits-audit`) and the rule-driven `verasic-git-commits-convention` do not, so a plain request such as "check my diff for bugs" starts them. `verasic-improve-and-extract` does not either: agents may start it, but it must ask for a go-ahead first.
 
 ## Claude Code plugin
 
@@ -32,6 +32,7 @@ Guidance for AI agents and maintainers working in this repository.
 | `verasic-secbot` | STRIDE security review |
 | `verasic-fusion` | Multi-model fusion |
 | `verasic-deep-research` | Ledger-backed research |
+| `verasic-improve-and-extract` | Improve project and agent setup, extract reusable assets |
 | `verasic-init` | Repo wiring orchestrator |
 
 **Removed in v0.2.0:** `verasic-config` (no repo config skill; secbot uses inlined defaults). Centralized config may return as package-oriented tooling — **TBD, not built today** — see [references/cursor-skills-ux.md](references/cursor-skills-ux.md).

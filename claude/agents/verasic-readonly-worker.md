@@ -1,6 +1,6 @@
 ---
 name: verasic-readonly-worker
-description: Read-only worker for verasic-fusion model answers and verasic-deep-research roles. Launched by those skills with a complete task prompt; not for general use.
+description: Read-only worker for verasic-fusion model answers, verasic-deep-research roles, and verasic-improve-and-extract inspections. Launched by those skills with a complete task prompt; not for general use.
 tools: Read, Grep, Glob, WebFetch, WebSearch
 ---
 

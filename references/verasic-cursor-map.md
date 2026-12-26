@@ -13,6 +13,7 @@ Bundle **v0.2.11** — skills-first; no `cursor/commands/`.
 | `/verasic-secbot`                 | `verasic-secbot`                 | `verasic-secbot-reviewer`    | —                          | STRIDE security review           |
 | `/verasic-fusion`                 | `verasic-fusion`                 | —                            | —                          | Multi-model fusion               |
 | `/verasic-deep-research`          | `verasic-deep-research`          | —                            | —                          | Ledger-backed research           |
+| `/verasic-improve-and-extract`    | `verasic-improve-and-extract`    | —                            | —                          | Improve and extract, proposal first; agents may start it |
 | `/verasic-git-commits-audit`      | `verasic-git-commits-audit`      | `verasic-git-commit-auditor` | —                          | Pre-push commit audit            |
 | `/verasic-agent-disclosure`       | `verasic-agent-disclosure`       | —                            | `verasic-agent-disclosure` | Red-team via SKILL orchestration |
 | `/verasic-github-cli-init`        | `verasic-github-cli-init`        | —                            | `verasic-github-cli-env`   | GitHub CLI bootstrap             |

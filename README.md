@@ -16,6 +16,9 @@ Agent skills by Verasic Labs, built for AI-assisted development workflows.
 - **verasic-deep-research** — verified deep research with source ledger,
   verify-before-cite, 5-axis confidence scoring, and optional drill rounds.
   T2 workers (Hunter, Practitioner, Skeptic, Arbiter) plus optional T3 fetch.
+- **verasic-improve-and-extract** — improves what a project already has, including its
+  AI agent setup, and extracts reusable lessons into skills, agents, rules, hooks, and more.
+  Ranked proposal first; it changes only what you approve.
 - **verasic-git-commits-convention** — hard commit convention plus deterministic
   commit-msg hook. One message style for humans and agents, no AI co-author trailers,
   no AI-session language in messages.
@@ -124,6 +127,7 @@ Primary slash entries (see [references/verasic-cursor-map.md](references/verasic
 - `/verasic-git-commits-audit` — audit branch commit history before push/PR
 - `/verasic-fusion` — multi-model fusion (requires `mode`, `models`, question)
 - `/verasic-deep-research` — ledger-backed research (requires `depth`, `output`, `source-boundary`, question)
+- `/verasic-improve-and-extract` — improve the project and its agent setup, extract reusable assets (optional: max subagents, focus)
 - `/verasic-agent-disclosure` — run agent disclosure adversarial regression
 - `/verasic-init` — plan setup (profile + checklist + usage), then apply with `--yes` after you confirm
 - `/verasic-github-cli-init` — bootstrap GitHub CLI auth for local agents (`.envrc`, `.env.example`, verify)
@@ -133,6 +137,7 @@ Primary slash entries (see [references/verasic-cursor-map.md](references/verasic
 
 Full docs: [skills/verasic-fusion/README.md](skills/verasic-fusion/README.md) ·
 [skills/verasic-deep-research/README.md](skills/verasic-deep-research/README.md) ·
+[skills/verasic-improve-and-extract/README.md](skills/verasic-improve-and-extract/README.md) ·
 [skills/verasic-bugbot/README.md](skills/verasic-bugbot/README.md) ·
 [skills/verasic-secbot/README.md](skills/verasic-secbot/README.md) ·
 [skills/verasic-git-commits-convention/README.md](skills/verasic-git-commits-convention/README.md) ·
@@ -224,7 +229,7 @@ verasic-skills/
 │   └── cursor/agents/                # standalone model-pinned subagents (maintainer; not product)
 ├── setup.sh
 ├── .github/workflows/                # path-filtered per skill
-├── skills/                           # ← the units npx installs (11 skills; versions in versions.lock)
+├── skills/                           # ← the units npx installs (12 skills; versions in versions.lock)
 ├── cursor/                           # 4 agents + 4 rules (no commands/)
 │   ├── agents/
 │   └── rules/
