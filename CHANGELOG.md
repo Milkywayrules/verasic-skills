@@ -8,6 +8,10 @@ Format: bundle tag → which skills changed. See [references/release-protocol.md
 
 ## Unreleased
 
+## v0.2.12
+
+**Bundle tag `v0.2.12`** — adds `/verasic-improve-and-extract` and closes security and safety holes in the governance scripts, the plugin and the secbot scanner. `verasic-agent-disclosure`, `verasic-fusion` and `verasic-deep-research` are unchanged from `v0.2.11`.
+
 ### Added
 
 - **verasic-improve-and-extract** `0.1.0` — improves what a project already has, including its AI agent setup, and extracts reusable lessons into skills, agents, rules, hooks, plugins or protocols. It proposes a ranked list first and changes only what the user approves. Agents may start it, but must ask for a go-ahead before they inspect anything.
