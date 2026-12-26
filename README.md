@@ -126,7 +126,7 @@ Primary slash entries (see [references/verasic-cursor-map.md](references/verasic
 - `/verasic-secbot` — STRIDE security review on branch or uncommitted diff
 - `/verasic-git-commits-audit` — audit branch commit history before push/PR
 - `/verasic-fusion` — multi-model fusion (requires `mode`, `models`, question)
-- `/verasic-deep-research` — ledger-backed research (requires `depth`, `output`, `source-boundary`, question)
+- `/verasic-deep-research` — ledger-backed research (requires `depth`, `output`, `source-boundary`, question). Agents may also start it; it asks you for these first
 - `/verasic-improve-and-extract` — improve the project and its agent setup, extract reusable assets (optional: max subagents, focus)
 - `/verasic-agent-disclosure` — run agent disclosure adversarial regression
 - `/verasic-init` — plan setup (profile + checklist + usage), then apply with `--yes` after you confirm
