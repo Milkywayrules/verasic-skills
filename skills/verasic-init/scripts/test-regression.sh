@@ -186,9 +186,10 @@ grep -q 'lefthook detected' <<<"$out6" && ok "lefthook snippet shown" || bad "le
 R3b="$TMP/globalhooks"
 make_repo "$R3b" verasic-init verasic-git-commits-convention
 mkdir -p "$TMP/managed-hooks" "$TMP/fakehome"
+# HOME alone is not enough: a GIT_CONFIG_GLOBAL set by the caller wins over it
 rc=0
-out6b="$(cd "$R3b" && HOME="$TMP/fakehome" git config --global core.hooksPath "$TMP/managed-hooks" && \
-         HOME="$TMP/fakehome" VERASIC_INIT_REMOTE_REPO_BASE="$MOCK_REPO" bash "$INIT_REL" --yes --profile cursor)" || rc=$?
+out6b="$(cd "$R3b" && HOME="$TMP/fakehome" GIT_CONFIG_GLOBAL="$TMP/fakehome/.gitconfig" git config --global core.hooksPath "$TMP/managed-hooks" && \
+         HOME="$TMP/fakehome" GIT_CONFIG_GLOBAL="$TMP/fakehome/.gitconfig" VERASIC_INIT_REMOTE_REPO_BASE="$MOCK_REPO" bash "$INIT_REL" --yes --profile cursor)" || rc=$?
 [[ "$rc" -eq 0 ]] && ok "global hooksPath run exits 0" || bad "global hooksPath run exits 0 (rc=$rc)"
 row 'verasic-git-commits-convention' 'action needed' "$out6b" && ok "global hooksPath action needed" || bad "global hooksPath action needed"
 [[ -z "$(git -C "$R3b" config --local core.hooksPath || true)" ]] && ok "global hooksPath not overridden locally" || bad "global hooksPath not overridden locally"
