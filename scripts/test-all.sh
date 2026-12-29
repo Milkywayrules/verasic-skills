@@ -37,6 +37,7 @@ run_if 'cursor UX manifest gate' "$REPO_ROOT/scripts/check-cursor-ux-manifest.sh
 run_if 'version manifest gate' "$REPO_ROOT/scripts/check-versions.sh"
 run_if 'version regression' "$REPO_ROOT/scripts/test-versions-regression.sh"
 run_if 'release regression' "$REPO_ROOT/scripts/test-release-regression.sh"
+run_if 'ruleset gate' "$REPO_ROOT/scripts/check-rulesets.sh"
 run_if 'bundle pin gate' "$REPO_ROOT/scripts/check-bundle-pins.sh"
 run_if 'manifest claim gate' "$REPO_ROOT/scripts/check-manifest-claims.sh"
 run_if 'etc subagents gate' "$REPO_ROOT/scripts/check-etc-subagents.sh"

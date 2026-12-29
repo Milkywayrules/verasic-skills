@@ -6,6 +6,12 @@ summary. Git tags (`vX.Y.Z`) pin install snapshots.
 
 Format: bundle tag → which skills changed. See [references/release-protocol.md](references/release-protocol.md).
 
+## Unreleased
+
+### Added
+
+- **repo** — a `ci` check runs every gate on every PR. The rulesets in `.github/rulesets/` require it on `main` and stop release tags from being moved or deleted.
+
 ## v0.2.14
 
 **Bundle tag `v0.2.14`** — releases publish themselves, so a version on `main` always gets its tag. No skill changes behaviour.

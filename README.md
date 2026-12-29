@@ -211,6 +211,7 @@ verasic-skills/
 │   ├── check-bundle-pins.sh
 │   ├── check-manifest-claims.sh
 │   ├── check-etc-subagents.sh
+│   ├── check-rulesets.sh
 │   ├── refresh-integrity.sh
 │   ├── release.sh                    # plan, publish, verify (used by verasic-release)
 │   ├── test-all.sh

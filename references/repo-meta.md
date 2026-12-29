@@ -4,14 +4,18 @@ Settings and conventions that live outside the codebase. Apply in GitHub repo se
 
 ## Branch protection (`main`)
 
-Recommended required status checks before merge:
+Two rulesets guard releases, because a merge to `main` can publish one:
 
-| Check             | Workflow                | Why                                    |
-| ----------------- | ----------------------- | -------------------------------------- |
-| version manifest  | `verasic-versions`      | lock ↔ VERSION ↔ integrity on every PR |
-| skill regressions | path-filtered workflows | fast feedback per touched skill        |
+| File | Effect |
+| ---- | ------ |
+| `.github/rulesets/protect-main.json` | changes only through a pull request, `ci` must be green on the latest `main`, squash only, no force-push or deletion |
+| `.github/rulesets/protect-release-tags.json` | a `v*` tag cannot be moved or deleted once it exists |
 
-**Require:** pull request before merge, dismiss stale reviews (if team > 1).
+Nobody can bypass them, the owner included. Approvals stay at 0 while there is one maintainer, since GitHub does not let you approve your own PR. Raise it when a second person gets write access.
+
+GitHub does not read these files by itself. Import each one under **Settings → Rules → Rulesets → New ruleset → Import a ruleset**, and import again after a change here.
+
+`ci` runs every gate on every PR. The other workflows are path-filtered for fast feedback and must not be required: a required check that does not start blocks the merge. `scripts/check-rulesets.sh` guards this.
 
 ## Releases
 

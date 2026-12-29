@@ -61,13 +61,13 @@ jobs:
 
   test:
     needs: plan
-    if: github.event_name == 'pull_request' || (github.event_name != 'schedule' && needs.plan.outputs.publish == 'true')
+    if: github.event_name != 'pull_request' && github.event_name != 'schedule' && needs.plan.outputs.publish == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          ref: ${{ needs.plan.outputs.commit || github.sha }}
+          ref: ${{ needs.plan.outputs.commit }}
           fetch-depth: 0
           persist-credentials: false
       - name: lefthook and Claude Code CLI (governance tests and plugin validation)
