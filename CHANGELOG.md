@@ -12,6 +12,22 @@ Format: bundle tag → which skills changed. See [references/release-protocol.md
 
 - **verasic-secbot** `0.2.3` — has its own checklist. It keeps the basics it shares with bugbot and adds deep checks for login tokens, sessions, webhooks, cryptography, redirects and outbound requests, uploads and archives, and rights between tenants. Only the sections that a diff touches are used.
 
+## v0.2.14
+
+**Bundle tag `v0.2.14`** — releases publish themselves, so a version on `main` always gets its tag. No skill changes behaviour.
+
+`v0.2.12` and `v0.2.13` reached `main` without a tag, so installs pinned to them failed. Use `@v0.2.14`; it contains both.
+
+### Added
+
+- **repo** — merging a new `bundle.tag` publishes it: the `verasic-release` workflow runs the full gate, creates the tag and GitHub Release, then installs that version with `setup.sh` and `npx skills` and compares the files with the tag.
+- **repo** — a daily run fails when the version on `main` has no release or cannot be installed.
+- **repo** — a PR that changes `bundle.tag` fails when the version goes back, already has a tag or has no changelog section.
+
+### Changed
+
+- **verasic-github-governance**, **verasic-github-governance-init** — the pinned install line names `v0.2.14`.
+
 ## v0.2.13
 
 **Bundle tag `v0.2.13`** — agents may start `verasic-deep-research` when somebody asks for research in plain words. All other skills are unchanged from `v0.2.12`.

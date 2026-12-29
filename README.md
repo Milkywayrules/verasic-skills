@@ -186,7 +186,7 @@ enforced by CI.
 ```bash
 bash scripts/check-versions.sh          # release gate (lock ↔ VERSION ↔ integrity)
 bash scripts/refresh-integrity.sh <skill>  # after VERSION or integrity.txt changes
-bash scripts/test-all.sh                  # full automated router (local + tag CI)
+bash scripts/test-all.sh                  # full automated router (local + release CI)
 ```
 
 Full release checklist: [references/release-protocol.md](references/release-protocol.md).
@@ -212,7 +212,9 @@ verasic-skills/
 │   ├── check-manifest-claims.sh
 │   ├── check-etc-subagents.sh
 │   ├── refresh-integrity.sh
+│   ├── release.sh                    # plan, publish, verify (used by verasic-release)
 │   ├── test-all.sh
+│   ├── test-release-regression.sh
 │   └── test-versions-regression.sh
 ├── references/
 │   ├── verasic-cursor-map.md         # canonical slash map
@@ -223,7 +225,6 @@ verasic-skills/
 │   ├── adr/0002-cursor-custom-subagents.md
 │   ├── snapshots/                    # frozen PoC tables (e.g. model catalog)
 │   ├── release-protocol.md
-│   ├── release-notes-template.md
 │   └── repo-meta.md
 ├── etc/
 │   └── cursor/agents/                # standalone model-pinned subagents (maintainer; not product)

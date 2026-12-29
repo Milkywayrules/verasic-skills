@@ -11,18 +11,11 @@ Recommended required status checks before merge:
 | version manifest  | `verasic-versions`      | lock ↔ VERSION ↔ integrity on every PR |
 | skill regressions | path-filtered workflows | fast feedback per touched skill        |
 
-Optional after first green run: require `verasic-release` indirectly by only tagging
-commits that passed `main` checks.
-
 **Require:** pull request before merge, dismiss stale reviews (if team > 1).
 
-## Tag releases
+## Releases
 
-1. Merge to `main` with green CI.
-2. Run locally: `bash scripts/test-all.sh`
-3. Tag: `git tag -a vX.Y.Z -m "…"` and push tag.
-4. `verasic-release` workflow runs `test-all.sh` on the tag — must pass.
-5. Create GitHub Release using [release-notes-template.md](release-notes-template.md).
+`verasic-release` publishes them; see [release-protocol.md](release-protocol.md). Merging a new `bundle.tag` to `main` creates the tag and GitHub Release, so treat write access to `main` as release access.
 
 Never move or force-push release tags.
 
@@ -37,7 +30,7 @@ Enable **Security policy** → point to [SECURITY.md](../SECURITY.md).
 
 ## skills.sh listing
 
-After tag: verify [skills.sh](https://skills.sh/milkywayrules/verasic-skills) shows expected
+After a release: verify [skills.sh](https://skills.sh/milkywayrules/verasic-skills) shows expected
 scanner notes. Critical/Snyk on harness skills is expected — see SECURITY.md.
 
 ## Skill evolution policy

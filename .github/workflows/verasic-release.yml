@@ -1,16 +1,116 @@
 name: verasic-release
 
+# Publishes the version in bundle.tag. Merging a new bundle.tag to main is the release:
+# test the commit, create the tag and GitHub Release, then install it the way users do.
 on:
   push:
-    tags:
-      - 'v*'
+    branches: [main]
+    paths: [bundle.tag]
+  pull_request:
+    branches: [main]
+    paths:
+      - bundle.tag
+      - CHANGELOG.md
+      - scripts/release.sh
+      - scripts/test-release-regression.sh
+      - .github/workflows/verasic-release.yml
+  # alarm: fails when the version on main has no release or cannot be installed
+  schedule:
+    - cron: '23 5 * * *'
+  # retry after a failed run
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verasic-release-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
 
 jobs:
-  full-gate:
+  plan:
+    if: github.repository == 'Milkywayrules/verasic-skills' && (github.event_name == 'pull_request' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+      commit: ${{ steps.plan.outputs.commit }}
+      publish: ${{ steps.plan.outputs.publish }}
     steps:
-      - uses: actions/checkout@v4
-      - name: lefthook (governance tests push through real hooks)
-        run: npm install --global lefthook@2.1.10
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: release script regression
+        run: bash scripts/test-release-regression.sh
+      - name: check the version bump
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: |
+          bash scripts/release.sh check-pr "$BASE" | tee -a "$GITHUB_STEP_SUMMARY"
+          { echo; bash scripts/release.sh notes "$(tr -d '[:space:]' < bundle.tag)" HEAD; } >> "$GITHUB_STEP_SUMMARY"
+      - name: plan the release
+        id: plan
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          plan="$(bash scripts/release.sh plan)"
+          printf '%s\n' "$plan" | tee -a "$GITHUB_OUTPUT"
+
+  test:
+    needs: plan
+    if: github.event_name == 'pull_request' || (github.event_name != 'schedule' && needs.plan.outputs.publish == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ needs.plan.outputs.commit || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: lefthook and Claude Code CLI (governance tests and plugin validation)
+        run: npm install --global lefthook@2.1.10 @anthropic-ai/claude-code@2.1.357
       - name: full automated gate
         run: bash scripts/test-all.sh
+      - name: validate the Claude Code plugin
+        run: claude plugin validate .
+
+  # the only job that can write; it runs release.sh and nothing else from the repo
+  publish:
+    needs: [plan, test]
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: create the tag and GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.plan.outputs.version }}
+          COMMIT: ${{ needs.plan.outputs.commit }}
+        run: bash scripts/release.sh publish "$VERSION" "$COMMIT"
+
+  verify:
+    needs: [plan, test, publish]
+    if: >-
+      !cancelled() && github.event_name != 'pull_request' && needs.plan.result == 'success'
+      && needs.test.result != 'failure' && needs.publish.result != 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: the release exists and pinned installs work
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: bash scripts/release.sh verify "$VERSION"
