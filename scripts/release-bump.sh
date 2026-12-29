@@ -22,4 +22,4 @@ bash "$REPO_ROOT/scripts/sync-bundle-tag.sh"
 bash "$REPO_ROOT/scripts/check-bundle-pins.sh"
 
 echo
-echo "release-bump: $tag written — bump changed skill VERSION files, refresh integrity, test-all, then commit and git tag $tag"
+echo "release-bump: $tag written — bump changed skill VERSION files, refresh integrity, test-all, then open a PR. merging it publishes $tag (verasic-release)"

@@ -33,23 +33,40 @@ section. `--check-updates` compares local `VERSION` to upstream per skill.
    bash scripts/test-versions-regression.sh
    bash scripts/check-bundle-pins.sh
    bash scripts/check-manifest-claims.sh
-   bash scripts/test-all.sh   # full local router before tag (includes gates above)
+   bash scripts/test-all.sh   # full local router before the PR (includes gates above)
    ```
 
 6. Run affected skill exhaustive gates when the skill ships protocol tests.
-7. Update [CHANGELOG.md](../CHANGELOG.md); draft GitHub Release from [release-notes-template.md](release-notes-template.md). Bump bundle version:
+7. Update [CHANGELOG.md](../CHANGELOG.md). Bump bundle version:
 
    ```bash
    bash scripts/release-bump.sh vX.Y.Z
    ```
 
-   This sets root `bundle.tag`, runs `sync-bundle-tag.sh` (governance `@vX.Y.Z` pins and the Claude Code plugin version — plugin users only get an update when it changes), and runs `check-bundle-pins.sh`.
+   Move the `## Unreleased` entries in the changelog under a new `## vX.Y.Z` heading; the release notes come from that section. The script sets root `bundle.tag`, runs `sync-bundle-tag.sh` (governance `@vX.Y.Z` pins and the Claude Code plugin version — plugin users only get an update when it changes), and runs `check-bundle-pins.sh`.
 
-8. Commit, push `main`, tag `vX.Y.Z`, push tag — **`verasic-release` CI runs `test-all.sh`**.
-9. Apply [repo-meta.md](repo-meta.md) (branch protection, GitHub Release).
+8. Open a PR. `verasic-release` checks the bump, runs `test-all.sh` and shows the release notes in the run summary. **Merging this PR publishes the release**, so merge only with the owner's approval.
+9. After the merge, wait for the `verasic-release` run on `main`. It tests the bump commit, creates the tag and GitHub Release, then installs `@vX.Y.Z` with `setup.sh` and `npx skills` and compares the files with the tag.
+
+**A release is done when that run is green, not when the PR is merged.** Whoever merges reports the result of the run. Do not create the tag by hand in the normal flow.
 
 **Never** tag without passing `check-versions.sh`. **Never** bump `VERSION` without
 refreshing `integrity.sha256`. **`versions.lock` entry order must match `manifest.txt`.**
+
+## When a release fails
+
+- **A test failed:** nothing was published. Fix it on `main` and bump to a new version.
+- **Publish or verify failed for a passing reason** (GitHub or npm was down): run the `verasic-release` workflow again from the Actions tab. It skips what is already there and never moves a tag.
+- **GitHub refused the tag:** Actions may not tag a commit whose `.github/workflows/` files differ from `main`. This happens when a workflow change was merged before the release finished. Bump to a new version, or create it by hand:
+
+  ```bash
+  bash scripts/release.sh notes vX.Y.Z <full-commit-sha> > notes.md
+  gh release create vX.Y.Z --target <full-commit-sha> --title vX.Y.Z --notes-file notes.md
+  ```
+
+  Then run the workflow again to verify it.
+
+A daily run of the same workflow fails when the version on `main` has no release or cannot be installed. GitHub pauses scheduled runs after 60 days without activity in the repo.
 
 ## Semver guidance
 
@@ -80,5 +97,5 @@ After install, `bash .cursor/skills/verasic-init/scripts/init.sh --list` shows l
 `.github/workflows/verasic-versions.yml` runs on every push/PR touching `versions.lock`,
 `skills/**/VERSION`, `skills/**/integrity.sha256`, or version scripts. It runs
 `check-versions.sh`, `test-versions-regression.sh`, and `check-references.sh`.
-Tag pushes run `verasic-release` → `test-all.sh` (bundle pins, manifest claims, skill regressions).
+A new `bundle.tag` on `main` runs `verasic-release`: `test-all.sh`, tag, GitHub Release, install check.
 Failing `check-versions.sh` blocks merge.

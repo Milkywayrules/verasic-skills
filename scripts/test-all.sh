@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Local + release router — runs every automated gate in manifest order.
-# CI tag releases call this; per-skill workflows stay path-filtered for fast PR feedback.
+# The release workflow calls this; per-skill workflows stay path-filtered for fast PR feedback.
 
 REPO_ROOT="${VERASIC_REPO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 MANIFEST="$REPO_ROOT/skills/verasic-init/manifest.txt"
@@ -36,6 +36,7 @@ echo
 run_if 'cursor UX manifest gate' "$REPO_ROOT/scripts/check-cursor-ux-manifest.sh"
 run_if 'version manifest gate' "$REPO_ROOT/scripts/check-versions.sh"
 run_if 'version regression' "$REPO_ROOT/scripts/test-versions-regression.sh"
+run_if 'release regression' "$REPO_ROOT/scripts/test-release-regression.sh"
 run_if 'bundle pin gate' "$REPO_ROOT/scripts/check-bundle-pins.sh"
 run_if 'manifest claim gate' "$REPO_ROOT/scripts/check-manifest-claims.sh"
 run_if 'etc subagents gate' "$REPO_ROOT/scripts/check-etc-subagents.sh"
