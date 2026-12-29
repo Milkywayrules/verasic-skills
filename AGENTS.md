@@ -60,6 +60,8 @@ bash scripts/release-bump.sh vX.Y.Z   # sets bundle.tag, syncs pins, runs check-
 bash scripts/test-all.sh
 ```
 
+**Merging a new `bundle.tag` to `main` publishes the release.** `verasic-release` tests it, creates the tag and GitHub Release, and installs it. Never merge a bump without the owner's approval, and never call a release done before that run is green; report its result. Do not create tags by hand.
+
 Pin propagation only — edit root `bundle.tag`, then `bash scripts/sync-bundle-tag.sh` (or use `release-bump.sh` which runs both). Never hand-edit `@vX.Y.Z` literals in governance UX files.
 
 **Consumer default:** floating `main` for skills install and init Cursor UX fetch. Optional frozen UX: `VERASIC_INIT_BUNDLE_TAG`. See [references/release-protocol.md](references/release-protocol.md).
