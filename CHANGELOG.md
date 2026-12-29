@@ -6,6 +6,12 @@ summary. Git tags (`vX.Y.Z`) pin install snapshots.
 
 Format: bundle tag → which skills changed. See [references/release-protocol.md](references/release-protocol.md).
 
+## Unreleased
+
+### Changed
+
+- **verasic-secbot** `0.2.3` — has its own checklist. It keeps the basics it shares with bugbot and adds deep checks for login tokens, sessions, webhooks, cryptography, redirects and outbound requests, uploads and archives, and rights between tenants. Only the sections that a diff touches are used.
+
 ## v0.2.13
 
 **Bundle tag `v0.2.13`** — agents may start `verasic-deep-research` when somebody asks for research in plain words. All other skills are unchanged from `v0.2.12`.

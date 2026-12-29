@@ -73,7 +73,7 @@ The full security review protocol (diff scope, STRIDE + OWASP, filtering, confid
 
 ## Checklists
 
-- `checklists/security.md` — shared with verasic-bugbot; apply on every run alongside STRIDE + OWASP web cross-check.
+- `checklists/security.md` — apply on every run alongside STRIDE + OWASP web cross-check. Part 1 is the list verasic-bugbot also uses; Part 2 goes deeper on tokens, sessions, webhooks, crypto, redirects and outbound requests, uploads, and rights, for the topics the diff touches.
 
 ## Hard rules
 

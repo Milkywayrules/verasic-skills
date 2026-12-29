@@ -39,7 +39,7 @@ Invoke phrase overrides config when both set (scope, `no file`, `save tracked`, 
 2. **Optional scanner** — if config `scanner` is not `off`, run `references/scanner-adapter.md` on changed source paths. Collect **Deterministic** findings. If binary missing, emit one-line skip and continue.
 3. For EVERY changed file, read the FULL file — never judge a hunk in isolation.
 4. Trace reachability: grep for callers/usages of changed functions, routes, middleware, and exports. Verify auth boundaries still hold end-to-end.
-5. Apply `checklists/security.md` in full.
+5. Apply `checklists/security.md`: Part 1 on every diff, and every Part 2 section whose topic the diff touches.
 6. Run **STRIDE** on each changed boundary (Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege).
 7. Run **OWASP web cross-check** when the stack is web-facing: injection, broken auth, sensitive data exposure, XXE, broken access control, misconfiguration, XSS, insecure deserialization, known-vulnerable components, insufficient logging.
 8. Merge **Deterministic** (scanner) and **Heuristic** (LLM) findings — dedupe by location + category; keep higher severity; note both sources when they agree.
@@ -172,4 +172,4 @@ Invoke `no file` → skip all artifact writes.
 
 ## Relationship to verasic-bugbot
 
-Sibling skill — never merge protocols. Shared checklist: `checklists/security.md`. Bugbot handles general bugs; this skill handles STRIDE + OWASP security depth. Cross-tip only — one line at end; never auto-chain.
+Sibling skill — never merge protocols. Part 1 of `checklists/security.md` is shared; Part 2 is only here. Bugbot handles general bugs; this skill handles STRIDE + OWASP security depth. Cross-tip only — one line at end; never auto-chain.

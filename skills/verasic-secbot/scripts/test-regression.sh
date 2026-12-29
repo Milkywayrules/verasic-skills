@@ -97,6 +97,17 @@ assert_file "$SKILL_ROOT/references/scanner-notes.md" 'scanner-notes.md exists'
 
 assert_file "$SKILL_ROOT/checklists/security.md" 'checklist security.md exists'
 assert_grep "$SKILL_ROOT/checklists/security.md" 'Injection' 'security checklist injection'
+for topic in 'Login tokens' Sessions Webhooks Cryptography Redirects Uploads 'Rights and tenants'; do
+  assert_grep "$SKILL_ROOT/checklists/security.md" "^### $topic" "security checklist goes deeper: $topic"
+done
+if [[ -f "$SKILL_ROOT/../verasic-bugbot/checklists/security.md" ]]; then
+  part1="$(sed -n '/^## Part 1/,/^## Part 2/p' "$SKILL_ROOT/checklists/security.md" | grep '^- ')"
+  if [[ "$part1" == "$(grep '^- ' "$SKILL_ROOT/../verasic-bugbot/checklists/security.md")" ]]; then
+    ok 'checklist Part 1 matches the bugbot list'
+  else
+    bad 'checklist Part 1 matches the bugbot list'
+  fi
+fi
 
 assert_file "$SKILL_ROOT/integrity.txt" 'integrity.txt exists'
 assert_file "$SKILL_ROOT/integrity.sha256" 'integrity.sha256 exists'

@@ -15,7 +15,7 @@ live under `.cursor/skills/verasic-secbot/`.
 | `references/confidence-rubric.md`         | 0–10 confidence scale and floors                 |
 | `references/scanner-adapter.md`           | OpenGrep / Semgrep / auto / off                  |
 | `references/config-schema.md`             | Secbot-local defaults (inlined)                  |
-| `checklists/security.md`                  | Shared security checklist (with verasic-bugbot)  |
+| `checklists/security.md`                  | Basics shared with verasic-bugbot, plus deep checks |
 | `SKILL.md`                                | Auto-trigger + orchestration                     |
 | `.cursor/agents/verasic-secbot-reviewer.md` | Cursor subagent (after `setup.sh`)           |
 
