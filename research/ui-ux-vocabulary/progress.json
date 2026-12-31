@@ -1,0 +1,2479 @@
+{
+ "stage": "wave 1: waiting for approval",
+ "agents_used": {
+  "research": 0,
+  "demo": 0
+ },
+ "terms": {
+  "easing": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "ease-out": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "ease-in": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "ease-in-out": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "linear-easing": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "cubic-bezier-curve": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "emphasized-easing": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "stepped-animation": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "duration-scale": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "spring-animation": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "damping-and-stiffness": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "bounce-easing": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "overshoot": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "momentum": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "rubber-banding": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "interruptible-animation": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "enter-and-exit-animation": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "fade": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "crossfade": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "fade-through": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "shared-axis-transition": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "shared-element-transition": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "container-transform": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "morph": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "layout-animation": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "view-transition": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "reveal": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "direction-aware-transition": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "origin-aware-animation": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "sliding-indicator": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "choreography": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "stagger": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "keyframes": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "animation-state-machine": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "anticipation": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "follow-through-and-overlapping-action": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "squash-and-stretch": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "arc-motion": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "secondary-action": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "staging": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "exaggeration": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "scroll-triggered-reveal": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "scroll-driven-animation": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "parallax": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "pinned-section": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "scrollytelling": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "stacking-cards": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "scroll-hijacking": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "shrinking-header": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "marquee": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "pulse": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "float": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "idle-animation": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "micro-interaction": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "shake": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "ripple": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "number-ticker": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "typewriter-effect": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "text-scramble": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "split-text-animation": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "kinetic-typography": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "line-drawing": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "3d-tilt": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "magnetic-button": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "custom-cursor": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "glitch-effect": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "particle-effect": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "shader-effect": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "purposeful-motion": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "spatial-consistency": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "frequency-of-use": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "reduced-motion": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "jank": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "swipe-actions": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "swipe-to-dismiss": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "pull-to-refresh": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "long-press": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "pinch-to-zoom": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "drag-and-drop": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "drag-handle": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "scroll-snap": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "infinite-scroll": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "index-scrubber": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "scrollspy": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "scroll-chaining": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "direct-manipulation": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "hover-intent": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "gesture-threshold": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "hit-area": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "keyboard-shortcut": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "back-gesture": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "interactive-states": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "press-feedback": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "hover-effect": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "disabled-state": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "read-only-state": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "selected-state": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "haptic-feedback": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "ui-sound": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "hold-to-confirm": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "cursor-states": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "clipboard-feedback": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "modal-dialog": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "alert-dialog": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "non-modal-dialog": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "bottom-sheet": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "side-sheet": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "action-sheet": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "popover": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "tooltip": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "toggletip": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "hover-card": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "lightbox": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "scrim": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "light-dismiss": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "tab-bar": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "tabs": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "navigation-rail": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "sidebar": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "navigation-drawer": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "mega-menu": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "breadcrumbs": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "command-palette": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "pagination": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "page-indicator": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "table-of-contents": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "top-app-bar": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "sticky-header": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "combobox": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "select": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "multi-select": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "segmented-control": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "switch": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "checkbox": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "radio-group": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "cascading-select": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "transfer-list": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "choice-card": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "slider": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "stepper": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "date-picker": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "wheel-picker": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "otp-input": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "file-dropzone": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "color-picker": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "rating-control": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "inline-editing": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "rich-text-editor": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "password-strength-meter": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "query-builder": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "button-hierarchy": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "icon-button": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "split-button": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "floating-action-button": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "context-menu": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "overflow-menu": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "toolbar": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "bulk-action-bar": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "radial-menu": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "toast": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "banner": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "badge": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "chip": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "progress-bar": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "spinner": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "progress-steps": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "live-activity": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "gauge": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "card": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "carousel": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "accordion": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "data-table": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "tree-view": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "list-item-anatomy": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "avatar": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "timeline": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "before-after-slider": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "hero-section": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "fat-footer": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "pricing-table": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "chat-bubble": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "menu-bar": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "split-view": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "canvas-and-palette": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "inspector-panel": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "dock-and-tray": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "widget": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "picture-in-picture": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "splash-screen": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "grid-system": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "spacing-scale": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "white-space": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "density": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "bento-grid": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "masonry-layout": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "holy-grail-layout": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "full-bleed": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "asymmetric-layout": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "layout-primitives": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "aspect-ratio": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "z-index-and-layering": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "responsive-design": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "adaptive-layout": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "breakpoint": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "container-query": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "fluid-scaling": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "column-drop": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "off-canvas": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "list-detail-layout": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "supporting-pane": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "reflow": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "safe-area": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "edge-to-edge": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "above-the-fold": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "false-floor": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "thumb-zone": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "foldable-posture": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "visual-hierarchy": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "visual-weight": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "proximity": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "similarity": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "common-region": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "figure-and-ground": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "closure": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "common-fate": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "optical-alignment": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "squint-test": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "golden-ratio": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "visual-clutter": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "visual-rhythm": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "elevation": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "layered-shadow": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "background-blur": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "concentric-corners": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "corner-radius": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "gradient": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "noise-texture": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "glow": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "hairline-border": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "fade-edge": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "blend-mode": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "icon-style": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "icon-grid": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "stroke-weight": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "adaptive-icon": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "art-direction": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "illustration-style": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "flat-design": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "skeuomorphism": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "glassmorphism": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "liquid-glass": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "neumorphism": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "claymorphism": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "brutalism": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "neubrutalism": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "minimalism": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "maximalism": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "swiss-style": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "editorial-design": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "material-design": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "fluent-design": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "retro-and-y2k-styles": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "semantic-color": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "tonal-palette": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "accent-color": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "neutral-palette": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "60-30-10-rule": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "dynamic-color": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "theming": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "dark-mode": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "hue-saturation-and-lightness": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "oklch": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "wide-gamut": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "color-harmony": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "contrast-ratio": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "apca": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "non-text-contrast": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "color-blind-safe": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "typeface-classification": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "font-weight": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "x-height": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "variable-font": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "optical-size": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "ligature": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "type-scale": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "line-height": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "letter-spacing": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "kerning": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "line-length": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "text-alignment": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "orphans-and-widows": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "truncation": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "tabular-numbers": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "dynamic-type": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "font-loading-flash": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "type-pairing": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "inline-validation": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "error-message": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "input-mask": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "floating-label": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "placeholder-text": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "multi-step-form": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "one-thing-per-page": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "smart-defaults": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "forgiving-format": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "autosave": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "check-your-answers": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "progressive-profiling": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "faceted-search": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "search-suggestions": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "no-results-state": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "sort-and-saved-views": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "view-switcher": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "comparison-view": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "onboarding-flow": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "coach-mark": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "product-tour": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "onboarding-checklist": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "progressive-disclosure": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "deferred-sign-up": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "empty-state": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "templates-and-sample-data": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "permission-priming": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "paywall": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "undo": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "version-history": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "destructive-action": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "error-prevention": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "friction-by-design": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "graceful-degradation": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "offline-state": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "404-page": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "success-state": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "session-timeout": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "notification-strategy": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "passkey-sign-in": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "magic-link": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "cookie-consent": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "guest-checkout": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "offboarding": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "social-proof": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "gamification": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "share-sheet": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "perceived-performance": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "skeleton-screen": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "optimistic-ui": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "progressive-image-loading": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "lazy-loading": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "list-virtualization": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "doherty-threshold": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "loading-delay": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "layout-shift": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "interaction-latency": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "largest-contentful-paint": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "focus-indicator": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "focus-trap": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "focus-restoration": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "focus-order": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "roving-tabindex": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "skip-link": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "keyboard-trap": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "screen-reader": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "accessible-name": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "alt-text": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "live-region": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "landmarks": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "heading-structure": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "semantic-html": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "visually-hidden-text": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "target-size": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "dragging-alternative": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "vestibular-trigger": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "photosensitivity": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "captions-and-transcripts": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "cognitive-accessibility": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "high-contrast-mode": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "inclusive-design": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "wcag-conformance": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "information-architecture": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "sitemap": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "user-flow": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "flat-and-deep-hierarchy": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "hub-and-spoke-navigation": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "taxonomy": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "wayfinding": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "deep-link": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "information-scent": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "microcopy": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "call-to-action": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "voice-and-tone": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "plain-language": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "front-loading": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "helper-text": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "sentence-case-and-title-case": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "scannability": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "conversation-design": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "localization": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "text-expansion": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "right-to-left-layout": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "locale-formatting": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "pseudolocalization": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "usability-heuristics": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "visibility-of-system-status": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "recognition-over-recall": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "consistency": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "affordance": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "signifier": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "mental-model": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "delight": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "fittss-law": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "hicks-law": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "jakobs-law": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "millers-law": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "cognitive-load": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "von-restorff-effect": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "serial-position-effect": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "peak-end-rule": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "goal-gradient-effect": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "zeigarnik-effect": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "teslers-law": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "aesthetic-usability-effect": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "banner-blindness": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "loss-aversion": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "anchoring": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "satisficing": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "deceptive-patterns": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "confirmshaming": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "forced-continuity": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "hidden-costs": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "fake-urgency-and-scarcity": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "preselection": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "trick-wording": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "visual-interference": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "nagging": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "disguised-ads": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "forced-action": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "addictive-design": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "design-system": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "design-tokens": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "token-tiers": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "atomic-design": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "component-variant": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "slot": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "headless-component": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "component-anatomy": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "design-language": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "governance": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "design-handoff": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "presence": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "live-cursors": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "comments-and-mentions": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "reactions": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "suggestion-mode": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "edit-conflict": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "chart-type-selection": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "small-multiples": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "sparkline": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "heatmap": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "direct-labeling": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "data-ink-ratio": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "categorical-sequential-and-diverging-palettes": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "truncated-axis": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "annotation": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "chart-tooltip": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "brushing-and-linking": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "dashboard": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "prompt-suggestions": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "streaming-response": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "citations-and-sources": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "inline-ai-action": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "voice-input": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "ai-disclosure": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "variations-and-regenerate": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "confidence-signal": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "generative-ui": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "human-in-the-loop": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "intent-preview": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "autonomy-level": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "action-log-and-undo": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "agent-trace": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "agent-experience": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "usability-testing": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "think-aloud": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "card-sorting": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "tree-testing": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "first-click-test": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "five-second-test": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "a-b-testing": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "user-interview": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "diary-study": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "persona": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "journey-map": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "wireframe": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  },
+  "ux-metrics": {
+   "status": "waiting",
+   "demo": "not started",
+   "confidence": null
+  }
+ }
+}

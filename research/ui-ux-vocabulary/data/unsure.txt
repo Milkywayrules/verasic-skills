@@ -1,0 +1,14 @@
+Golden ratio|Often taught, but its effect on interface quality is disputed.
+60-30-10 rule|A rule of thumb borrowed from interior design, not a standard.
+APCA|Not part of WCAG 2.2; its future status is unsettled.
+Agent experience|New term, still settling.
+Generative UI|New term with several competing definitions.
+Intent preview|Named by one author; professionals also say plan or plan preview.
+Autonomy level|Named by one author as "autonomy dial".
+Comparison view|No source opened that uses this name for the pattern.
+Type pairing|Widely used, but the source opened did not define it.
+Component anatomy|Widely used, but the source opened did not define it.
+No-results state|The source lists the state as "none"; other names vary.
+Gamification|The source lists its parts (streaks, badges, leaderboards), not this name.
+Dynamic color|Android-only name.
+Liquid Glass|Apple-only name, and still changing.

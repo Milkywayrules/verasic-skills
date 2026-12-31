@@ -1,0 +1,109 @@
+nd|1|UX disciplines glossary|NN/g|https://www.nngroup.com/articles/ux-disciplines-glossary/
+uxm|1|A guide to UX research, UX, interaction, product, visual and graphic design roles|UXmatters|https://www.uxmatters.com/mt/archives/2025/06/a-guide-to-ux-research-and-ux-interaction-product-visual-and-graphic-design-roles.php
+cg|2|Components|The Component Gallery|https://component.gallery/components/
+apg|2|ARIA Authoring Practices: patterns|W3C WAI|https://www.w3.org/WAI/ARIA/apg/patterns/
+sh|2|Components|shadcn/ui|https://ui.shadcn.com/docs/components
+ca|2|Patterns|IBM Carbon|https://carbondesignsystem.com/patterns/overview/
+go|2|Patterns|GOV.UK Design System|https://design-system.service.gov.uk/patterns/
+hf|3|HIG: Foundations|Apple|https://developer.apple.com/design/human-interface-guidelines/foundations
+hp|3|HIG: Patterns|Apple|https://developer.apple.com/design/human-interface-guidelines/patterns
+hc|3|HIG: Components|Apple|https://developer.apple.com/design/human-interface-guidelines/components
+hi|3|HIG: Inputs|Apple|https://developer.apple.com/design/human-interface-guidelines/inputs
+hh|3|HIG: Playing haptics|Apple|https://developer.apple.com/design/human-interface-guidelines/playing-haptics.md
+hb|3|HIG: Buttons|Apple|https://developer.apple.com/design/human-interface-guidelines/buttons
+hcl|3|HIG: Color|Apple|https://developer.apple.com/design/human-interface-guidelines/color
+hty|3|HIG: Typography|Apple|https://developer.apple.com/design/human-interface-guidelines/typography
+hla|3|HIG: Layout|Apple|https://developer.apple.com/design/human-interface-guidelines/layout
+hal|3|HIG: Alerts|Apple|https://developer.apple.com/design/human-interface-guidelines/alerts
+hn|3|HIG: Managing notifications|Apple|https://developer.apple.com/design/human-interface-guidelines/managing-notifications
+an|3|Jetpack Compose documentation index|Android Developers|https://developer.android.com/develop/ui/compose/animation/introduction
+ag|3|Android design glossary|Android Developers|https://developer.android.com/design/ui/mobile/guides/foundations/glossary
+al|3|Layout basics|Android Developers|https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-basics
+mm|3|Material motion|Google Material Components|https://raw.githubusercontent.com/material-components/material-components-android/master/docs/theming/Motion.md
+me|3|Material 3 Expressive|Android Developers|https://developer.android.com/design/ui/wear/guides/get-started/apply
+dyc|3|Dynamic colors|Android Developers|https://developer.android.com/develop/ui/views/theming/dynamic-colors
+wm|3|Motion in Windows|Microsoft|https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/motion
+wd|3|Windows app design|Microsoft|https://learn.microsoft.com/en-us/windows/apps/design/
+wc|4|WCAG 2.2|W3C|https://www.w3.org/TR/WCAG22/
+dt|4|Design tokens glossary|Design Tokens Community Group|https://www.designtokens.org/glossary/
+df|4|Design Tokens Format Module 2025.10|Design Tokens Community Group|https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/
+cw|4|Web Vitals|web.dev|https://web.dev/articles/vitals
+ml|4|Localizability overview|Microsoft|https://learn.microsoft.com/en-us/globalization/localizability/overview
+lx|5|Laws of UX|Jon Yablonski|https://lawsofux.com/
+nh|5|10 usability heuristics|NN/g|https://nngroup.com/articles/ten-usability-Heuristics/
+dp|5|Types of deceptive pattern|Deceptive Patterns|https://www.deceptive.design/types
+ra|5|Invisible details of interaction design|Rauno Freiberg|https://rauno.me/craft/interaction-design
+sa|5|Design patterns for AI interfaces|Smashing Magazine|https://www.smashingmagazine.com/2025/07/design-patterns-ai-interfaces/
+ga|5|Designing for agentic AI|Smashing Magazine|https://smashingmagazine.com/2026/02/designing-agentic-ai-practical-ux-patterns/
+bm|5|Ecommerce UX best practices|Baymard Institute|https://baymard.com/learn/ecommerce-ux-best-practices
+el|5|Every Layout|Heydon Pickering and Andy Bell|https://every-layout.dev/layouts/sidebar/
+lw|5|Responsive patterns (after Luke Wroblewski)|IMDAC|https://imdac.github.io/modules/css/css-rwd-patterns
+ty|5|Typography terms|NN/g|https://nngroup.com/articles/typography-terms-ux
+vd|5|Visual design cheat sheet|NN/g|https://www.nngroup.com/articles/visual-design-cheat-sheet/
+di|5|Disney's 12 principles in UI|Interaction Design Foundation|https://ixdf.org/literature/article/ui-animation-how-to-apply-disney-s-12-principles-of-animation-to-ui-design
+ac|5|Onboarding UI/UX patterns|Appcues|https://www.appcues.com/blog/user-onboarding-ui-ux-patterns
+si|5|Iconography|Adobe Spectrum|https://spectrum.adobe.com/page/iconography
+ud|5|UX glossary|UX Design Institute|https://www.uxdesigninstitute.com/blog/glossary-ux-terms/
+uw|5|UX writing terms|UX Planet|https://uxplanet.org/23-essential-ux-writing-terms-for-2023-916bbc8083ee
+rm|5|Research methods glossary|NN/g|https://www.nngroup.com/articles/research-methods-glossary/
+st|5|SaaS data table patterns|SaaSUI|https://www.saasui.design/blog/saas-data-table-ui-patterns
+fm|5|SaaS form patterns|SaaSUI|https://www.saasui.design/blog/saas-form-design-ux-patterns
+ls|5|Loading states|Pixic Studio|https://pixicstudio.medium.com/loading-states-ux-patterns-9e8d2d45fa3c
+pr|5|Privacy UX framework|Smashing Magazine|https://www.smashingmagazine.com/2019/04/privacy-ux-aware-design-framework/
+n9|5|The nine states of design|Vince Speelman|https://medium.com/swlh/the-nine-states-of-design-5bfe9b3d6d85
+dr|5|UI states|Dave Rupert|https://daverupert.com/2024/02/ui-states/
+ds|5|Design system glossary|UXPin|https://www.uxpin.com/studio/blog/design-system-glossary/
+dv|5|Data visualization terminology|Datylon|https://datylon.com/blog/data-visualization-terminology
+sd|5|Service design glossary|Service Design Network|https://www.service-design-network.org/service-design-glossary
+av|6|Animation vocabulary (agent skill)|Emil Kowalski|https://mcpservers.org/agent-skills/emilkowalski/animation-vocabulary
+mo|6|Museum of Motion|Codrops|https://tympanus.net/Demos/MuseumOfMotion/
+ki|6|Kinetic Library|rudreshhr09-sys|https://rudreshhr09-sys.github.io/Kinetic-Library/
+ui|6|Design engineering guide|UI Things|https://uithings.com/design-engineering
+cl|6|Modern Web Guidance index|Chrome for Developers|https://developer.chrome.com/docs/modern-web-guidance/guides/llms.txt
+cc|6|Color guide|Chrome for Developers|https://developer.chrome.com/docs/modern-web-guidance/guides/visual-design/color
+xa|6|Accessibility guide|Chrome for Developers|https://developer.chrome.com/docs/modern-web-guidance/guides/accessibility/accessibility
+co|6|Colour reference|get-design-done|https://cdn.jsdelivr.net/npm/@hegemonart/get-design-done@1.60.4/reference/color.md
+sf|6|Surfaces reference (after Jakub Krehel)|get-design-done|https://cdn.jsdelivr.net/npm/@hegemonart/get-design-done@1.60.4/reference/surfaces.md
+wv|6|Learn Responsive Design|web.dev|https://web.dev/learn/design
+ne|7|User-interface elements glossary|NN/g|https://www.nngroup.com/articles/ui-elements-glossary
+ut|7|UI Terms|Naeem Noor|https://uiterms.com/
+nu|7|Name That UI|Name That UI|https://namethatui.com/
+mb|7|Glossary|Mobbin|https://mobbin.com/glossary.md
+dy|7|UI design trends|daisyUI|https://trends.daisyui.com/
+su|7|Design styles|Superdesign|https://superdesign.dev/styles
+wl|7|Accessibility glossary|webability.io|https://webability.io/glossary
+wa|7|Accessibility glossary|web.dev|https://web.dev/learn/accessibility/glossary.md.txt
+sj|T|Scrolljacking 101|NN/g|https://www.nngroup.com/articles/scrolljacking-101/
+tri|T|Better context menus with safe triangles|Smashing Magazine|https://Smashingmagazine.Com/2023/08/better-context-menus-safe-triangles/
+sc|T|Scroll chaining|MDN|https://developer.mozilla.org/en-US/docs/Glossary/Scroll_chaining
+as|T|Float labels are problematic|Adam Silver|https://adamsilver.io/articles/float-labels-are-problematic/
+bi|T|Frictionless UX isn't always better|Built In|https://builtin.com/articles/friction-design
+off|T|Offline UX design guidelines|web.dev|https://web.dev/articles/offline-ux-design-guidelines?authuser=2
+ix|T|LQIP your images|imgix|https://imgix.com/blog/lqip-your-images
+del|T|Should you delay showing a loader?|UX Collective|https://uxdesign.cc/should-you-delay-showing-the-user-that-something-is-loading-dd43077d5fc1
+kb|T|Developing a keyboard interface|W3C WAI|https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/
+ia|T|Information architecture study guide|NN/g|https://www.nngroup.com/articles/ia-study-guide/
+mn|T|Navigation for mobile applications|Interaction Design Foundation|https://ixdf.org/literature/article/show-me-the-way-to-go-anywhere-navigation-for-mobile-applications?ep=saadia-minhas-2
+uw2|T|UX writing study guide|NN/g|https://www.nngroup.com/articles/ux-writing-study-guide/
+jn|T|Signifiers, not affordances|Don Norman|https://jnd.org/signifiers-not-affordances/
+cb|T|Definitions|components.build|https://components.build/definitions
+cdc|T|Sparkline|CDC|https://www.cdc.gov/cove/data-visualization-types/sparkline.html
+ch|T|AI chat UI best practices|DEV Community|https://dev.to/greedy_reader/ai-chat-ui-best-practices-designing-better-llm-interfaces-18jj
+gen|T|Generative UI|NN/g|https://www.nngroup.com/articles/generative-ui/
+cas|T|CASTLE and HEART frameworks|NN/g|https://www.nngroup.com/articles/castle-framework/
+sm11|T|Technical web typography|Smashing Magazine|https://smashingmagazine.com/2011/03/technical-web-typography-guidelines-and-techniques
+jc|T|Full-bleed layout|Josh W. Comeau|https://joshwcomeau.com/css/full-bleed/
+h4|T|60-30-10 rule in UI|Hype4 Academy|https://hype4.academy/articles/design/60-30-10-rule-in-ui
+tz|T|The thumb zone|Smashing Magazine|https://smashingmagazine.com/2016/09/the-thumb-zone-designing-for-mobile-users
+bm2|T|Current state of checkout UX|Baymard Institute|https://baymard.com/blog/current-state-of-checkout-ux
+ho|T|Handbook for developer handoff|Figma|https://www.figma.com/blog/the-designers-handbook-for-developer-handoff/
+lot|T|State machine|LottieFiles|https://lottiefiles.com/state-machine
+fl0|T|The illusion of completeness|NN/g|https://www.nngroup.com/articles/illusion-of-completeness/
+up|9|Design patterns|UI Patterns|https://ui-patterns.com/patterns
+tw|9|Designing Interfaces, 3rd edition: contents|Tidwell, Brewer and Valencia (O'Reilly)|https://www.oreilly.com/library/view/designing-interfaces-3rd/9781492051954/preface01.html
+col|10|Comments and collaboration patterns|SaaSUI|https://www.saasui.design/blog/saas-comments-collaboration-ux-patterns
+ab|10|Collaborative UX best practices|Ably|https://ably.com/blog/collaborative-ux-best-practices
+ant|13|Components overview|Ant Design|https://ant.design/components/overview
+fluid|15|Notes on Designing Fluid Interfaces (Apple WWDC 2018)|nilotic|https://nilotic.github.io/2018/09/20/Designing-Fluid-Interfaces.html
+sp27|16|UI design trends 2027|Setproduct|https://www.setproduct.com/blog/ui-design-trends
+ly27|16|UI/UX design trends 2027|Lyssna|https://www.lyssna.com/blog/ux-design-trends/

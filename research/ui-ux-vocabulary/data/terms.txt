@@ -1,0 +1,565 @@
+# Motion
+## Easing and timing
+Easing | timing function, easing curve | h | How speed changes during a movement, so it does not run at one constant pace. | av |
+Ease-out | decelerate, slow in | h | Starts fast and slows to a stop; the usual choice for things entering. | av |
+Ease-in | accelerate, slow out | m | Starts slowly and speeds up; mostly for things leaving the screen. | av |
+Ease-in-out | standard easing, slow in and slow out | m | Speeds up, then slows down; for things that move from one place to another on screen. | av |
+Linear easing | constant speed | m | Same speed throughout; right for spinners, progress and marquees, robotic elsewhere. | av |
+Cubic-bezier curve | custom easing, bezier timing | m | The four-number curve used to define a custom easing. | av |
+Emphasized easing | expressive easing | l | Material's more dramatic curve set for large or important transitions. | mm |
+Stepped animation | steps easing, frame-by-frame | l | Jumps between fixed frames instead of moving smoothly, like a flip clock. | av |
+Duration scale | motion duration tokens | m | A fixed set of animation lengths, shorter for small changes and longer for large ones. | mm | Design systems
+## Physics-based motion
+Spring animation | spring physics, spring easing | h | Motion driven by a simulated spring that can overshoot and settle, with no fixed end time. | av |
+Damping and stiffness | tension, friction, damping ratio, bounce amount | h | The spring settings that decide how fast it moves and how much it wobbles. | av |
+Bounce easing | bounce, bouncy | h | The object hits its end point and rebounds several times, like a dropped ball. | av |
+Overshoot | back easing, elastic, pop | m | Goes slightly past the target, then returns to it. | wm |
+Momentum | inertia, kinetic scrolling, throw, flick | h | Content keeps moving after release, at the speed it was thrown. | ra | Interaction
+Rubber-banding | elastic overscroll, overscroll bounce | h | Resistance and snap-back when you drag past the end of a scroll area. | av | Interaction
+Interruptible animation | interruptibility, retargeting, velocity handoff | h | A running animation can be grabbed, reversed or redirected without a jump. | ra |
+## State and screen transitions
+Enter and exit animation | entrance, appear, asymmetric timing, mount/unmount animation | h | How an element arrives on screen and how it leaves. | av |
+Fade | fade in, fade out, dissolve | m | Changes only the opacity to show or hide something. | mm |
+Crossfade | cross dissolve | m | One element fades out while its replacement fades in at the same place. | av |
+Fade through |  | m | Old content fades out fully before new content fades in; for unrelated screens. | mm |
+Shared axis transition | push transition, forward and backward transition | m | Two screens slide along the same axis to show they are steps or siblings. | mm |
+Shared element transition | hero animation, connected animation, matched geometry | h | The same object travels from one screen to the next so people can follow it. | av |
+Container transform | card-to-page expansion, zoom transition | h | A container grows and becomes the next screen. | mm |
+Morph | shape morphing, fluid morphing | m | One shape changes smoothly into another. | av |
+Layout animation | FLIP, reflow animation | h | Neighbouring items glide to new positions when the layout changes. | av |
+View transition | same-document transition, cross-document transition, page transition | h | The browser feature that animates between two page states or pages. | av |
+Reveal | mask reveal, wipe, curtain, clip-path reveal | m | Content is uncovered by a moving edge or mask. | av |
+Direction-aware transition | directional transition | m | The movement direction depends on where the person came from or is going. | av |
+Origin-aware animation | transform origin | m | A popup grows out of the button that opened it, not from its own centre. | av |
+Sliding indicator | animated tab indicator, moving pill | m | The highlight slides from one tab or option to the next. | av |
+## Choreography
+Choreography | orchestration, sequencing | h | Planning the order and overlap when several things move at once. | av |
+Stagger | cascade, staggered entrance | h | Items in a group start one after another with a small delay. | av |
+Keyframes | pose to pose | m | The key poses of an animation; software fills in the frames between them. | av |
+Animation state machine | interactive animation, Rive states | m | An animation that switches between states depending on what the person does. | lot |
+Anticipation | wind-up | m | A small opposite movement before the main one. | di |
+Follow-through and overlapping action | drag, secondary parts lag | m | Parts of an object stop at slightly different times. | di |
+Squash and stretch |  | m | An object deforms with speed or impact while keeping its volume. | di |
+Arc motion | curved path, motion path | l | Things move along a curve instead of a straight line. | di |
+Secondary action |  | l | A smaller animation that supports the main one, such as confetti after success. | di |
+Staging | focal point | l | Using motion to direct attention to one thing at a time. | di |
+Exaggeration |  | l | Making a movement larger than reality so it reads clearly. | di |
+## Scroll-linked motion
+Scroll-triggered reveal | scroll reveal, animate on scroll, appear on scroll | h | Content animates once when it enters the view. | av |
+Scroll-driven animation | scroll-linked animation, scrub | h | Scroll position itself controls the animation's progress. | av |
+Parallax |  | h | Layers move at different speeds while scrolling, which suggests depth. | av |
+Pinned section | pin, sticky section | m | A section stays in place while its content changes with scrolling. | mo |
+Scrollytelling | scroll storytelling | m | A story that unfolds step by step as the reader scrolls. | nu |
+Stacking cards | stacked sections | l | Sections pile on top of each other during scrolling. | ki |
+Scroll hijacking | scrolljacking, smooth-scroll override | m | The page takes over normal scroll speed or direction, often to people's annoyance. | sj | Interaction
+Shrinking header | collapsing toolbar, hide-on-scroll header, large title collapse | m | The top bar gets smaller or hides when scrolling down. | nu | Components
+## Ambient and looping motion
+Marquee | ticker, running text | m | Text or logos scroll past in an endless loop. | av |
+Pulse | breathing, heartbeat | m | Repeated gentle change in size or opacity to signal life or attention. | av |
+Float | hover loop, bobbing | m | A slow, endless up-and-down drift. | av |
+Idle animation | ambient motion | l | Subtle movement while nothing is happening. | av |
+## Motion effects
+Micro-interaction | microinteraction | h | A tiny moment with one job: a trigger, a response and feedback. | uxm |
+Shake | wiggle, error shake | m | A quick side-to-side movement, usually meaning "wrong". | av |
+Ripple | ink ripple, touch ripple | m | A circle spreads from the point that was touched. | av |
+Number ticker | count-up, rolling number, odometer | m | Digits roll or count to the new value. | av |
+Typewriter effect | typing effect | l | Text appears one character at a time. | av |
+Text scramble | decode effect, shuffle text | l | Random characters settle into the final text. | mo |
+Split-text animation | character reveal, kinetic text | m | Letters, words or lines animate separately. | ki |
+Kinetic typography | moving type | m | Text whose movement carries part of the message. | ki |
+Line drawing | path drawing, stroke animation, self-drawing SVG | m | An outline draws itself as if by an invisible pen. | av |
+3D tilt | tilt card, perspective hover, card flip | m | A flat card tilts or flips in 3D as the pointer moves. | av |
+Magnetic button | attract effect, magnetic hover | l | A button leans toward the pointer when it comes near. | ki |
+Custom cursor | cursor follower, cursor trail | l | The pointer is replaced or followed by a designed shape. | ki |
+Glitch effect |  | l | Deliberate digital distortion of text or images. | mo |
+Particle effect | confetti, particles | l | Many small pieces move independently, often to celebrate. | mo |
+Shader effect | WebGL effect, fluid distortion | l | Visuals computed on the graphics chip, such as liquid or noise. | mo |
+## Motion principles
+Purposeful motion | functional animation | h | Motion should explain, guide or confirm something, not only decorate. | av |
+Spatial consistency | spatial continuity | m | Things leave toward the place they came from, so people keep a map in their head. | ra |
+Frequency of use | animation fatigue | m | The more often an action happens, the less it should animate. | ra |
+Reduced motion | prefers-reduced-motion | h | Replacing large movement with calmer changes for people who ask for it. | av | Accessibility
+Jank | dropped frames, stutter, frame rate | h | Visible stutter when frames are not ready in time. | av | Loading and performance
+# Interaction
+## Gestures and input
+Swipe actions | swipe to reveal, swipe to delete | h | Sliding a row sideways to reveal or run actions. | an |
+Swipe to dismiss | flick away, drag to dismiss | h | Sliding something off screen to close it. | av |
+Pull to refresh |  | h | Dragging a list down past its top to reload it. | an |
+Long press | press and hold, touch and hold | m | Holding a finger down to open extra options. | an |
+Pinch to zoom | multi-touch zoom | m | Two fingers move apart or together to scale content. | ra |
+Drag and drop | drag to reorder, sortable list | h | Moving an item by holding, carrying and releasing it. | hp |
+Drag handle | grabber, grip | m | The dots or bar that show where to grab something. | nu |
+Scroll snap | snap points, paging | h | Scrolling settles on set positions instead of stopping anywhere. | nu |
+Infinite scroll | endless scrolling, load more | h | More content loads automatically near the end of the list. | bm | UX patterns
+Index scrubber | alphabet scroller, jump to letter | l | A strip along the edge for jumping through a long list. | tw |
+Scrollspy | active section highlight | m | Navigation highlights the section currently in view. | nu | Navigation
+Scroll chaining | overscroll containment, scroll lock | m | Scrolling continues to the page behind when an inner area reaches its end. | sc |
+Direct manipulation | 1:1 tracking, content follows the finger | m | Acting on the object itself and seeing the result immediately. | ra |
+Hover intent | hover delay, safe triangle, menu aim | m | Waiting or predicting movement so menus don't open or close by accident. | tri |
+Gesture threshold | touch slop, hysteresis, drag distance | m | How far a finger must move before a touch counts as a swipe or drag. | fluid
+Hit area | touch target, tap target, hit slop | h | The part of a control that responds, which can be larger than it looks. | sf | Accessibility
+Keyboard shortcut | hotkey, accelerator | m | A key combination that runs an action directly. | kb |
+Back gesture | edge swipe, swipe back, predictive back | m | Swiping from the screen edge to go back, sometimes with a preview of where it leads. | an |
+## Feedback and states
+Interactive states | component states, hover, pressed, active, disabled | h | The set of looks a control has while it is idle, hovered, pressed, focused or disabled. | dr |
+Press feedback | tap feedback, active state, button press | h | An immediate visual response that proves the tap was received. | av |
+Hover effect | mouseover, rollover | m | A change when the pointer is over something. | av |
+Disabled state | greyed out, inactive | h | A control that is visible but can't be used right now. | ca |
+Read-only state |  | l | A value people can see and copy but not edit. | ca |
+Selected state | active state, checked, current | m | Shows which item is chosen or where you are. | hi |
+Haptic feedback | haptics, vibration, taptic | h | A small, designed vibration that confirms an action. | hh |
+UI sound | earcon, auditory feedback, sound effect | m | A short sound that carries meaning, such as success or error. | hh |
+Hold to confirm | press and hold to delete | m | Requires a sustained press so a risky action can't happen by accident. | av |
+Cursor states | grab cursor, pointer | l | The pointer changes shape to show what is possible. | dr |
+Clipboard feedback | copy button, copied state | l | Shows that something was copied, usually by changing the button briefly. | cl |
+# Components
+## Overlays
+Modal dialog | modal, popup, dialog box, lightbox dialog | h | A window on top that must be dealt with before returning to the page. | cg |
+Alert dialog | confirmation dialog, popconfirm, are-you-sure popup | h | An interruption that asks for a decision, often before a risky action. | apg |
+Non-modal dialog | modeless dialog, floating panel, inspector | m | A window that stays open while the rest of the interface still works. | hc |
+Bottom sheet | sheet, half sheet, detent | h | A panel that slides up from the bottom, often to several heights. | ne |
+Side sheet | drawer, flyout, slide-over, side panel | h | A panel that slides in from the side. | ne |
+Action sheet |  | m | iOS list of choices about an action you just started. | hc |
+Popover | popup bubble, floating card | h | A small floating box, attached to a control, that can hold interactive content. | cg |
+Tooltip | hint, infotip | h | A short label shown on hover or focus. | cg |
+Toggletip | info button, tap tooltip | m | Like a tooltip, but opened by a click or tap, so it works on touch. | cg |
+Hover card | link preview, preview card | m | A richer preview that appears when hovering over a link or name. | sh |
+Lightbox | image viewer, media overlay | m | Shows an image large on a dimmed page. | ne |
+Scrim | backdrop, overlay dim | m | The dark layer behind a dialog that dims the page. | nu |
+Light dismiss | click outside to close, tap away | m | Closing a popup by clicking anywhere else or pressing Escape. | cl |
+## Navigation
+Tab bar | bottom navigation, navigation bar | h | The row of main destinations at the bottom of a mobile app. | hc |
+Tabs | tabbed interface | h | Switches between panels in the same place. | cg |
+Navigation rail | side rail, icon sidebar | m | A narrow vertical strip of main destinations for medium screens. | an |
+Sidebar | side navigation, source list | h | A vertical list of destinations beside the content. | hc |
+Navigation drawer | hamburger menu, off-canvas menu, burger menu | h | Navigation hidden off screen and opened with the three-line button. | an |
+Mega menu | rectangular menu | m | A large dropdown that shows many links in groups. | ne |
+Breadcrumbs | breadcrumb trail | m | The path of pages above the current one. | cg |
+Command palette | command menu, quick switcher, Cmd+K, spotlight search | h | A searchable popup for running any command by typing. | nu |
+Pagination | page numbers | m | Splits content into numbered pages. | cg |
+Page indicator | page control, dots, carousel dots | m | Small dots that show which page of a set you are on. | hc |
+Table of contents | on-page navigation, jump links, anchor links | m | Links to sections of the same page. | mb |
+Top app bar | navigation bar, header bar, title bar | m | The bar at the top with the title and main actions. | an |
+Sticky header | fixed header, floating navbar | m | A header that stays visible while the content scrolls. | st |
+## Selection and input
+Combobox | autocomplete, typeahead, autosuggest, searchable select | h | A text field with a list that narrows as you type. | cg |
+Select | dropdown, picker, pop-up button, listbox | h | Choosing one option from a list that opens. | cg |
+Multi-select | tag picker, token field, chips input | m | Choosing several options, usually shown as removable chips. | nu |
+Segmented control | segmented button, toggle group, button group switch | h | Joined buttons where one option is active. | cg |
+Switch | toggle, toggle switch | h | An on/off control that takes effect immediately. | cg |
+Checkbox | tick box, indeterminate checkbox | m | Selects any number of options, with a "partly selected" state. | cg |
+Radio group | radio buttons, option buttons | m | Selects exactly one option from a visible list. | cg |
+Cascading select | nested dropdown, dependent dropdown | l | Each choice opens a further list, such as country, then city. | ant |
+Transfer list | dual listbox | l | Two lists with buttons that move items between them. | ant |
+Choice card | selectable card, radio card | m | A large, clickable card that works like a radio button or checkbox. | nu |
+Slider | range input, scrubber, range slider | h | Dragging a thumb along a track to pick a value. | cg |
+Stepper | quantity input, spinbutton, plus-minus control | m | Buttons that raise or lower a number by a fixed step. | hc |
+Date picker | calendar picker, date range picker, time picker | h | Choosing a date from a calendar or wheel. | cg |
+Wheel picker | drum picker, scroll picker | m | Values on a spinning wheel, common on iOS. | ne |
+OTP input | one-time code field, PIN input, digit entry | m | Separate boxes for a short verification code. | nu |
+File dropzone | file uploader, drag-and-drop upload | m | An area where files can be dropped or chosen. | cg |
+Color picker | color well, eyedropper | l | A control for choosing a colour. | cg |
+Rating control | star rating | l | Giving or showing a score with symbols. | cg |
+Inline editing | click to edit, edit in place | h | Changing text right where it is shown, without opening a form. | ut |
+Rich text editor | WYSIWYG editor, bubble toolbar | m | A text area with formatting tools. | cg |
+Password strength meter |  | l | Shows how strong a password is while it is being typed. | tw | UX patterns
+Query builder | rule builder, advanced filter | m | Rows of conditions that build a complex filter without code. | up |
+## Actions
+Button hierarchy | primary, secondary, tertiary, ghost button, call to action | h | Different button weights that show which action matters most. | hb |
+Icon button |  | m | A button with only a symbol, which still needs a readable name. | an |
+Split button | combo button | m | A main action with a small arrow for its variations. | ne |
+Floating action button | FAB, speed dial | m | A round button floating above the content for the main action. | an |
+Context menu | right-click menu, contextual menu | h | Actions for the item you right-clicked or long-pressed. | hc |
+Overflow menu | three dots, kebab menu, meatball menu, more menu | h | Less-used actions hidden behind a dots button. | nu |
+Toolbar | action bar, floating toolbar | m | A row of frequent tools. | hc |
+Bulk action bar | multi-select actions, contextual action bar | m | Actions that appear when several items are selected. | nu |
+Radial menu | pie menu | l | Options arranged in a circle around the pointer. | ra |
+## Status and messages
+Toast | snackbar | h | A short message that appears briefly and leaves by itself. | cg |
+Banner | alert bar, message bar, inline alert, callout | h | A message inside the page that stays until resolved or closed. | cg |
+Badge | notification dot, counter, status dot | m | A small mark that shows a count or status. | cg |
+Chip | tag, pill, filter chip | m | A small rounded label that can filter, select or be removed. | an |
+Progress bar | determinate progress | h | Shows how much of a task is finished. | cg |
+Spinner | loader, activity indicator, indeterminate progress | h | Shows that something is happening, without saying how long. | cg |
+Progress steps | step indicator, progress tracker, wizard steps | m | Shows the stages of a process and which one you are in. | cg |
+Live activity | live update, dynamic island, ongoing notification | m | A system area that tracks something in progress outside the app. | hc |
+Gauge | meter, level indicator, progress ring | l | Shows a value within a known range. | hc |
+## Content display
+Card | tile | h | A bounded container for one item and its actions. | cg |
+Carousel | content slider, slideshow, image slider | h | A row of items shown a few at a time. | cg |
+Accordion | collapsible, expander, disclosure | h | Headings that open and close the content under them. | cg |
+Data table | data grid, sortable table | h | Rows and columns people can sort, filter and act on. | sh |
+Tree view | outline view, file tree | m | A nested list whose branches open and close. | cg |
+List item anatomy | list row, leading and trailing elements | m | The standard parts of a row: start icon, text, end action. | hc |
+Avatar | profile picture, avatar stack | l | A small picture or initials for a person. | cg |
+Timeline | activity feed | l | Events in the order they happened. | nu |
+Before/after slider | image comparison slider | l | A draggable divider between two versions of an image. | av |
+Hero section | jumbotron, masthead | m | The large opening area of a page. | cg |
+Fat footer | sitemap footer | l | A large footer full of links to the rest of the site. | tw | Navigation
+Pricing table | plan comparison | m | Plans side by side with their prices and features. | up |
+Chat bubble | message bubble | l | A message in a rounded shape that points to its sender. | nu |
+## Desktop and system UI
+Menu bar | application menu, menu bar extra | m | The row of menus at the top of a desktop app or screen. | hc |
+Split view | resizable panes, window splitter, resize handle | m | Side-by-side panes with a movable divider. | hc |
+Canvas and palette | editor layout, infinite canvas | m | A work area surrounded by tools, as in design and drawing apps. | tw |
+Inspector panel | properties panel, detail pane | m | A side area that shows and edits details of the selected thing. | nu |
+Dock and tray | taskbar, system tray, dock badge | l | Places outside the window where an app shows its presence. | nu |
+Widget | home screen widget | m | A small view of an app on the home screen or desktop. | hc |
+Picture-in-picture | PiP, mini player | l | A small floating video that stays while you do something else. | an |
+Splash screen | launch screen | m | The first screen while an app starts. | mb |
+# Layout and space
+## Structure
+Grid system | column grid, gutters, margins | h | Columns, gaps and margins that everything lines up with. | vd |
+Spacing scale | 8-point grid, spacing system, 4pt grid | h | A small set of allowed distances instead of random values. | ui | Design systems
+White space | negative space, breathing room | h | Empty space that separates, groups and calms. | vd |
+Density | compact mode, comfortable mode, information density | h | How much content fits in the same area. | vd |
+Bento grid | bento layout | m | Boxes of different sizes packed into one neat rectangle. | nu |
+Masonry layout | waterfall layout, Pinterest layout | m | Items of different heights packed into columns. | nu |
+Holy grail layout |  | l | Header, footer and three columns, the classic page frame. | ut |
+Full-bleed | edge-to-edge image, breakout | m | Content that stretches to the screen edges and ignores the margins. | jc |
+Asymmetric layout | broken grid | l | An intentionally uneven arrangement that still balances. | ut |
+Layout primitives | stack, cluster, center, cover | m | Small reusable layout rules that combine into pages. | el |
+Aspect ratio |  | l | The fixed relation between width and height. | sh |
+Z-index and layering | stacking context, top layer | m | The order that decides what sits in front of what. | dr |
+## Responsive and adaptive
+Responsive design | responsive layout | h | One layout that adjusts to any screen size. | vd |
+Adaptive layout | window size classes | h | Switching between distinct layouts for compact, medium and large windows. | an |
+Breakpoint | media query | h | The width at which the layout changes. | wv |
+Container query | size-aware styling | h | A component adapts to its own space instead of the screen's. | cl |
+Fluid scaling | fluid typography, clamp | m | Sizes that grow smoothly with the screen. | cl |
+Column drop | stacking columns | m | Side-by-side columns fall under each other on small screens. | lw |
+Off-canvas |  | m | Content waits outside the screen until it is called. | lw |
+List-detail layout | master-detail, two-pane layout | h | A list on one side and the chosen item on the other. | an |
+Supporting pane |  | l | A main area with a smaller helper area next to it. | an |
+Reflow | zoom to 400%, single-column reflow | m | Content rearranges when zoomed so nobody has to scroll sideways. | wc | Accessibility
+## Screen areas
+Safe area | insets, notch, display cutout | h | The part of the screen not covered by notches, corners or system bars. | al |
+Edge-to-edge | drawing behind system bars | m | The app draws under the status and navigation bars. | an |
+Above the fold | first screen, initial viewport | m | What is visible before scrolling. | ud |
+False floor | illusion of completeness, scroll affordance | m | A layout that makes the page look finished although there is more below. | fl0 |
+Thumb zone | reachability, one-handed use | h | The area a thumb can reach comfortably. | tz |
+Foldable posture | tabletop mode, hinge, fold-aware layout | l | How the layout reacts when a foldable device is half open. | an |
+# Visual design
+## Composition and perception
+Visual hierarchy | emphasis | h | Making the most important thing look the most important. | vd |
+Visual weight | visual balance | m | How strongly an element pulls the eye, and how that is evened out. | vd |
+Proximity | grouping, law of proximity | h | Things close together look related. | lx |
+Similarity | law of similarity | m | Things that look alike seem to belong together. | lx |
+Common region | containment | m | Things inside the same border or background look like a group. | lx |
+Figure and ground | foreground and background | m | How people tell the subject from what is behind it. | vd |
+Closure |  | l | People complete shapes that are only partly drawn. | vd |
+Common fate |  | l | Things that move together look like a group. | vd | Motion
+Optical alignment | visual centering | m | Adjusting by eye when mathematically centred things look wrong. | sf |
+Squint test | blur test | l | Blurring the design to see what still stands out. | vd |
+Golden ratio |  | l | A proportion of about 1.618, often claimed to look balanced. | vd |
+Visual clutter | signal-to-noise ratio, visual noise | m | Too many elements competing for attention. | vd |
+Visual rhythm | repetition, vertical rhythm | m | Regular spacing and repetition that makes a page easy to scan. | sm11 |
+## Depth and surface
+Elevation | depth, z-axis | h | How high a surface seems to sit above others. | sf |
+Layered shadow | drop shadow, soft shadow, ambient shadow | h | Several shadows combined so depth looks natural. | sf |
+Background blur | frosted glass, backdrop blur, vibrancy, acrylic, material | h | Blurring what is behind a see-through surface. | hf |
+Concentric corners | nested border radius | m | Inner corners are rounder or tighter to match the outer ones. | sf |
+Corner radius | rounded corners, squircle, continuous corners | m | How rounded a shape's corners are. | me |
+Gradient | mesh gradient, aurora | m | A gradual change from one colour to another. | df |
+Noise texture | grain, film grain | l | Fine speckle that makes flat colour feel physical. | ki |
+Glow | neon glow, bloom | l | Light that seems to come from the element. | ki |
+Hairline border | divider, separator, image outline | m | A very thin line that separates surfaces. | sf |
+Fade edge | scroll shadow, gradient mask, scroll-edge fade | m | Content fades at the edge to hint that there is more. | nu |
+Blend mode | mix-blend-mode, multiply | l | How a layer's colours mix with what is below. | ki |
+## Icons and images
+Icon style | outline, filled, duotone | m | The drawing style that keeps an icon set consistent. | si |
+Icon grid | keyline shapes, pixel grid | m | The template that makes icons look equal in size and weight. | si |
+Stroke weight | line thickness | l | The thickness of lines in an icon. | si |
+Adaptive icon | app icon, maskable icon | m | An app icon that survives being cut into different shapes. | an |
+Art direction | responsive images, focal point crop | m | Choosing a different crop or image for each screen size. | wv |
+Illustration style | spot illustration | l | The consistent look of drawings used in a product. | uxm |
+## Visual styles
+Flat design |  | m | Simple shapes and colour without depth effects. | vd |
+Skeuomorphism |  | m | Digital things that copy the look of real objects. | vd |
+Glassmorphism | glass effect | h | Translucent, blurred panels that look like frosted glass. | su |
+Liquid Glass |  | h | Apple's material that bends and reflects what is behind it. | hcl |
+Neumorphism | soft UI | m | Shapes pressed out of the background with soft light and shadow. | su |
+Claymorphism | clay style, 3D puffy style | l | Soft, inflated shapes that look like clay. | su |
+Brutalism | web brutalism | m | Raw, plain and deliberately unpolished design. | su |
+Neubrutalism | neo-brutalism | m | Thick outlines, hard shadows and loud flat colours. | dy |
+Minimalism | clean design | m | Only what is needed, with plenty of space. | vd |
+Maximalism |  | l | Rich, dense and loud on purpose. | dy |
+Swiss style | international typographic style | m | Strict grids, sans-serif type and strong alignment. | dy |
+Editorial design | magazine layout | m | Layouts with large type and pacing borrowed from magazines. | dy |
+Material Design | Material You, Material 3 Expressive | m | Google's design language of surfaces, tonal colour and motion. | dy |
+Fluent Design |  | l | Microsoft's design language for Windows. | wd |
+Retro and Y2K styles | vaporwave, Frutiger Aero, pixel art | l | Looks that quote earlier digital eras. | dy |
+# Colour
+## Colour systems
+Semantic color | color roles, functional color | h | Colours named by purpose, such as "error" or "surface", not by hue. | co | Design systems
+Tonal palette | color ramp, shades and tints, color scale | h | One hue in ordered steps from light to dark. | me |
+Accent color | brand color, tint color | m | The colour that marks what is interactive or important. | hcl |
+Neutral palette | greys, surface colors | m | The greys that most of an interface is made of. | cc |
+60-30-10 rule | color proportion | l | A rule of thumb for dividing dominant, secondary and accent colour. | h4 |
+Dynamic color | Material You color, wallpaper color | m | A palette generated from the person's wallpaper or content. | dyc |
+Theming | skinning, theme switch | m | Changing the whole look by swapping a set of values. | wv | Design systems
+Dark mode | dark theme, night mode | h | A light-on-dark version designed on its own, not simply inverted. | hf |
+## Colour theory
+Hue, saturation and lightness | HSL, chroma, tone | m | The three qualities that describe a colour. | ag |
+OKLCH | perceptual color space, Oklab | m | A colour model where equal steps look equal to people. | cc |
+Wide gamut | Display P3 | l | Colours more vivid than the older sRGB range. | hcl |
+Color harmony | complementary, analogous, monochrome | l | Combinations that work because of their place on the colour wheel. | co |
+## Colour accessibility
+Contrast ratio | text contrast, WCAG contrast | h | The measured brightness difference between text and its background. | wc | Accessibility
+APCA | perceptual contrast, Lc value | l | A newer contrast method that considers text size and polarity. | co |
+Non-text contrast |  | m | Contrast for borders, icons and focus rings. | wc |
+Color-blind safe | color vision deficiency, color-only meaning | h | Never relying on colour alone to carry meaning. | wc | Accessibility
+# Typography
+## Type fundamentals
+Typeface classification | serif, sans-serif, monospace, display | m | The main families of type and what they suggest. | ty |
+Font weight | bold, light, thickness | m | How thick the letters are. | ty |
+X-height |  | l | The height of lowercase letters, which decides how large a font looks. | ty |
+Variable font | font axis | m | One font file with adjustable weight, width and more. | me |
+Optical size | optical sizing | l | Letter shapes adjusted for very small or very large text. | hty |
+Ligature |  | l | Two or more letters joined into one shape. | ty |
+## Setting text
+Type scale | type ramp, text styles, modular scale | h | A fixed set of text sizes with clear jobs. | ui | Design systems
+Line height | leading | h | The vertical distance between lines of text. | ty |
+Letter spacing | tracking | h | The overall space between letters. | ty |
+Kerning |  | m | The space between one particular pair of letters. | ty |
+Line length | measure | h | How many characters fit on one line. | jc |
+Text alignment | flush left, justified, centered | m | Which edge the lines share. | ty |
+Orphans and widows | runt, text balance, pretty wrap | m | A lonely word or line at the start or end of a block. | ty |
+Truncation | ellipsis, line clamp, text overflow | h | Cutting long text, usually with three dots. | nu |
+Tabular numbers | tabular figures, monospaced digits | m | Digits of equal width, so numbers line up and don't jump. | av |
+Dynamic type | text scaling, user font size | h | Text that follows the size people set on their device. | hla | Accessibility
+Font loading flash | FOUT, FOIT, fallback font | l | Text that flickers or shifts while the web font loads. | cl | Loading and performance
+Type pairing | font pairing | m | Combining two typefaces that contrast but fit. | - |
+# UX patterns
+## Forms
+Inline validation | real-time validation, validate on blur | h | Checking each field as people finish it. | fm |
+Error message | field error, error summary | h | Tells people what went wrong and how to fix it. | mb | Content design
+Input mask | auto-formatting | m | Formats the value while typing, such as card numbers. | fm |
+Floating label | persistent label | m | A label inside the field that moves up when you type. | as |
+Placeholder text | hint text, ghost text | m | Grey example text that disappears when typing. | fm |
+Multi-step form | wizard, stepped form | h | A long form divided into ordered steps. | fm |
+One thing per page | question page | m | Each screen asks a single question. | go |
+Smart defaults | prefilled values, sensible defaults | m | Starting with the most likely answer. | fm |
+Forgiving format | flexible input | m | Accepts what people type in many formats and sorts it out for them. | tw |
+Autosave | draft saving, unsaved changes warning | m | Work is stored without pressing save. | fm |
+Check your answers | review step, summary page | m | A last look at everything before sending. | go |
+Progressive profiling | progressive prompts | l | Asking for more details over time instead of all at once. | fm |
+## Finding and filtering
+Faceted search | filters, filter sidebar | h | Narrowing results by several properties at once. | bm |
+Search suggestions | autocomplete search, recent searches | m | Ideas offered while people type a search. | up |
+No-results state | zero results | m | What people see when a search finds nothing. | n9 |
+Sort and saved views | sort order, custom views | m | Choosing the order and keeping a setup for later. | st |
+View switcher | alternative views, list and grid toggle | m | The same items shown as a list, grid, board or map. | tw |
+Comparison view | compare table, side-by-side | l | Showing options next to each other. | - |
+## Onboarding and guidance
+Onboarding flow | first-run experience, FTUE | h | The first steps that get a new person to value. | ac |
+Coach mark | hotspot, beacon, spotlight | m | A highlight that points at a feature. | ac |
+Product tour | walkthrough, guided tour | m | A sequence of tips through the interface. | ac |
+Onboarding checklist | getting-started checklist | m | A short list of setup tasks with progress. | ac |
+Progressive disclosure | show more, advanced options | h | Showing the basics first and the rest on demand. | ac |
+Deferred sign-up | lazy registration, delayed account creation, guest mode | m | Letting people try the product before making an account. | ac |
+Empty state | blank slate, zero state, first use | h | What a screen shows when there is no content yet. | cg |
+Templates and sample data | starter content, template gallery | m | Ready-made content so people don't start from nothing. | up |
+Permission priming | pre-permission prompt, just-in-time request | h | Explaining why before the system asks for access. | pr |
+Paywall | upgrade screen, upsell | m | The screen that asks people to pay to continue. | ut |
+## Recovery and control
+Undo | undo toast, reversible action | h | Letting people take an action back instead of asking first. | hp |
+Version history | restore earlier version, change tracking | m | A list of earlier versions people can look at and restore. | col |
+Destructive action | danger button, delete confirmation | h | An action that loses something and needs extra care. | hal |
+Error prevention | constraints, guard rails | m | Designing so that the mistake can't happen. | nh |
+Friction by design | intentional friction, speed bump | m | Slowing people down on purpose before a risky step. | bi |
+Graceful degradation | progressive enhancement, partial failure | m | The interface still works when a part fails. | wl |
+Offline state | offline mode, sync status | m | What works and what is shown without a connection. | off |
+404 page | not-found page, error page | l | What people see when a page doesn't exist. | go |
+Success state | confirmation page, done screen | m | Tells people that it worked and what happens next. | go |
+Session timeout | timeout warning | l | Warning before someone is logged out for inactivity. | wc |
+Notification strategy | push notification, notification channels, interruption level | m | Deciding what deserves an interruption and how strong. | hn |
+## Accounts, privacy and commerce
+Passkey sign-in | passwordless login, biometric login | m | Signing in with the device instead of a password. | cl |
+Magic link | email login link | l | Signing in through a link sent by email. | up |
+Cookie consent | consent banner, granular consent | m | Asking for permission to track. | pr |
+Guest checkout | express checkout | m | Buying without an account. | bm2 |
+Offboarding | account deletion, cancel flow | l | How people leave and what happens to their data. | pr |
+Social proof | reviews, testimonials | m | Showing what other people chose or think. | tw |
+Gamification | badges, streaks, leaderboard, points | m | Game elements used to motivate people outside games. | up | Psychology and usability
+Share sheet | activity view | m | The system panel for sending something to another app or person. | hc |
+# Loading and performance
+## Perceived performance
+Perceived performance | feels fast | h | How fast something feels, whatever the clock says. | av |
+Skeleton screen | shimmer, placeholder loading, ghost loading | h | Grey shapes in the form of the coming content. | cg |
+Optimistic UI | instant feedback, optimistic update | h | Showing success right away and correcting it if the server disagrees. | ls |
+Progressive image loading | blur-up, low-quality placeholder | m | A blurred preview sharpens into the real image. | ix |
+Lazy loading | load on demand | m | Loading things only when they are about to be seen. | bm |
+List virtualization | virtualized scroll, windowing | m | Only the visible rows of a huge list exist. | st |
+Doherty threshold | 400 ms rule, response time limits | m | People stay in the flow when responses come within about 400 ms. | lx |
+Loading delay | spinner delay, minimum display time | l | Waiting briefly before showing a loader, so fast responses don't flash. | del |
+## Measured performance
+Layout shift | CLS, content jumping | h | Content jumps while the page is loading. | cw |
+Interaction latency | INP, input lag | h | The time between an action and the visible response. | cw |
+Largest contentful paint | LCP | m | When the main content becomes visible. | cw |
+# Accessibility
+## Keyboard and focus
+Focus indicator | focus ring, focus-visible | h | The outline that shows where the keyboard is. | wc |
+Focus trap | focus containment, inert background | h | Keeps keyboard focus inside an open dialog. | ut |
+Focus restoration | focus management, return focus | h | Sending focus back to the right place after something closes. | xa |
+Focus order | tab order, tab sequence | m | The order in which the keyboard reaches things. | wc |
+Roving tabindex | arrow-key navigation, composite widget | m | One tab stop for a whole group, with arrow keys inside it. | kb |
+Skip link | skip to content, bypass blocks | m | A hidden first link that jumps over repeated content. | cg |
+Keyboard trap |  | m | When the keyboard can get in but not out. | wc |
+## Screen readers and structure
+Screen reader | VoiceOver, TalkBack, NVDA | h | Software that reads the interface aloud or in braille. | wa |
+Accessible name | aria-label, name role value | h | What a screen reader calls a control. | wl |
+Alt text | alternative text, decorative image | h | The text that stands in for an image. | wl |
+Live region | status message, aria-live | h | Announces changes that happen elsewhere on the screen. | wl |
+Landmarks | page regions | m | Named page areas that screen readers can jump between. | apg |
+Heading structure | heading hierarchy, outline | m | Headings in order, so people can scan by ear. | xa |
+Semantic HTML | native elements, ARIA | h | Using elements that already know what they are. | wl |
+Visually hidden text | screen-reader-only text, sr-only | m | Text that is spoken but not seen. | cg |
+## Senses, movement and thinking
+Target size | minimum touch size | h | The smallest acceptable size for something to tap. | wc |
+Dragging alternative | single-pointer alternative | m | Another way to do what dragging does. | wc |
+Vestibular trigger | motion sickness, animation from interactions | h | Large movement that can make some people dizzy or ill. | wc | Motion
+Photosensitivity | flashing limit, seizure risk | m | Flashing that can cause seizures. | wc |
+Captions and transcripts | subtitles, audio description | m | Text versions of what is said and heard. | wc |
+Cognitive accessibility | neurodiversity, neuroinclusive design | m | Design that helps with memory, attention and reading differences. | wl |
+High contrast mode | forced colors, increased contrast | m | The system replaces an app's colours with stronger ones. | cc |
+Inclusive design | universal design | m | Designing with the widest range of people from the start. | hf |
+WCAG conformance | A, AA, AAA, POUR | h | The accessibility standard and its three levels. | wc |
+# Information architecture
+## Structure and wayfinding
+Information architecture | IA, content structure | h | How content is organised, named and connected. | nd |
+Sitemap |  | l | A map of all pages and how they relate. | ud |
+User flow | task flow, screen flow | m | The path of steps someone takes to finish something. | ud |
+Flat and deep hierarchy | navigation depth | m | Few levels with many choices, or many levels with few. | ia |
+Hub-and-spoke navigation |  | l | Everything starts from and returns to one central screen. | mn |
+Taxonomy | categories, tagging, labels | m | The system of categories and names behind the content. | bm |
+Wayfinding | orientation, you are here | m | Cues that tell people where they are and where they can go. | ia |
+Deep link | universal link, app link | m | A link that opens an exact place inside an app. | tw |
+Information scent |  | m | Clues that tell people whether a link leads to what they want. | ia |
+# Content design
+## Interface writing
+Microcopy | UI copy, UX writing | h | The small texts in an interface. | ud |
+Call to action | CTA, button label | h | The words that ask people to do something. | uw |
+Voice and tone | brand voice | m | A constant personality that adapts to the situation. | uw2 |
+Plain language | readability, reading level | m | Words people understand the first time. | uw2 |
+Front-loading | inverted pyramid | m | Putting the important words first. | xa |
+Helper text | hint, supporting text | m | A short explanation next to a field or control. | fm |
+Sentence case and title case | capitalization | l | Which words get a capital letter. | hal |
+Scannability | chunking, F-pattern | m | Text arranged so people can find things without reading everything. | uw2 |
+Conversation design | chatbot, voice interface | m | Designing exchanges in natural language. | nd |
+# Internationalization
+## Global design
+Localization | l10n, i18n, internationalization | h | Preparing and adapting a product for other languages and places. | ml |
+Text expansion | string length | h | Translations take more or less space than the original. | ml |
+Right-to-left layout | RTL, mirroring, bidirectional text | m | The interface flips for languages such as Arabic. | ml |
+Locale formatting | date, number and currency format | m | Writing dates, numbers and money the local way. | ml |
+Pseudolocalization |  | l | Fake translated text that exposes layout problems early. | ml |
+# Psychology and usability
+## Usability principles
+Usability heuristics | Nielsen's heuristics, heuristic evaluation | h | Ten general rules for judging an interface. | nh |
+Visibility of system status |  | h | Always showing what is going on. | nh |
+Recognition over recall |  | m | Showing options instead of making people remember them. | nh |
+Consistency | internal and external consistency | m | Same things look and work the same. | vd |
+Affordance | perceived affordance | h | What an object lets you do. | ud |
+Signifier | visual cue, false affordance | h | The clue that shows where and how to act. | jn |
+Mental model | conceptual model | h | How people believe something works. | lx |
+Delight | playfulness, easter egg | m | Small moments that make people smile. | up |
+## Laws and biases
+Fitts's law |  | h | Bigger and closer targets are faster to hit. | lx |
+Hick's law | choice overload | h | More choices take more time. | lx |
+Jakob's law | convention, familiarity | m | People expect your product to work like the others they know. | lx |
+Miller's law | chunking, working memory | m | People can hold only a few items in mind. | lx |
+Cognitive load | mental effort | h | How much thinking an interface demands. | lx |
+Von Restorff effect | isolation effect | m | The one that looks different is remembered. | lx |
+Serial position effect |  | l | First and last items are remembered best. | lx |
+Peak-end rule |  | m | People judge an experience by its best or worst moment and its end. | lx |
+Goal-gradient effect | endowed progress | m | People speed up when the finish is near. | lx |
+Zeigarnik effect |  | l | Unfinished tasks stay in mind. | lx |
+Tesler's law | conservation of complexity | m | Some complexity can only be moved, not removed. | lx |
+Aesthetic-usability effect |  | m | Good-looking things seem easier to use. | lx |
+Banner blindness | change blindness, selective attention | m | People ignore things that look like ads or change unnoticed. | vd |
+Loss aversion | framing, sunk cost | m | People care more about losing something than gaining the same thing. | up |
+Anchoring | decoy effect, price anchoring | m | The first number people see shapes how they judge the next ones. | up |
+Satisficing | good enough choice | l | People take the first acceptable option instead of the best one. | tw |
+# Deceptive patterns
+## Manipulative design
+Deceptive patterns | dark patterns | h | Design that tricks people into something they didn't intend. | dp |
+Confirmshaming | guilt trip | m | Wording the "no" option so people feel bad. | dp |
+Forced continuity | hidden subscription, hard to cancel, roach motel | h | Easy to start, hard to notice or stop paying. | dp |
+Hidden costs | drip pricing, sneaking | m | Extra charges revealed only at the end. | dp |
+Fake urgency and scarcity | countdown timer, only 2 left | h | False time or stock pressure. | dp |
+Preselection | pre-ticked box | m | The company's favourite option is already chosen. | dp |
+Trick wording | double negative | m | Confusing words that lead to the wrong choice. | dp |
+Visual interference | misdirection, buried option | m | Hiding or disguising an option by how it looks. | dp |
+Nagging | repeated prompts | m | Asking again and again. | dp |
+Disguised ads |  | l | Advertising that looks like content or controls. | dp |
+Forced action |  | l | Demanding something unrelated before people can continue. | dp |
+Addictive design | variable reward, streaks | m | Design that feeds compulsive use. | dp |
+# Design systems
+## Tokens and architecture
+Design system | pattern library, UI kit, style guide | h | Shared components, rules and values for building consistent products. | ds |
+Design tokens | style variables | h | Named design values shared by design tools and code. | dt |
+Token tiers | primitive, semantic and component tokens, alias | h | Layers of tokens that point to each other. | dt |
+Atomic design | atoms, molecules, organisms | m | A model of building interfaces from small parts to pages. | ds |
+Component variant | props, size and style variants | m | Controlled versions of one component. | ds |
+Slot | composition, compound component | m | A place in a component where other content goes. | ds |
+Headless component | primitives, unstyled component | m | Behaviour and accessibility without any styling. | cb |
+Component anatomy | parts | m | The named parts of a component. | - |
+Design language | visual language | m | The shared character behind a product family. | ds |
+Governance | contribution model | l | Who decides and maintains the system. | ds |
+Design handoff | specs, redlines | m | Passing a design to developers with everything they need. | ho |
+# Collaboration
+## Working together
+Presence | who's online, live avatars, typing indicator | m | Showing who is here right now and what they are doing. | col |
+Live cursors | multiplayer cursors | m | Other people's pointers move on your screen in real time. | col |
+Comments and mentions | threads, annotations, @mention | m | Notes attached to a specific place, which can call in a person. | col |
+Reactions | emoji reactions, like button | l | A quick response without writing. | col |
+Suggestion mode | track changes, propose changes | l | Edits that someone must accept before they count. | col |
+Edit conflict | component locking, merge conflict | m | What happens when two people change the same thing. | ab |
+# Data visualization
+## Choosing and reading charts
+Chart type selection | comparison, distribution, part-to-whole, trend | h | Matching the chart to the question. | dv |
+Small multiples | trellis chart, faceting | m | The same small chart repeated for each group. | tw |
+Sparkline | mini chart | m | A tiny chart inside text or a table. | cdc |
+Heatmap | calendar heatmap, choropleth | m | Values shown as colour in a grid or map. | dv |
+Direct labeling |  | m | Labels on the data instead of a separate legend. | dv |
+Data-ink ratio | chartjunk | m | How much of the drawing carries information. | dv |
+Categorical, sequential and diverging palettes | chart colors | h | Colour sets for groups, amounts and values around a midpoint. | dv | Colour
+Truncated axis | non-zero baseline | m | An axis that doesn't start at zero and exaggerates differences. | dv |
+Annotation | callout | m | A note on the chart that explains what matters. | dv |
+Chart tooltip | crosshair, hover details | l | Exact values shown while pointing at the chart. | sh |
+Brushing and linking | data brushing, linked charts | l | Selecting data in one chart highlights it in the others. | tw |
+Dashboard | KPI card, stat tile, metric card | h | One screen of the most important numbers with their context. | up |
+# AI interfaces
+## Prompting and output
+Prompt suggestions | starter prompts, pre-prompts | m | Ready-made requests that show what is possible. | sa |
+Streaming response | token streaming, stop generating | m | The answer appears while it is being made. | ch |
+Citations and sources | grounding, references | m | Links that show where an answer came from. | ch |
+Inline AI action | contextual prompt, selection toolbar | m | Asking AI about a selected part, in place. | sa |
+Voice input | dictation, multimodal input | m | Speaking instead of typing, often with a draft to correct before sending. | sp27
+AI disclosure | AI label, content credentials | m | Telling people that something was made by AI or that they are talking to one. | ly27
+Variations and regenerate | presets, refinement controls | m | Trying again or steering the result with controls. | sa |
+Confidence signal | uncertainty display | m | Showing how sure the system is. | ga |
+Generative UI | dynamic interface | m | The interface itself is created for the request. | gen |
+## Agents and control
+Human in the loop | approval step, escalation | h | A person approves or decides at key points. | ga |
+Intent preview | plan preview | m | The agent shows its plan before acting. | ga |
+Autonomy level | autonomy dial | m | How much the agent may do without asking. | ga |
+Action log and undo | action audit | m | A history of what the agent did, with a way back. | ga |
+Agent trace | thinking indicator, tool call display | m | Showing the steps the agent is taking. | sh |
+? Agent experience | AX | l | Designing products so AI agents can operate them. | nd |
+# UX research and measurement
+## Research methods
+Usability testing | user testing, moderated and unmoderated tests | m | Watching people try to use the product. | rm |
+Think-aloud | think-aloud protocol | l | People say what they think while using it. | rm |
+Card sorting |  | m | People group topics, which shows how they'd organise them. | rm |
+Tree testing |  | l | Finding things in a text-only menu structure. | rm |
+First-click test |  | l | Checking where people click first. | rm |
+Five-second test |  | l | What people remember after five seconds. | rm |
+A/B testing | split test, multivariate test | m | Comparing versions with real users. | rm |
+User interview | contextual inquiry | l | Talking with people about what they do and need. | rm |
+Diary study |  | l | People record their experience over days or weeks. | rm |
+Persona |  | l | A research-based description of a typical user. | sd |
+Journey map | customer journey, service blueprint | m | The whole experience over time, step by step. | ud |
+Wireframe | low-fidelity mockup, prototype, fidelity | m | A rough layout without visual design. | ud |
+UX metrics | task success, SUS, HEART | m | Numbers that show how well an experience works. | cas |
