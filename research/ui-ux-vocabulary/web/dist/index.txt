@@ -1,0 +1,495 @@
+# id | term | other names | category | meaning | search words (en, id) | full or short entry
+easing | Easing | timing function, easing curve | Motion | How speed changes during a movement, so it does not run at one constant pace. |  | short
+ease-out | Ease-out | decelerate, slow in | Motion | Starts fast and slows to a stop; the usual choice for things entering. |  | short
+ease-in | Ease-in | accelerate, slow out | Motion | Starts slowly and speeds up; mostly for things leaving the screen. |  | short
+ease-in-out | Ease-in-out | standard easing, slow in and slow out | Motion | Speeds up, then slows down; for things that move from one place to another on screen. |  | short
+linear-easing | Linear easing | constant speed | Motion | Same speed throughout; right for spinners, progress and marquees, robotic elsewhere. |  | short
+cubic-bezier-curve | Cubic-bezier curve | custom easing, bezier timing | Motion | The four-number curve used to define a custom easing. |  | short
+emphasized-easing | Emphasized easing | expressive easing | Motion | Material's more dramatic curve set for large or important transitions. |  | short
+stepped-animation | Stepped animation | steps easing, frame-by-frame | Motion | Jumps between fixed frames instead of moving smoothly, like a flip clock. |  | short
+duration-scale | Duration scale | motion duration tokens | Motion | A fixed set of animation lengths, shorter for small changes and longer for large ones. |  | short
+spring-animation | Spring animation | spring physics, spring easing | Motion | Motion driven by a simulated spring that can overshoot and settle, with no fixed end time. | bouncy animation, animation that wobbles, natural feeling motion, animation that overshoots then settles, springy motion, feels like a real object, physics animation, snappy animation, animation keeps going after release, why does my animation feel robotic, smooth interrupt animation, jelly effect, animasinya mantul-mantul, efek mantul-mantul, animasi mantul, animasinya membal, animasi kayak per, efek pegas, animasi pegas, animasi kayak karet, animasinya kenyal, goyang dikit pas berhenti, animasinya kaku, kok gerakannya kaku banget, animasinya kurang luwes, animasinya kurang natural | full
+damping-and-stiffness | Damping and stiffness | tension, friction, damping ratio, bounce amount | Motion | The spring settings that decide how fast it moves and how much it wobbles. |  | short
+bounce-easing | Bounce easing | bounce, bouncy | Motion | The object hits its end point and rebounds several times, like a dropped ball. |  | short
+overshoot | Overshoot | back easing, elastic, pop | Motion | Goes slightly past the target, then returns to it. |  | short
+momentum | Momentum | inertia, kinetic scrolling, throw, flick | Motion | Content keeps moving after release, at the speed it was thrown. |  | short
+rubber-banding | Rubber-banding | elastic overscroll, overscroll bounce | Motion | Resistance and snap-back when you drag past the end of a scroll area. |  | short
+interruptible-animation | Interruptible animation | interruptibility, retargeting, velocity handoff | Motion | A running animation can be grabbed, reversed or redirected without a jump. |  | short
+enter-and-exit-animation | Enter and exit animation | entrance, appear, asymmetric timing, mount/unmount animation | Motion | How an element arrives on screen and how it leaves. |  | short
+fade | Fade | fade in, fade out, dissolve | Motion | Changes only the opacity to show or hide something. |  | short
+crossfade | Crossfade | cross dissolve | Motion | One element fades out while its replacement fades in at the same place. |  | short
+fade-through | Fade through |  | Motion | Old content fades out fully before new content fades in; for unrelated screens. |  | short
+shared-axis-transition | Shared axis transition | push transition, forward and backward transition | Motion | Two screens slide along the same axis to show they are steps or siblings. |  | short
+shared-element-transition | Shared element transition | hero animation, connected animation, matched geometry | Motion | The same object travels from one screen to the next so people can follow it. |  | short
+container-transform | Container transform | card-to-page expansion, zoom transition | Motion | A container grows and becomes the next screen. |  | short
+morph | Morph | shape morphing, fluid morphing | Motion | One shape changes smoothly into another. |  | short
+layout-animation | Layout animation | FLIP, reflow animation | Motion | Neighbouring items glide to new positions when the layout changes. |  | short
+view-transition | View transition | same-document transition, cross-document transition, page transition | Motion | The browser feature that animates between two page states or pages. |  | short
+reveal | Reveal | mask reveal, wipe, curtain, clip-path reveal | Motion | Content is uncovered by a moving edge or mask. |  | short
+direction-aware-transition | Direction-aware transition | directional transition | Motion | The movement direction depends on where the person came from or is going. |  | short
+origin-aware-animation | Origin-aware animation | transform origin | Motion | A popup grows out of the button that opened it, not from its own centre. |  | short
+sliding-indicator | Sliding indicator | animated tab indicator, moving pill | Motion | The highlight slides from one tab or option to the next. |  | short
+choreography | Choreography | orchestration, sequencing | Motion | Planning the order and overlap when several things move at once. |  | short
+stagger | Stagger | cascade, staggered entrance | Motion | Items in a group start one after another with a small delay. |  | short
+keyframes | Keyframes | pose to pose | Motion | The key poses of an animation; software fills in the frames between them. |  | short
+animation-state-machine | Animation state machine | interactive animation, Rive states | Motion | An animation that switches between states depending on what the person does. |  | short
+anticipation | Anticipation | wind-up | Motion | A small opposite movement before the main one. |  | short
+follow-through-and-overlapping-action | Follow-through and overlapping action | drag, secondary parts lag | Motion | Parts of an object stop at slightly different times. |  | short
+squash-and-stretch | Squash and stretch |  | Motion | An object deforms with speed or impact while keeping its volume. |  | short
+arc-motion | Arc motion | curved path, motion path | Motion | Things move along a curve instead of a straight line. |  | short
+secondary-action | Secondary action |  | Motion | A smaller animation that supports the main one, such as confetti after success. |  | short
+staging | Staging | focal point | Motion | Using motion to direct attention to one thing at a time. |  | short
+exaggeration | Exaggeration |  | Motion | Making a movement larger than reality so it reads clearly. |  | short
+scroll-triggered-reveal | Scroll-triggered reveal | scroll reveal, animate on scroll, appear on scroll | Motion | Content animates once when it enters the view. |  | short
+scroll-driven-animation | Scroll-driven animation | scroll-linked animation, scrub | Motion | Scroll position itself controls the animation's progress. |  | short
+parallax | Parallax |  | Motion | Layers move at different speeds while scrolling, which suggests depth. |  | short
+pinned-section | Pinned section | pin, sticky section | Motion | A section stays in place while its content changes with scrolling. |  | short
+scrollytelling | Scrollytelling | scroll storytelling | Motion | A story that unfolds step by step as the reader scrolls. |  | short
+stacking-cards | Stacking cards | stacked sections | Motion | Sections pile on top of each other during scrolling. |  | short
+scroll-hijacking | Scroll hijacking | scrolljacking, smooth-scroll override | Motion | The page takes over normal scroll speed or direction, often to people's annoyance. |  | short
+shrinking-header | Shrinking header | collapsing toolbar, hide-on-scroll header, large title collapse | Motion | The top bar gets smaller or hides when scrolling down. |  | short
+marquee | Marquee | ticker, running text | Motion | Text or logos scroll past in an endless loop. |  | short
+pulse | Pulse | breathing, heartbeat | Motion | Repeated gentle change in size or opacity to signal life or attention. |  | short
+float | Float | hover loop, bobbing | Motion | A slow, endless up-and-down drift. |  | short
+idle-animation | Idle animation | ambient motion | Motion | Subtle movement while nothing is happening. |  | short
+micro-interaction | Micro-interaction | microinteraction | Motion | A tiny moment with one job: a trigger, a response and feedback. |  | short
+shake | Shake | wiggle, error shake | Motion | A quick side-to-side movement, usually meaning "wrong". |  | short
+ripple | Ripple | ink ripple, touch ripple | Motion | A circle spreads from the point that was touched. |  | short
+number-ticker | Number ticker | count-up, rolling number, odometer | Motion | Digits roll or count to the new value. |  | short
+typewriter-effect | Typewriter effect | typing effect | Motion | Text appears one character at a time. |  | short
+text-scramble | Text scramble | decode effect, shuffle text | Motion | Random characters settle into the final text. |  | short
+split-text-animation | Split-text animation | character reveal, kinetic text | Motion | Letters, words or lines animate separately. |  | short
+kinetic-typography | Kinetic typography | moving type | Motion | Text whose movement carries part of the message. |  | short
+line-drawing | Line drawing | path drawing, stroke animation, self-drawing SVG | Motion | An outline draws itself as if by an invisible pen. |  | short
+3d-tilt | 3D tilt | tilt card, perspective hover, card flip | Motion | A flat card tilts or flips in 3D as the pointer moves. |  | short
+magnetic-button | Magnetic button | attract effect, magnetic hover | Motion | A button leans toward the pointer when it comes near. |  | short
+custom-cursor | Custom cursor | cursor follower, cursor trail | Motion | The pointer is replaced or followed by a designed shape. |  | short
+glitch-effect | Glitch effect |  | Motion | Deliberate digital distortion of text or images. |  | short
+particle-effect | Particle effect | confetti, particles | Motion | Many small pieces move independently, often to celebrate. |  | short
+shader-effect | Shader effect | WebGL effect, fluid distortion | Motion | Visuals computed on the graphics chip, such as liquid or noise. |  | short
+purposeful-motion | Purposeful motion | functional animation | Motion | Motion should explain, guide or confirm something, not only decorate. |  | short
+spatial-consistency | Spatial consistency | spatial continuity | Motion | Things leave toward the place they came from, so people keep a map in their head. |  | short
+frequency-of-use | Frequency of use | animation fatigue | Motion | The more often an action happens, the less it should animate. |  | short
+reduced-motion | Reduced motion | prefers-reduced-motion | Motion | Replacing large movement with calmer changes for people who ask for it. |  | short
+jank | Jank | dropped frames, stutter, frame rate | Motion | Visible stutter when frames are not ready in time. |  | short
+swipe-actions | Swipe actions | swipe to reveal, swipe to delete | Interaction | Sliding a row sideways to reveal or run actions. |  | short
+swipe-to-dismiss | Swipe to dismiss | flick away, drag to dismiss | Interaction | Sliding something off screen to close it. |  | short
+pull-to-refresh | Pull to refresh |  | Interaction | Dragging a list down past its top to reload it. |  | short
+long-press | Long press | press and hold, touch and hold | Interaction | Holding a finger down to open extra options. |  | short
+pinch-to-zoom | Pinch to zoom | multi-touch zoom | Interaction | Two fingers move apart or together to scale content. |  | short
+drag-and-drop | Drag and drop | drag to reorder, sortable list | Interaction | Moving an item by holding, carrying and releasing it. |  | short
+drag-handle | Drag handle | grabber, grip | Interaction | The dots or bar that show where to grab something. |  | short
+scroll-snap | Scroll snap | snap points, paging | Interaction | Scrolling settles on set positions instead of stopping anywhere. |  | short
+infinite-scroll | Infinite scroll | endless scrolling, load more | Interaction | More content loads automatically near the end of the list. |  | short
+index-scrubber | Index scrubber | alphabet scroller, jump to letter | Interaction | A strip along the edge for jumping through a long list. |  | short
+scrollspy | Scrollspy | active section highlight | Interaction | Navigation highlights the section currently in view. |  | short
+scroll-chaining | Scroll chaining | overscroll containment, scroll lock | Interaction | Scrolling continues to the page behind when an inner area reaches its end. |  | short
+direct-manipulation | Direct manipulation | 1:1 tracking, content follows the finger | Interaction | Acting on the object itself and seeing the result immediately. |  | short
+hover-intent | Hover intent | hover delay, safe triangle, menu aim | Interaction | Waiting or predicting movement so menus don't open or close by accident. |  | short
+gesture-threshold | Gesture threshold | touch slop, hysteresis, drag distance | Interaction | How far a finger must move before a touch counts as a swipe or drag. |  | short
+hit-area | Hit area | touch target, tap target, hit slop | Interaction | The part of a control that responds, which can be larger than it looks. |  | short
+keyboard-shortcut | Keyboard shortcut | hotkey, accelerator | Interaction | A key combination that runs an action directly. |  | short
+back-gesture | Back gesture | edge swipe, swipe back, predictive back | Interaction | Swiping from the screen edge to go back, sometimes with a preview of where it leads. |  | short
+interactive-states | Interactive states | component states, hover, pressed, active, disabled | Interaction | The set of looks a control has while it is idle, hovered, pressed, focused or disabled. |  | short
+press-feedback | Press feedback | tap feedback, active state, button press | Interaction | An immediate visual response that proves the tap was received. |  | short
+hover-effect | Hover effect | mouseover, rollover | Interaction | A change when the pointer is over something. |  | short
+disabled-state | Disabled state | greyed out, inactive | Interaction | A control that is visible but can't be used right now. |  | short
+read-only-state | Read-only state |  | Interaction | A value people can see and copy but not edit. |  | short
+selected-state | Selected state | active state, checked, current | Interaction | Shows which item is chosen or where you are. |  | short
+haptic-feedback | Haptic feedback | haptics, vibration, taptic | Interaction | A small, designed vibration that confirms an action. |  | short
+ui-sound | UI sound | earcon, auditory feedback, sound effect | Interaction | A short sound that carries meaning, such as success or error. |  | short
+hold-to-confirm | Hold to confirm | press and hold to delete | Interaction | Requires a sustained press so a risky action can't happen by accident. |  | short
+cursor-states | Cursor states | grab cursor, pointer | Interaction | The pointer changes shape to show what is possible. |  | short
+clipboard-feedback | Clipboard feedback | copy button, copied state | Interaction | Shows that something was copied, usually by changing the button briefly. |  | short
+modal-dialog | Modal dialog | modal, popup, dialog box, lightbox dialog | Components | A window on top that must be dealt with before returning to the page. |  | short
+alert-dialog | Alert dialog | confirmation dialog, popconfirm, are-you-sure popup | Components | An interruption that asks for a decision, often before a risky action. |  | short
+non-modal-dialog | Non-modal dialog | modeless dialog, floating panel, inspector | Components | A window that stays open while the rest of the interface still works. |  | short
+bottom-sheet | Bottom sheet | sheet, half sheet | Components | A panel that slides up from the bottom edge of the screen and holds secondary content or actions. It can rest at more than one height, and it can be modal (blocks the page behind it) or non-modal (the page stays usable). | panel that slides up from bottom, menu from bottom of phone, drawer from bottom, half screen popup, card that slides up, pull up panel, sheet that you drag up, expandable bottom panel, modal from bottom mobile, panel you can drag to resize, swipe down to close panel, bottom popup mobile, menu yang muncul dari bawah, popup dari bawah di hp, pop up setengah layar, panel yang bisa ditarik ke atas, geser ke atas buat lihat detail, geser ke bawah buat nutup, kok gak bisa digeser ke bawah buat nutup, yang nongol dari bawah cuma setengah layar, kotak yang naik dari bawah, menu bawah yang bisa ditarik, popup bawah kayak di gojek | full
+side-sheet | Side sheet | drawer, flyout, slide-over, side panel | Components | A panel that slides in from the side. |  | short
+action-sheet | Action sheet |  | Components | iOS list of choices about an action you just started. |  | short
+popover | Popover | popup bubble, floating card | Components | A small floating box, attached to a control, that can hold interactive content. |  | short
+tooltip | Tooltip | hint, infotip | Components | A short label shown on hover or focus. |  | short
+toggletip | Toggletip | info button, tap tooltip | Components | Like a tooltip, but opened by a click or tap, so it works on touch. |  | short
+hover-card | Hover card | link preview, preview card | Components | A richer preview that appears when hovering over a link or name. |  | short
+lightbox | Lightbox | image viewer, media overlay | Components | Shows an image large on a dimmed page. |  | short
+scrim | Scrim | backdrop, overlay dim | Components | The dark layer behind a dialog that dims the page. |  | short
+light-dismiss | Light dismiss | click outside to close, tap away | Components | Closing a popup by clicking anywhere else or pressing Escape. |  | short
+tab-bar | Tab bar | bottom navigation, navigation bar | Components | The row of main destinations at the bottom of a mobile app. |  | short
+tabs | Tabs | tabbed interface | Components | Switches between panels in the same place. |  | short
+navigation-rail | Navigation rail | side rail, icon sidebar | Components | A narrow vertical strip of main destinations for medium screens. |  | short
+sidebar | Sidebar | side navigation, source list | Components | A vertical list of destinations beside the content. |  | short
+navigation-drawer | Navigation drawer | hamburger menu, off-canvas menu, burger menu | Components | Navigation hidden off screen and opened with the three-line button. |  | short
+mega-menu | Mega menu | rectangular menu | Components | A large dropdown that shows many links in groups. |  | short
+breadcrumbs | Breadcrumbs | breadcrumb trail | Components | The path of pages above the current one. |  | short
+command-palette | Command palette | command menu, quick switcher, Cmd+K, spotlight search | Components | A searchable popup for running any command by typing. |  | short
+pagination | Pagination | page numbers | Components | Splits content into numbered pages. |  | short
+page-indicator | Page indicator | page control, dots, carousel dots | Components | Small dots that show which page of a set you are on. |  | short
+table-of-contents | Table of contents | on-page navigation, jump links, anchor links | Components | Links to sections of the same page. |  | short
+top-app-bar | Top app bar | navigation bar, header bar, title bar | Components | The bar at the top with the title and main actions. |  | short
+sticky-header | Sticky header | fixed header, floating navbar | Components | A header that stays visible while the content scrolls. |  | short
+combobox | Combobox | autocomplete, typeahead, autosuggest, searchable select | Components | A text field with a list that narrows as you type. |  | short
+select | Select | dropdown, picker, pop-up button, listbox | Components | Choosing one option from a list that opens. |  | short
+multi-select | Multi-select | tag picker, token field, chips input | Components | Choosing several options, usually shown as removable chips. |  | short
+segmented-control | Segmented control | segmented button, toggle group, button group switch | Components | Joined buttons where one option is active. |  | short
+switch | Switch | toggle, toggle switch | Components | An on/off control that takes effect immediately. |  | short
+checkbox | Checkbox | tick box, indeterminate checkbox | Components | Selects any number of options, with a "partly selected" state. |  | short
+radio-group | Radio group | radio buttons, option buttons | Components | Selects exactly one option from a visible list. |  | short
+cascading-select | Cascading select | nested dropdown, dependent dropdown | Components | Each choice opens a further list, such as country, then city. |  | short
+transfer-list | Transfer list | dual listbox | Components | Two lists with buttons that move items between them. |  | short
+choice-card | Choice card | selectable card, radio card | Components | A large, clickable card that works like a radio button or checkbox. |  | short
+slider | Slider | range input, scrubber, range slider | Components | Dragging a thumb along a track to pick a value. |  | short
+stepper | Stepper | quantity input, spinbutton, plus-minus control | Components | Buttons that raise or lower a number by a fixed step. |  | short
+date-picker | Date picker | calendar picker, date range picker, time picker | Components | Choosing a date from a calendar or wheel. |  | short
+wheel-picker | Wheel picker | drum picker, scroll picker | Components | Values on a spinning wheel, common on iOS. |  | short
+otp-input | OTP input | one-time code field, PIN input, digit entry | Components | Separate boxes for a short verification code. |  | short
+file-dropzone | File dropzone | file uploader, drag-and-drop upload | Components | An area where files can be dropped or chosen. |  | short
+color-picker | Color picker | color well, eyedropper | Components | A control for choosing a colour. |  | short
+rating-control | Rating control | star rating | Components | Giving or showing a score with symbols. |  | short
+inline-editing | Inline editing | click to edit, edit in place | Components | Changing text right where it is shown, without opening a form. |  | short
+rich-text-editor | Rich text editor | WYSIWYG editor, bubble toolbar | Components | A text area with formatting tools. |  | short
+password-strength-meter | Password strength meter |  | Components | Shows how strong a password is while it is being typed. |  | short
+query-builder | Query builder | rule builder, advanced filter | Components | Rows of conditions that build a complex filter without code. |  | short
+button-hierarchy | Button hierarchy | primary, secondary, tertiary, ghost button, call to action | Components | Different button weights that show which action matters most. |  | short
+icon-button | Icon button |  | Components | A button with only a symbol, which still needs a readable name. |  | short
+split-button | Split button | combo button | Components | A main action with a small arrow for its variations. |  | short
+floating-action-button | Floating action button | FAB, speed dial | Components | A round button floating above the content for the main action. |  | short
+context-menu | Context menu | right-click menu, contextual menu | Components | Actions for the item you right-clicked or long-pressed. |  | short
+overflow-menu | Overflow menu | three dots, kebab menu, meatball menu, more menu | Components | Less-used actions hidden behind a dots button. |  | short
+toolbar | Toolbar | action bar, floating toolbar | Components | A row of frequent tools. |  | short
+bulk-action-bar | Bulk action bar | multi-select actions, contextual action bar | Components | Actions that appear when several items are selected. |  | short
+radial-menu | Radial menu | pie menu | Components | Options arranged in a circle around the pointer. |  | short
+toast | Toast | snackbar | Components | A short message that appears briefly and leaves by itself. |  | short
+banner | Banner | alert bar, message bar, inline alert, callout | Components | A message inside the page that stays until resolved or closed. |  | short
+badge | Badge | notification dot, counter, status dot | Components | A small mark that shows a count or status. |  | short
+chip | Chip | tag, pill, filter chip | Components | A small rounded label that can filter, select or be removed. |  | short
+progress-bar | Progress bar | determinate progress | Components | Shows how much of a task is finished. |  | short
+spinner | Spinner | loader, activity indicator, indeterminate progress | Components | Shows that something is happening, without saying how long. |  | short
+progress-steps | Progress steps | step indicator, progress tracker, wizard steps | Components | Shows the stages of a process and which one you are in. |  | short
+live-activity | Live activity | live update, dynamic island, ongoing notification | Components | A system area that tracks something in progress outside the app. |  | short
+gauge | Gauge | meter, level indicator, progress ring | Components | Shows a value within a known range. |  | short
+card | Card | tile | Components | A bounded container for one item and its actions. |  | short
+carousel | Carousel | content slider, slideshow, image slider | Components | A row of items shown a few at a time. |  | short
+accordion | Accordion | collapsible, expander, disclosure | Components | Headings that open and close the content under them. |  | short
+data-table | Data table | data grid, sortable table | Components | Rows and columns people can sort, filter and act on. |  | short
+tree-view | Tree view | outline view, file tree | Components | A nested list whose branches open and close. |  | short
+list-item-anatomy | List item anatomy | list row, leading and trailing elements | Components | The standard parts of a row: start icon, text, end action. |  | short
+avatar | Avatar | profile picture, avatar stack | Components | A small picture or initials for a person. |  | short
+timeline | Timeline | activity feed | Components | Events in the order they happened. |  | short
+before-after-slider | Before/after slider | image comparison slider | Components | A draggable divider between two versions of an image. |  | short
+hero-section | Hero section | jumbotron, masthead | Components | The large opening area of a page. |  | short
+fat-footer | Fat footer | sitemap footer | Components | A large footer full of links to the rest of the site. |  | short
+pricing-table | Pricing table | plan comparison | Components | Plans side by side with their prices and features. |  | short
+chat-bubble | Chat bubble | message bubble | Components | A message in a rounded shape that points to its sender. |  | short
+menu-bar | Menu bar | application menu, menu bar extra | Components | The row of menus at the top of a desktop app or screen. |  | short
+split-view | Split view | resizable panes, window splitter, resize handle | Components | Side-by-side panes with a movable divider. |  | short
+canvas-and-palette | Canvas and palette | editor layout, infinite canvas | Components | A work area surrounded by tools, as in design and drawing apps. |  | short
+inspector-panel | Inspector panel | properties panel, detail pane | Components | A side area that shows and edits details of the selected thing. |  | short
+dock-and-tray | Dock and tray | taskbar, system tray, dock badge | Components | Places outside the window where an app shows its presence. |  | short
+widget | Widget | home screen widget | Components | A small view of an app on the home screen or desktop. |  | short
+picture-in-picture | Picture-in-picture | PiP, mini player | Components | A small floating video that stays while you do something else. |  | short
+splash-screen | Splash screen | launch screen | Components | The first screen while an app starts. |  | short
+grid-system | Grid system | column grid, gutters, margins | Layout and space | Columns, gaps and margins that everything lines up with. |  | short
+spacing-scale | Spacing scale | 8-point grid, spacing system, 4pt grid | Layout and space | A small set of allowed distances instead of random values. |  | short
+white-space | White space | negative space, breathing room | Layout and space | Empty space that separates, groups and calms. |  | short
+density | Density | compact mode, comfortable mode, information density | Layout and space | How much content fits in the same area. |  | short
+bento-grid | Bento grid | bento layout | Layout and space | Boxes of different sizes packed into one neat rectangle. |  | short
+masonry-layout | Masonry layout | waterfall layout, Pinterest layout | Layout and space | Items of different heights packed into columns. |  | short
+holy-grail-layout | Holy grail layout |  | Layout and space | Header, footer and three columns, the classic page frame. |  | short
+full-bleed | Full-bleed | edge-to-edge image, breakout | Layout and space | Content that stretches to the screen edges and ignores the margins. |  | short
+asymmetric-layout | Asymmetric layout | broken grid | Layout and space | An intentionally uneven arrangement that still balances. |  | short
+layout-primitives | Layout primitives | stack, cluster, center, cover | Layout and space | Small reusable layout rules that combine into pages. |  | short
+aspect-ratio | Aspect ratio |  | Layout and space | The fixed relation between width and height. |  | short
+z-index-and-layering | Z-index and layering | stacking context, top layer | Layout and space | The order that decides what sits in front of what. |  | short
+responsive-design | Responsive design | responsive layout | Layout and space | One layout that adjusts to any screen size. |  | short
+adaptive-layout | Adaptive layout | window size classes | Layout and space | Switching between distinct layouts for compact, medium and large windows. |  | short
+breakpoint | Breakpoint | media query | Layout and space | The width at which the layout changes. |  | short
+container-query | Container query | size-aware styling | Layout and space | A component adapts to its own space instead of the screen's. |  | short
+fluid-scaling | Fluid scaling | fluid typography, clamp | Layout and space | Sizes that grow smoothly with the screen. |  | short
+column-drop | Column drop | stacking columns | Layout and space | Side-by-side columns fall under each other on small screens. |  | short
+off-canvas | Off-canvas |  | Layout and space | Content waits outside the screen until it is called. |  | short
+list-detail-layout | List-detail layout | master-detail, two-pane layout | Layout and space | A list on one side and the chosen item on the other. |  | short
+supporting-pane | Supporting pane |  | Layout and space | A main area with a smaller helper area next to it. |  | short
+reflow | Reflow | zoom to 400%, single-column reflow | Layout and space | Content rearranges when zoomed so nobody has to scroll sideways. |  | short
+safe-area | Safe area | insets, notch, display cutout | Layout and space | The part of the screen not covered by notches, corners or system bars. |  | short
+edge-to-edge | Edge-to-edge | drawing behind system bars | Layout and space | The app draws under the status and navigation bars. |  | short
+above-the-fold | Above the fold | first screen, initial viewport | Layout and space | What is visible before scrolling. |  | short
+false-floor | False floor | illusion of completeness, scroll affordance | Layout and space | A layout that makes the page look finished although there is more below. |  | short
+thumb-zone | Thumb zone | reachability, one-handed use | Layout and space | The area a thumb can reach comfortably. |  | short
+foldable-posture | Foldable posture | tabletop mode, hinge, fold-aware layout | Layout and space | How the layout reacts when a foldable device is half open. |  | short
+visual-hierarchy | Visual hierarchy | emphasis | Visual design | Making the most important thing look the most important. |  | short
+visual-weight | Visual weight | visual balance | Visual design | How strongly an element pulls the eye, and how that is evened out. |  | short
+proximity | Proximity | grouping, law of proximity | Visual design | Things close together look related. |  | short
+similarity | Similarity | law of similarity | Visual design | Things that look alike seem to belong together. |  | short
+common-region | Common region | containment | Visual design | Things inside the same border or background look like a group. |  | short
+figure-and-ground | Figure and ground | foreground and background | Visual design | How people tell the subject from what is behind it. |  | short
+closure | Closure |  | Visual design | People complete shapes that are only partly drawn. |  | short
+common-fate | Common fate |  | Visual design | Things that move together look like a group. |  | short
+optical-alignment | Optical alignment | visual centering | Visual design | Adjusting by eye when mathematically centred things look wrong. |  | short
+squint-test | Squint test | blur test | Visual design | Blurring the design to see what still stands out. |  | short
+golden-ratio | Golden ratio |  | Visual design | A proportion of about 1.618, often claimed to look balanced. |  | short
+visual-clutter | Visual clutter | signal-to-noise ratio, visual noise | Visual design | Too many elements competing for attention. |  | short
+visual-rhythm | Visual rhythm | repetition, vertical rhythm | Visual design | Regular spacing and repetition that makes a page easy to scan. |  | short
+elevation | Elevation | depth, z-axis | Visual design | How high a surface seems to sit above others. |  | short
+layered-shadow | Layered shadow | drop shadow, soft shadow, ambient shadow | Visual design | Several shadows combined so depth looks natural. |  | short
+background-blur | Background blur | frosted glass, backdrop blur, vibrancy, acrylic, material | Visual design | Blurring what is behind a see-through surface. |  | short
+concentric-corners | Concentric corners | nested border radius | Visual design | Inner corners are rounder or tighter to match the outer ones. |  | short
+corner-radius | Corner radius | rounded corners, squircle, continuous corners | Visual design | How rounded a shape's corners are. |  | short
+gradient | Gradient | mesh gradient, aurora | Visual design | A gradual change from one colour to another. |  | short
+noise-texture | Noise texture | grain, film grain | Visual design | Fine speckle that makes flat colour feel physical. |  | short
+glow | Glow | neon glow, bloom | Visual design | Light that seems to come from the element. |  | short
+hairline-border | Hairline border | divider, separator, image outline | Visual design | A very thin line that separates surfaces. |  | short
+fade-edge | Fade edge | scroll shadow, gradient mask, scroll-edge fade | Visual design | Content fades at the edge to hint that there is more. |  | short
+blend-mode | Blend mode | mix-blend-mode, multiply | Visual design | How a layer's colours mix with what is below. |  | short
+icon-style | Icon style | outline, filled, duotone | Visual design | The drawing style that keeps an icon set consistent. |  | short
+icon-grid | Icon grid | keyline shapes, pixel grid | Visual design | The template that makes icons look equal in size and weight. |  | short
+stroke-weight | Stroke weight | line thickness | Visual design | The thickness of lines in an icon. |  | short
+adaptive-icon | Adaptive icon | app icon, maskable icon | Visual design | An app icon that survives being cut into different shapes. |  | short
+art-direction | Art direction | responsive images, focal point crop | Visual design | Choosing a different crop or image for each screen size. |  | short
+illustration-style | Illustration style | spot illustration | Visual design | The consistent look of drawings used in a product. |  | short
+flat-design | Flat design |  | Visual design | Simple shapes and colour without depth effects. |  | short
+skeuomorphism | Skeuomorphism |  | Visual design | Digital things that copy the look of real objects. |  | short
+glassmorphism | Glassmorphism | glass effect | Visual design | Translucent, blurred panels that look like frosted glass. |  | short
+liquid-glass | Liquid Glass |  | Visual design | Apple's material that bends and reflects what is behind it. |  | short
+neumorphism | Neumorphism | soft UI | Visual design | Shapes pressed out of the background with soft light and shadow. |  | short
+claymorphism | Claymorphism | clay style, 3D puffy style | Visual design | Soft, inflated shapes that look like clay. |  | short
+brutalism | Brutalism | web brutalism | Visual design | Raw, plain and deliberately unpolished design. |  | short
+neubrutalism | Neubrutalism | neo-brutalism | Visual design | Thick outlines, hard shadows and loud flat colours. |  | short
+minimalism | Minimalism | clean design | Visual design | Only what is needed, with plenty of space. |  | short
+maximalism | Maximalism |  | Visual design | Rich, dense and loud on purpose. |  | short
+swiss-style | Swiss style | international typographic style | Visual design | Strict grids, sans-serif type and strong alignment. |  | short
+editorial-design | Editorial design | magazine layout | Visual design | Layouts with large type and pacing borrowed from magazines. |  | short
+material-design | Material Design | Material You, Material 3 Expressive | Visual design | Google's design language of surfaces, tonal colour and motion. |  | short
+fluent-design | Fluent Design |  | Visual design | Microsoft's design language for Windows. |  | short
+retro-and-y2k-styles | Retro and Y2K styles | vaporwave, Frutiger Aero, pixel art | Visual design | Looks that quote earlier digital eras. |  | short
+semantic-color | Semantic color | color roles, functional color | Colour | Colours named by purpose, such as "error" or "surface", not by hue. |  | short
+tonal-palette | Tonal palette | color ramp, shades and tints, color scale | Colour | One hue in ordered steps from light to dark. |  | short
+accent-color | Accent color | brand color, tint color | Colour | The colour that marks what is interactive or important. |  | short
+neutral-palette | Neutral palette | greys, surface colors | Colour | The greys that most of an interface is made of. |  | short
+60-30-10-rule | 60-30-10 rule | color proportion | Colour | A rule of thumb for dividing dominant, secondary and accent colour. |  | short
+dynamic-color | Dynamic color | Material You color, wallpaper color | Colour | A palette generated from the person's wallpaper or content. |  | short
+theming | Theming | skinning, theme switch | Colour | Changing the whole look by swapping a set of values. |  | short
+dark-mode | Dark mode | dark theme, night mode | Colour | A light-on-dark version designed on its own, not simply inverted. |  | short
+hue-saturation-and-lightness | Hue, saturation and lightness | HSL, chroma, tone | Colour | The three qualities that describe a colour. |  | short
+oklch | OKLCH | perceptual color space, Oklab | Colour | A colour model where equal steps look equal to people. |  | short
+wide-gamut | Wide gamut | Display P3 | Colour | Colours more vivid than the older sRGB range. |  | short
+color-harmony | Color harmony | complementary, analogous, monochrome | Colour | Combinations that work because of their place on the colour wheel. |  | short
+contrast-ratio | Contrast ratio | text contrast, WCAG contrast | Colour | The measured brightness difference between text and its background. |  | short
+apca | APCA | perceptual contrast, Lc value | Colour | A newer contrast method that considers text size and polarity. |  | short
+non-text-contrast | Non-text contrast |  | Colour | Contrast for borders, icons and focus rings. |  | short
+color-blind-safe | Color-blind safe | color vision deficiency, color-only meaning | Colour | Never relying on colour alone to carry meaning. |  | short
+typeface-classification | Typeface classification | serif, sans-serif, monospace, display | Typography | The main families of type and what they suggest. |  | short
+font-weight | Font weight | bold, light, thickness | Typography | How thick the letters are. |  | short
+x-height | X-height |  | Typography | The height of lowercase letters, which decides how large a font looks. |  | short
+variable-font | Variable font | font axis | Typography | One font file with adjustable weight, width and more. |  | short
+optical-size | Optical size | optical sizing | Typography | Letter shapes adjusted for very small or very large text. |  | short
+ligature | Ligature |  | Typography | Two or more letters joined into one shape. |  | short
+type-scale | Type scale | type ramp, text styles, modular scale | Typography | A fixed set of text sizes with clear jobs. |  | short
+line-height | Line height | leading | Typography | The vertical distance between lines of text. |  | short
+letter-spacing | Letter spacing | tracking | Typography | The overall space between letters. |  | short
+kerning | Kerning |  | Typography | The space between one particular pair of letters. |  | short
+line-length | Line length | measure | Typography | How many characters fit on one line. |  | short
+text-alignment | Text alignment | flush left, justified, centered | Typography | Which edge the lines share. |  | short
+orphans-and-widows | Orphans and widows | runt, text balance, pretty wrap | Typography | A lonely word or line at the start or end of a block. |  | short
+truncation | Truncation | ellipsis, line clamp, text overflow | Typography | Cutting long text, usually with three dots. |  | short
+tabular-numbers | Tabular numbers | tabular figures, monospaced digits | Typography | Digits of equal width, so numbers line up and don't jump. |  | short
+dynamic-type | Dynamic type | text scaling, user font size | Typography | Text that follows the size people set on their device. |  | short
+font-loading-flash | Font loading flash | FOUT, FOIT, fallback font | Typography | Text that flickers or shifts while the web font loads. |  | short
+type-pairing | Type pairing | font pairing | Typography | Combining two typefaces that contrast but fit. |  | short
+inline-validation | Inline validation | real-time validation, validate on blur | UX patterns | Checking each field as people finish it. |  | short
+error-message | Error message | field error, error summary | UX patterns | Tells people what went wrong and how to fix it. |  | short
+input-mask | Input mask | auto-formatting | UX patterns | Formats the value while typing, such as card numbers. |  | short
+floating-label | Floating label | persistent label | UX patterns | A label inside the field that moves up when you type. |  | short
+placeholder-text | Placeholder text | hint text, ghost text | UX patterns | Grey example text that disappears when typing. |  | short
+multi-step-form | Multi-step form | wizard, stepped form | UX patterns | A long form divided into ordered steps. |  | short
+one-thing-per-page | One thing per page | question page | UX patterns | Each screen asks a single question. |  | short
+smart-defaults | Smart defaults | prefilled values, sensible defaults | UX patterns | Starting with the most likely answer. |  | short
+forgiving-format | Forgiving format | flexible input | UX patterns | Accepts what people type in many formats and sorts it out for them. |  | short
+autosave | Autosave | draft saving, unsaved changes warning | UX patterns | Work is stored without pressing save. |  | short
+check-your-answers | Check your answers | review step, summary page | UX patterns | A last look at everything before sending. |  | short
+progressive-profiling | Progressive profiling | progressive prompts | UX patterns | Asking for more details over time instead of all at once. |  | short
+faceted-search | Faceted search | filters, filter sidebar | UX patterns | Narrowing results by several properties at once. |  | short
+search-suggestions | Search suggestions | autocomplete search, recent searches | UX patterns | Ideas offered while people type a search. |  | short
+no-results-state | No-results state | zero results | UX patterns | What people see when a search finds nothing. |  | short
+sort-and-saved-views | Sort and saved views | sort order, custom views | UX patterns | Choosing the order and keeping a setup for later. |  | short
+view-switcher | View switcher | alternative views, list and grid toggle | UX patterns | The same items shown as a list, grid, board or map. |  | short
+comparison-view | Comparison view | compare table, side-by-side | UX patterns | Showing options next to each other. |  | short
+onboarding-flow | Onboarding flow | first-run experience, FTUE | UX patterns | The first steps that get a new person to value. |  | short
+coach-mark | Coach mark | hotspot, beacon, spotlight | UX patterns | A highlight that points at a feature. |  | short
+product-tour | Product tour | walkthrough, guided tour | UX patterns | A sequence of tips through the interface. |  | short
+onboarding-checklist | Onboarding checklist | getting-started checklist | UX patterns | A short list of setup tasks with progress. |  | short
+progressive-disclosure | Progressive disclosure | show more, advanced options | UX patterns | Showing the basics first and the rest on demand. |  | short
+deferred-sign-up | Deferred sign-up | lazy registration, delayed account creation, guest mode | UX patterns | Letting people try the product before making an account. |  | short
+empty-state | Empty state | blank slate, zero state, first use | UX patterns | What a screen shows when there is no content yet. |  | short
+templates-and-sample-data | Templates and sample data | starter content, template gallery | UX patterns | Ready-made content so people don't start from nothing. |  | short
+permission-priming | Permission priming | pre-permission prompt, just-in-time request | UX patterns | Explaining why before the system asks for access. |  | short
+paywall | Paywall | upgrade screen, upsell | UX patterns | The screen that asks people to pay to continue. |  | short
+undo | Undo | undo toast, reversible action | UX patterns | Letting people take an action back instead of asking first. |  | short
+version-history | Version history | restore earlier version, change tracking | UX patterns | A list of earlier versions people can look at and restore. |  | short
+destructive-action | Destructive action | danger button, delete confirmation | UX patterns | An action that loses something and needs extra care. |  | short
+error-prevention | Error prevention | constraints, guard rails | UX patterns | Designing so that the mistake can't happen. |  | short
+friction-by-design | Friction by design | intentional friction, speed bump | UX patterns | Slowing people down on purpose before a risky step. |  | short
+graceful-degradation | Graceful degradation | progressive enhancement, partial failure | UX patterns | The interface still works when a part fails. |  | short
+offline-state | Offline state | offline mode, sync status | UX patterns | What works and what is shown without a connection. |  | short
+404-page | 404 page | not-found page, error page | UX patterns | What people see when a page doesn't exist. |  | short
+success-state | Success state | confirmation page, done screen | UX patterns | Tells people that it worked and what happens next. |  | short
+session-timeout | Session timeout | timeout warning | UX patterns | Warning before someone is logged out for inactivity. |  | short
+notification-strategy | Notification strategy | push notification, notification channels, interruption level | UX patterns | Deciding what deserves an interruption and how strong. |  | short
+passkey-sign-in | Passkey sign-in | passwordless login, biometric login | UX patterns | Signing in with the device instead of a password. |  | short
+magic-link | Magic link | email login link | UX patterns | Signing in through a link sent by email. |  | short
+cookie-consent | Cookie consent | consent banner, granular consent | UX patterns | Asking for permission to track. |  | short
+guest-checkout | Guest checkout | express checkout | UX patterns | Buying without an account. |  | short
+offboarding | Offboarding | account deletion, cancel flow | UX patterns | How people leave and what happens to their data. |  | short
+social-proof | Social proof | reviews, testimonials | UX patterns | Showing what other people chose or think. |  | short
+gamification | Gamification | badges, streaks, leaderboard, points | UX patterns | Game elements used to motivate people outside games. |  | short
+share-sheet | Share sheet | activity view | UX patterns | The system panel for sending something to another app or person. |  | short
+perceived-performance | Perceived performance | feels fast | Loading and performance | How fast something feels, whatever the clock says. |  | short
+skeleton-screen | Skeleton screen | shimmer, placeholder loading, ghost loading | Loading and performance | Grey shapes in the form of the coming content. |  | short
+optimistic-ui | Optimistic UI | instant feedback, optimistic update | Loading and performance | Showing success right away and correcting it if the server disagrees. |  | short
+progressive-image-loading | Progressive image loading | blur-up, low-quality placeholder | Loading and performance | A blurred preview sharpens into the real image. |  | short
+lazy-loading | Lazy loading | load on demand | Loading and performance | Loading things only when they are about to be seen. |  | short
+list-virtualization | List virtualization | virtualized scroll, windowing | Loading and performance | Only the visible rows of a huge list exist. |  | short
+doherty-threshold | Doherty threshold | 400 ms rule, response time limits | Loading and performance | People stay in the flow when responses come within about 400 ms. |  | short
+loading-delay | Loading delay | spinner delay, minimum display time | Loading and performance | Waiting briefly before showing a loader, so fast responses don't flash. |  | short
+layout-shift | Layout shift | CLS, content jumping | Loading and performance | Content jumps while the page is loading. |  | short
+interaction-latency | Interaction latency | INP, input lag | Loading and performance | The time between an action and the visible response. |  | short
+largest-contentful-paint | Largest contentful paint | LCP | Loading and performance | When the main content becomes visible. |  | short
+focus-indicator | Focus indicator | focus ring, focus-visible, focus outline, focus highlight | Accessibility | The visible outline, ring or highlight that shows which element currently has keyboard focus. WCAG 2.4.7 requires it to be visible; 1.4.11 requires an author-styled one to contrast 3:1 with adjacent colours. | focus ring, outline when I press tab, blue box around button when tabbing, can't see where the keyboard is, keyboard focus style, focus highlight, tab highlight, selected box when using keyboard, focus outline removed css, accessibility outline on button, which button is selected with keyboard, focus state for buttons, focus visible, kok fokus keyboardnya gak keliatan, kotak biru pas di-tab, garis di tombol pas pencet tab, gak tau lagi di tombol mana, pencet tab tapi gak keliatan pindah ke mana, outline tombol pas di-tab, cara ilangin kotak biru di tombol, kotak di tombol abis diklik, outline ilang gara-gara css, border muncul pas pencet tab, highlight tombol pas pake keyboard, ring fokus | full
+focus-trap | Focus trap | focus containment, inert background | Accessibility | Keeps keyboard focus inside an open dialog. |  | short
+focus-restoration | Focus restoration | focus management, return focus | Accessibility | Sending focus back to the right place after something closes. |  | short
+focus-order | Focus order | tab order, tab sequence | Accessibility | The order in which the keyboard reaches things. |  | short
+roving-tabindex | Roving tabindex | arrow-key navigation, composite widget | Accessibility | One tab stop for a whole group, with arrow keys inside it. |  | short
+skip-link | Skip link | skip to content, bypass blocks | Accessibility | A hidden first link that jumps over repeated content. |  | short
+keyboard-trap | Keyboard trap |  | Accessibility | When the keyboard can get in but not out. |  | short
+screen-reader | Screen reader | VoiceOver, TalkBack, NVDA | Accessibility | Software that reads the interface aloud or in braille. |  | short
+accessible-name | Accessible name | aria-label, name role value | Accessibility | What a screen reader calls a control. |  | short
+alt-text | Alt text | alternative text, decorative image | Accessibility | The text that stands in for an image. |  | short
+live-region | Live region | status message, aria-live | Accessibility | Announces changes that happen elsewhere on the screen. |  | short
+landmarks | Landmarks | page regions | Accessibility | Named page areas that screen readers can jump between. |  | short
+heading-structure | Heading structure | heading hierarchy, outline | Accessibility | Headings in order, so people can scan by ear. |  | short
+semantic-html | Semantic HTML | native elements, ARIA | Accessibility | Using elements that already know what they are. |  | short
+visually-hidden-text | Visually hidden text | screen-reader-only text, sr-only | Accessibility | Text that is spoken but not seen. |  | short
+target-size | Target size | minimum touch size | Accessibility | The smallest acceptable size for something to tap. |  | short
+dragging-alternative | Dragging alternative | single-pointer alternative | Accessibility | Another way to do what dragging does. |  | short
+vestibular-trigger | Vestibular trigger | motion sickness, animation from interactions | Accessibility | Large movement that can make some people dizzy or ill. |  | short
+photosensitivity | Photosensitivity | flashing limit, seizure risk | Accessibility | Flashing that can cause seizures. |  | short
+captions-and-transcripts | Captions and transcripts | subtitles, audio description | Accessibility | Text versions of what is said and heard. |  | short
+cognitive-accessibility | Cognitive accessibility | neurodiversity, neuroinclusive design | Accessibility | Design that helps with memory, attention and reading differences. |  | short
+high-contrast-mode | High contrast mode | forced colors, increased contrast | Accessibility | The system replaces an app's colours with stronger ones. |  | short
+inclusive-design | Inclusive design | universal design | Accessibility | Designing with the widest range of people from the start. |  | short
+wcag-conformance | WCAG conformance | A, AA, AAA, POUR | Accessibility | The accessibility standard and its three levels. |  | short
+information-architecture | Information architecture | IA, content structure | Information architecture | How content is organised, named and connected. |  | short
+sitemap | Sitemap |  | Information architecture | A map of all pages and how they relate. |  | short
+user-flow | User flow | task flow, screen flow | Information architecture | The path of steps someone takes to finish something. |  | short
+flat-and-deep-hierarchy | Flat and deep hierarchy | navigation depth | Information architecture | Few levels with many choices, or many levels with few. |  | short
+hub-and-spoke-navigation | Hub-and-spoke navigation |  | Information architecture | Everything starts from and returns to one central screen. |  | short
+taxonomy | Taxonomy | categories, tagging, labels | Information architecture | The system of categories and names behind the content. |  | short
+wayfinding | Wayfinding | orientation, you are here | Information architecture | Cues that tell people where they are and where they can go. |  | short
+deep-link | Deep link | universal link, app link | Information architecture | A link that opens an exact place inside an app. |  | short
+information-scent | Information scent |  | Information architecture | Clues that tell people whether a link leads to what they want. |  | short
+microcopy | Microcopy | UI copy, UX writing | Content design | The small texts in an interface. |  | short
+call-to-action | Call to action | CTA, button label | Content design | The words that ask people to do something. |  | short
+voice-and-tone | Voice and tone | brand voice | Content design | A constant personality that adapts to the situation. |  | short
+plain-language | Plain language | readability, reading level | Content design | Words people understand the first time. |  | short
+front-loading | Front-loading | inverted pyramid | Content design | Putting the important words first. |  | short
+helper-text | Helper text | hint, supporting text | Content design | A short explanation next to a field or control. |  | short
+sentence-case-and-title-case | Sentence case and title case | capitalization | Content design | Which words get a capital letter. |  | short
+scannability | Scannability | chunking, F-pattern | Content design | Text arranged so people can find things without reading everything. |  | short
+conversation-design | Conversation design | chatbot, voice interface | Content design | Designing exchanges in natural language. |  | short
+localization | Localization | l10n, i18n, internationalization | Internationalization | Preparing and adapting a product for other languages and places. |  | short
+text-expansion | Text expansion | string length | Internationalization | Translations take more or less space than the original. |  | short
+right-to-left-layout | Right-to-left layout | RTL, mirroring, bidirectional text | Internationalization | The interface flips for languages such as Arabic. |  | short
+locale-formatting | Locale formatting | date, number and currency format | Internationalization | Writing dates, numbers and money the local way. |  | short
+pseudolocalization | Pseudolocalization |  | Internationalization | Fake translated text that exposes layout problems early. |  | short
+usability-heuristics | Usability heuristics | Nielsen's heuristics, heuristic evaluation | Psychology and usability | Ten general rules for judging an interface. |  | short
+visibility-of-system-status | Visibility of system status |  | Psychology and usability | Always showing what is going on. |  | short
+recognition-over-recall | Recognition over recall |  | Psychology and usability | Showing options instead of making people remember them. |  | short
+consistency | Consistency | internal and external consistency | Psychology and usability | Same things look and work the same. |  | short
+affordance | Affordance | perceived affordance | Psychology and usability | What an object lets you do. |  | short
+signifier | Signifier | visual cue, false affordance | Psychology and usability | The clue that shows where and how to act. |  | short
+mental-model | Mental model | conceptual model | Psychology and usability | How people believe something works. |  | short
+delight | Delight | playfulness, easter egg | Psychology and usability | Small moments that make people smile. |  | short
+fittss-law | Fitts's law |  | Psychology and usability | Bigger and closer targets are faster to hit. |  | short
+hicks-law | Hick's law | choice overload | Psychology and usability | More choices take more time. |  | short
+jakobs-law | Jakob's law | convention, familiarity | Psychology and usability | People expect your product to work like the others they know. |  | short
+millers-law | Miller's law | chunking, working memory | Psychology and usability | People can hold only a few items in mind. |  | short
+cognitive-load | Cognitive load | mental effort | Psychology and usability | How much thinking an interface demands. |  | short
+von-restorff-effect | Von Restorff effect | isolation effect | Psychology and usability | The one that looks different is remembered. |  | short
+serial-position-effect | Serial position effect |  | Psychology and usability | First and last items are remembered best. |  | short
+peak-end-rule | Peak-end rule |  | Psychology and usability | People judge an experience by its best or worst moment and its end. |  | short
+goal-gradient-effect | Goal-gradient effect | endowed progress | Psychology and usability | People speed up when the finish is near. |  | short
+zeigarnik-effect | Zeigarnik effect |  | Psychology and usability | Unfinished tasks stay in mind. |  | short
+teslers-law | Tesler's law | conservation of complexity | Psychology and usability | Some complexity can only be moved, not removed. |  | short
+aesthetic-usability-effect | Aesthetic-usability effect |  | Psychology and usability | Good-looking things seem easier to use. |  | short
+banner-blindness | Banner blindness | change blindness, selective attention | Psychology and usability | People ignore things that look like ads or change unnoticed. |  | short
+loss-aversion | Loss aversion | framing, sunk cost | Psychology and usability | People care more about losing something than gaining the same thing. |  | short
+anchoring | Anchoring | decoy effect, price anchoring | Psychology and usability | The first number people see shapes how they judge the next ones. |  | short
+satisficing | Satisficing | good enough choice | Psychology and usability | People take the first acceptable option instead of the best one. |  | short
+deceptive-patterns | Deceptive patterns | dark patterns | Deceptive patterns | Design that tricks people into something they didn't intend. |  | short
+confirmshaming | Confirmshaming | guilt trip | Deceptive patterns | Wording the "no" option so people feel bad. |  | short
+forced-continuity | Forced continuity | hidden subscription, hard to cancel, roach motel | Deceptive patterns | Easy to start, hard to notice or stop paying. |  | short
+hidden-costs | Hidden costs | drip pricing, sneaking | Deceptive patterns | Extra charges revealed only at the end. |  | short
+fake-urgency-and-scarcity | Fake urgency and scarcity | countdown timer, only 2 left | Deceptive patterns | False time or stock pressure. |  | short
+preselection | Preselection | pre-ticked box | Deceptive patterns | The company's favourite option is already chosen. |  | short
+trick-wording | Trick wording | double negative | Deceptive patterns | Confusing words that lead to the wrong choice. |  | short
+visual-interference | Visual interference | misdirection, buried option | Deceptive patterns | Hiding or disguising an option by how it looks. |  | short
+nagging | Nagging | repeated prompts | Deceptive patterns | Asking again and again. |  | short
+disguised-ads | Disguised ads |  | Deceptive patterns | Advertising that looks like content or controls. |  | short
+forced-action | Forced action |  | Deceptive patterns | Demanding something unrelated before people can continue. |  | short
+addictive-design | Addictive design | variable reward, streaks | Deceptive patterns | Design that feeds compulsive use. |  | short
+design-system | Design system | pattern library, UI kit, style guide | Design systems | Shared components, rules and values for building consistent products. |  | short
+design-tokens | Design tokens | style variables | Design systems | Named design values shared by design tools and code. |  | short
+token-tiers | Token tiers | primitive, semantic and component tokens, alias | Design systems | Layers of tokens that point to each other. |  | short
+atomic-design | Atomic design | atoms, molecules, organisms | Design systems | A model of building interfaces from small parts to pages. |  | short
+component-variant | Component variant | props, size and style variants | Design systems | Controlled versions of one component. |  | short
+slot | Slot | composition, compound component | Design systems | A place in a component where other content goes. |  | short
+headless-component | Headless component | primitives, unstyled component | Design systems | Behaviour and accessibility without any styling. |  | short
+component-anatomy | Component anatomy | parts | Design systems | The named parts of a component. |  | short
+design-language | Design language | visual language | Design systems | The shared character behind a product family. |  | short
+governance | Governance | contribution model | Design systems | Who decides and maintains the system. |  | short
+design-handoff | Design handoff | specs, redlines | Design systems | Passing a design to developers with everything they need. |  | short
+presence | Presence | who's online, live avatars, typing indicator | Collaboration | Showing who is here right now and what they are doing. |  | short
+live-cursors | Live cursors | multiplayer cursors | Collaboration | Other people's pointers move on your screen in real time. |  | short
+comments-and-mentions | Comments and mentions | threads, annotations, @mention | Collaboration | Notes attached to a specific place, which can call in a person. |  | short
+reactions | Reactions | emoji reactions, like button | Collaboration | A quick response without writing. |  | short
+suggestion-mode | Suggestion mode | track changes, propose changes | Collaboration | Edits that someone must accept before they count. |  | short
+edit-conflict | Edit conflict | component locking, merge conflict | Collaboration | What happens when two people change the same thing. |  | short
+chart-type-selection | Chart type selection | comparison, distribution, part-to-whole, trend | Data visualization | Matching the chart to the question. |  | short
+small-multiples | Small multiples | trellis chart, faceting | Data visualization | The same small chart repeated for each group. |  | short
+sparkline | Sparkline | mini chart | Data visualization | A tiny chart inside text or a table. |  | short
+heatmap | Heatmap | calendar heatmap, choropleth | Data visualization | Values shown as colour in a grid or map. |  | short
+direct-labeling | Direct labeling |  | Data visualization | Labels on the data instead of a separate legend. |  | short
+data-ink-ratio | Data-ink ratio | chartjunk | Data visualization | How much of the drawing carries information. |  | short
+categorical-sequential-and-diverging-palettes | Categorical, sequential and diverging palettes | chart colors | Data visualization | Colour sets for groups, amounts and values around a midpoint. |  | short
+truncated-axis | Truncated axis | non-zero baseline | Data visualization | An axis that doesn't start at zero and exaggerates differences. |  | short
+annotation | Annotation | callout | Data visualization | A note on the chart that explains what matters. |  | short
+chart-tooltip | Chart tooltip | crosshair, hover details | Data visualization | Exact values shown while pointing at the chart. |  | short
+brushing-and-linking | Brushing and linking | data brushing, linked charts | Data visualization | Selecting data in one chart highlights it in the others. |  | short
+dashboard | Dashboard | KPI card, stat tile, metric card | Data visualization | One screen of the most important numbers with their context. |  | short
+prompt-suggestions | Prompt suggestions | starter prompts, pre-prompts | AI interfaces | Ready-made requests that show what is possible. |  | short
+streaming-response | Streaming response | token streaming, stop generating | AI interfaces | The answer appears while it is being made. |  | short
+citations-and-sources | Citations and sources | grounding, references | AI interfaces | Links that show where an answer came from. |  | short
+inline-ai-action | Inline AI action | contextual prompt, selection toolbar | AI interfaces | Asking AI about a selected part, in place. |  | short
+voice-input | Voice input | dictation, multimodal input | AI interfaces | Speaking instead of typing, often with a draft to correct before sending. |  | short
+ai-disclosure | AI disclosure | AI label, content credentials | AI interfaces | Telling people that something was made by AI or that they are talking to one. |  | short
+variations-and-regenerate | Variations and regenerate | presets, refinement controls | AI interfaces | Trying again or steering the result with controls. |  | short
+confidence-signal | Confidence signal | uncertainty display | AI interfaces | Showing how sure the system is. |  | short
+generative-ui | Generative UI | dynamic interface | AI interfaces | The interface itself is created for the request. |  | short
+human-in-the-loop | Human in the loop | approval step, escalation | AI interfaces | A person approves or decides at key points. |  | short
+intent-preview | Intent preview | plan preview | AI interfaces | The agent shows its plan before acting. |  | short
+autonomy-level | Autonomy level | autonomy dial | AI interfaces | How much the agent may do without asking. |  | short
+action-log-and-undo | Action log and undo | action audit | AI interfaces | A history of what the agent did, with a way back. |  | short
+agent-trace | Agent trace | thinking indicator, tool call display | AI interfaces | Showing the steps the agent is taking. |  | short
+agent-experience | Agent experience | AX | AI interfaces | Designing products so AI agents can operate them. |  | short
+usability-testing | Usability testing | user testing, moderated and unmoderated tests | UX research and measurement | Watching people try to use the product. |  | short
+think-aloud | Think-aloud | think-aloud protocol | UX research and measurement | People say what they think while using it. |  | short
+card-sorting | Card sorting |  | UX research and measurement | People group topics, which shows how they'd organise them. |  | short
+tree-testing | Tree testing |  | UX research and measurement | Finding things in a text-only menu structure. |  | short
+first-click-test | First-click test |  | UX research and measurement | Checking where people click first. |  | short
+five-second-test | Five-second test |  | UX research and measurement | What people remember after five seconds. |  | short
+a-b-testing | A/B testing | split test, multivariate test | UX research and measurement | Comparing versions with real users. |  | short
+user-interview | User interview | contextual inquiry | UX research and measurement | Talking with people about what they do and need. |  | short
+diary-study | Diary study |  | UX research and measurement | People record their experience over days or weeks. |  | short
+persona | Persona |  | UX research and measurement | A research-based description of a typical user. |  | short
+journey-map | Journey map | customer journey, service blueprint | UX research and measurement | The whole experience over time, step by step. |  | short
+wireframe | Wireframe | low-fidelity mockup, prototype, fidelity | UX research and measurement | A rough layout without visual design. |  | short
+ux-metrics | UX metrics | task success, SUS, HEART | UX research and measurement | Numbers that show how well an experience works. |  | short

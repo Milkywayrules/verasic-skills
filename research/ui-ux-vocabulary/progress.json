@@ -1,7 +1,8 @@
 {
- "stage": "wave 1: waiting for approval",
+ "stage": "pilot: first 3 entries and first site shown, waiting for feedback",
  "agents_used": {
-  "research": 0,
+  "research": 3,
+  "check": 3,
   "demo": 0
  },
  "terms": {
@@ -36,7 +37,7 @@
    "confidence": null
   },
   "emphasized-easing": {
-   "status": "waiting",
+   "status": "parked",
    "demo": "not started",
    "confidence": null
   },
@@ -51,9 +52,9 @@
    "confidence": null
   },
   "spring-animation": {
-   "status": "waiting",
-   "demo": "not started",
-   "confidence": null
+   "status": "checked",
+   "demo": "built",
+   "confidence": "medium"
   },
   "damping-and-stiffness": {
    "status": "waiting",
@@ -196,17 +197,17 @@
    "confidence": null
   },
   "secondary-action": {
-   "status": "waiting",
+   "status": "parked",
    "demo": "not started",
    "confidence": null
   },
   "staging": {
-   "status": "waiting",
+   "status": "parked",
    "demo": "not started",
    "confidence": null
   },
   "exaggeration": {
-   "status": "waiting",
+   "status": "parked",
    "demo": "not started",
    "confidence": null
   },
@@ -531,9 +532,9 @@
    "confidence": null
   },
   "bottom-sheet": {
-   "status": "waiting",
-   "demo": "not started",
-   "confidence": null
+   "status": "checked",
+   "demo": "built",
+   "confidence": "medium"
   },
   "side-sheet": {
    "status": "waiting",
@@ -1141,7 +1142,7 @@
    "confidence": null
   },
   "golden-ratio": {
-   "status": "waiting",
+   "status": "parked",
    "demo": "not started",
    "confidence": null
   },
@@ -1221,7 +1222,7 @@
    "confidence": null
   },
   "stroke-weight": {
-   "status": "waiting",
+   "status": "parked",
    "demo": "not started",
    "confidence": null
   },
@@ -1756,7 +1757,7 @@
    "confidence": null
   },
   "loading-delay": {
-   "status": "waiting",
+   "status": "parked",
    "demo": "not started",
    "confidence": null
   },
@@ -1776,9 +1777,9 @@
    "confidence": null
   },
   "focus-indicator": {
-   "status": "waiting",
-   "demo": "not started",
-   "confidence": null
+   "status": "checked",
+   "demo": "built",
+   "confidence": "medium"
   },
   "focus-trap": {
    "status": "waiting",
@@ -2411,67 +2412,67 @@
    "confidence": null
   },
   "usability-testing": {
-   "status": "waiting",
+   "status": "parked",
    "demo": "not started",
    "confidence": null
   },
   "think-aloud": {
-   "status": "waiting",
+   "status": "parked",
    "demo": "not started",
    "confidence": null
   },
   "card-sorting": {
-   "status": "waiting",
+   "status": "parked",
    "demo": "not started",
    "confidence": null
   },
   "tree-testing": {
-   "status": "waiting",
+   "status": "parked",
    "demo": "not started",
    "confidence": null
   },
   "first-click-test": {
-   "status": "waiting",
+   "status": "parked",
    "demo": "not started",
    "confidence": null
   },
   "five-second-test": {
-   "status": "waiting",
+   "status": "parked",
    "demo": "not started",
    "confidence": null
   },
   "a-b-testing": {
-   "status": "waiting",
+   "status": "parked",
    "demo": "not started",
    "confidence": null
   },
   "user-interview": {
-   "status": "waiting",
+   "status": "parked",
    "demo": "not started",
    "confidence": null
   },
   "diary-study": {
-   "status": "waiting",
+   "status": "parked",
    "demo": "not started",
    "confidence": null
   },
   "persona": {
-   "status": "waiting",
+   "status": "parked",
    "demo": "not started",
    "confidence": null
   },
   "journey-map": {
-   "status": "waiting",
+   "status": "parked",
    "demo": "not started",
    "confidence": null
   },
   "wireframe": {
-   "status": "waiting",
+   "status": "parked",
    "demo": "not started",
    "confidence": null
   },
   "ux-metrics": {
-   "status": "waiting",
+   "status": "parked",
    "demo": "not started",
    "confidence": null
   }

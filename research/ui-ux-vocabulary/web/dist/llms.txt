@@ -1,0 +1,20 @@
+# Verasic UI Dictionary
+
+> A dictionary of interface design terms. Describe what you see in everyday English or Indonesian and get the professional name, a live demo, the alternatives and when to pick each.
+
+3 of 494 terms have a full, source-checked entry. The others have a name, other names and an unchecked short meaning.
+
+## How to use it
+
+Search index.txt for the person's words, then open terms/<id>.md for the best match. Answer with the best term, two or three alternatives from its `not_this` list, and when to pick each.
+
+## Files
+
+- [index.txt](index.txt): every term on one line
+- [index.json](index.json): the same index as JSON
+
+## Full entries
+
+- [Bottom sheet](terms/bottom-sheet.md): A panel that slides up from the bottom edge of the screen and holds secondary content or actions. It can rest at more than one height, and it can be modal (blocks the page behind it) or non-modal (the page stays usable).
+- [Focus indicator](terms/focus-indicator.md): The visible outline, ring or highlight that shows which element currently has keyboard focus. WCAG 2.4.7 requires it to be visible; 1.4.11 requires an author-styled one to contrast 3:1 with adjacent colours.
+- [Spring animation](terms/spring-animation.md): Motion driven by a simulated spring that can overshoot and settle, with no fixed end time.
