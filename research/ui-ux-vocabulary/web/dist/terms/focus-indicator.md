@@ -27,53 +27,123 @@ confidence: medium
 checked: 2026-12-31
 sources:
   - id: s1
-    title: "Understanding SC 2.4.7: Focus Visible"
-    author: W3C WAI
+    title: "Understanding Success Criterion 2.4.7: Focus Visible"
+    authors: []
+    publisher: "W3C Web Accessibility Initiative"
+    site: "WCAG 2.2 Understanding Docs"
+    type: official documentation
+    published: null
+    updated: "2026-10-04"
+    version: "WCAG 2.2"
+    accessed: "2026-12-31"
     url: https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html
     supports: "Level AA; a mode of operation with a visible focus indicator; a text-field caret is an example of one; two-colour technique C40."
   - id: s2
-    title: "Understanding SC 2.4.13: Focus Appearance"
-    author: W3C WAI
+    title: "Understanding Success Criterion 2.4.13: Focus Appearance"
+    authors: []
+    publisher: "W3C Web Accessibility Initiative"
+    site: "WCAG 2.2 Understanding Docs"
+    type: official documentation
+    published: null
+    updated: "2026-11-16"
+    version: "WCAG 2.2"
+    accessed: "2026-12-31"
     url: https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html
     supports: "Level AAA; area and 3:1 change-of-contrast rules, exceptions, inset indicators need to be thicker."
   - id: s3
-    title: "Understanding SC 1.4.11: Non-text Contrast"
-    author: W3C WAI
+    title: "Understanding Success Criterion 1.4.11: Non-text Contrast"
+    authors: []
+    publisher: "W3C Web Accessibility Initiative"
+    site: "WCAG 2.2 Understanding Docs"
+    type: official documentation
+    published: null
+    updated: "2026-11-16"
+    version: "WCAG 2.2"
+    accessed: "2026-12-31"
     url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
     supports: "Level AA; 3:1 against adjacent colours; unmodified browser focus style exempt from contrast but must be visible."
   - id: s4
-    title: "Understanding SC 2.4.11: Focus Not Obscured (Minimum)"
-    author: W3C WAI
+    title: "Understanding Success Criterion 2.4.11: Focus Not Obscured (Minimum)"
+    authors: []
+    publisher: "W3C Web Accessibility Initiative"
+    site: "WCAG 2.2 Understanding Docs"
+    type: official documentation
+    published: null
+    updated: "2026-06-15"
+    version: "WCAG 2.2"
+    accessed: "2026-12-31"
     url: https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html
     supports: "Level AA; focused component not entirely hidden by author content; enhanced version is AAA."
   - id: s5
-    title: ":focus-visible"
-    author: MDN Web Docs
+    title: ":focus-visible CSS pseudo-class"
+    authors: []
+    publisher: "Mozilla"
+    site: "MDN Web Docs"
+    type: official documentation
+    published: null
+    updated: "2026-10-16"
+    version: null
+    accessed: "2026-12-31"
     url: https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible
     supports: "Browser heuristics; button clicks usually show no ring, text fields do; Baseline since March 2022."
   - id: s6
     title: "Foundations: visible focus styles"
-    author: Joe Lamyman, Tetralogical
+    authors: ["Joe Lamyman"]
+    publisher: "TetraLogical"
+    site: "TetraLogical blog"
+    type: article
+    published: "2023-01-13"
+    updated: null
+    version: null
+    accessed: "2026-12-31"
     url: https://tetralogical.com/blog/2023/01/13/foundations-visible-focus-styles/
     supports: "White and black double ring with box-shadow; forced colors resets box-shadow, so add an outline fallback. Published 13 Jan 2023."
   - id: s7
     title: "Focus and selection"
-    author: Apple Human Interface Guidelines
+    authors: []
+    publisher: "Apple"
+    site: "Human Interface Guidelines"
+    type: official documentation
+    published: null
+    updated: "2023-10-24"
+    version: null
+    accessed: "2026-12-31"
     url: https://developer.apple.com/design/human-interface-guidelines/focus-and-selection
     supports: "iPadOS focus system, halo effect, ring vs highlight on iPadOS and macOS; focus system not supported in iOS."
   - id: s8
     title: "Keyboards"
-    author: Apple Human Interface Guidelines
+    authors: []
+    publisher: "Apple"
+    site: "Human Interface Guidelines"
+    type: official documentation
+    published: null
+    updated: "2025-06-09"
+    version: null
+    accessed: "2026-12-31"
     url: https://developer.apple.com/design/human-interface-guidelines/keyboards
     supports: "Full Keyboard Access available in iOS, iPadOS, macOS and visionOS; do not build keyboard navigation for controls on iPadOS."
   - id: s9
     title: "Support keyboard navigation"
-    author: Android Developers
-    url: https://developer.android.com/training/keyboard-input/navigation
+    authors: []
+    publisher: "Google"
+    site: "Android Developers"
+    type: official documentation
+    published: null
+    updated: "2026-10-23"
+    version: null
+    accessed: "2026-12-31"
+    url: https://developer.android.com/develop/ui/views/touch-and-input/keyboard-input/navigation
     supports: "Framework widgets are focusable and change appearance on focus. Updated 23 Oct 2026."
   - id: s10
-    title: "Visual feedback"
-    author: Microsoft Learn
+    title: "Guidelines for visual feedback"
+    authors: []
+    publisher: "Microsoft"
+    site: "Microsoft Learn"
+    type: official documentation
+    published: null
+    updated: "2026-11-17"
+    version: null
+    accessed: "2026-12-31"
     url: https://learn.microsoft.com/en-us/windows/apps/develop/input/guidelines-for-visualfeedback
     supports: "Windows high visibility focus visuals: border thickness, colours, UseSystemFocusVisuals. Updated 17 Nov 2026."
 ---
@@ -96,8 +166,8 @@ sources:
 
 ## Trade-offs
 
-- A two-colour ring holds up on varied backgrounds, but if it is built from box-shadows it needs a second rule for forced colors [s6].
-- `:focus-visible` hides the ring after mouse clicks on buttons; the cost is that a browser heuristic decides when to show it [s5].
+- Gain: a two-colour ring holds up on varied backgrounds [s6]. Cost: if it is built from box-shadows, it needs a second rule for forced colours [s6].
+- Gain: `:focus-visible` hides the ring after mouse clicks on buttons [s5]. Cost: a browser heuristic decides when to show it [s5].
 
 ## Common mistakes
 

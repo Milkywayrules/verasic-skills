@@ -26,94 +26,220 @@ checked: 2026-12-31
 sources:
   - id: s1
     title: "spring(duration:bounce:blendDuration:)"
-    author: Apple
+    authors: []
+    publisher: "Apple"
+    site: "Apple Developer Documentation"
+    type: official documentation
+    published: null
+    updated: null
+    version: null
+    accessed: "2026-12-31"
     url: https://developer.apple.com/documentation/swiftui/animation/spring(duration:bounce:blendduration:)
-    supports: Duration and bounce parameters; iOS 13 and macOS 10.15; a successor spring replaces the earlier one and keeps velocity.
+    supports: "Duration and bounce parameters; iOS 13 and macOS 10.15; a successor spring replaces the earlier one and keeps velocity."
   - id: s2
     title: "interpolatingSpring(duration:bounce:initialVelocity:)"
-    author: Apple
-    url: https://developer.apple.com/documentation/swiftui/animation/interpolatingspring(duration:bounce:initialvelocity:).md
-    supports: Duration is a perceptual length; bounce 0 is critically damped, 1 is undamped, negative is overdamped; default duration 0.5 s and bounce 0; initial velocity parameter; adds overlapping animations; iOS 13 and macOS 10.15.
+    authors: []
+    publisher: "Apple"
+    site: "Apple Developer Documentation"
+    type: official documentation
+    published: null
+    updated: null
+    version: null
+    accessed: "2026-12-31"
+    url: https://developer.apple.com/documentation/swiftui/animation/interpolatingspring(duration:bounce:initialvelocity:)
+    supports: "Duration is a perceptual length; bounce 0 is critically damped, 1 is undamped, negative is overdamped; default duration 0.5 s and bounce 0; initial velocity parameter; adds overlapping animations; iOS 13 and macOS 10.15."
   - id: s3
-    title: Animate with springs (WWDC23 session 10158)
-    author: Apple
+    title: "Animate with springs"
+    authors: []
+    publisher: "Apple"
+    site: "Apple Developer Videos (WWDC23)"
+    type: talk
+    published: "2023-06-09"
+    updated: null
+    version: null
+    accessed: "2026-12-31"
     url: https://developer.apple.com/videos/play/wwdc2023/10158/
-    supports: Springs are configured with duration and bounce rather than mass, stiffness and damping; bounce 0 as the general default; about 0.15 and 0.3; caution above about 0.4; unpredictable settling duration; velocity continuity on gesture hand-off and retargeting; UIKit and Core Animation forms; stiffness formula.
+    supports: "Springs are configured with duration and bounce rather than mass, stiffness and damping; bounce 0 as the general default; about 0.15 and 0.3; caution above about 0.4; unpredictable settling duration; velocity continuity on gesture hand-off and retargeting; UIKit and Core Animation forms; stiffness formula."
   - id: s4
-    title: Create complex animation curves in CSS with the linear() easing function
-    author: Chrome for Developers
-    url: https://developer.chrome.com/docs/css-ui/css-linear-easing-function.md
-    supports: linear() draws straight segments between stops, so sampled spring or bounce curves can be approximated; more stops are smoother; browser versions; generator tool.
+    title: "Create complex animation curves in CSS with the linear() easing function"
+    authors: ["Bramus"]
+    publisher: "Google"
+    site: "Chrome for Developers"
+    type: article
+    published: null
+    updated: "2023-05-25"
+    version: null
+    accessed: "2026-12-31"
+    url: https://developer.chrome.com/docs/css-ui/css-linear-easing-function
+    supports: "linear() draws straight segments between stops, so sampled spring or bounce curves can be approximated; more stops are smoother; browser versions; generator tool."
   - id: s5
-    title: Physics based easing
-    author: Chrome for Developers
-    url: https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/physics-based-easing.md
-    supports: A fixed duration is still required with linear(); bounce on opacity can flicker; more stops mean larger CSS; prefers-reduced-motion example; fallback declarations; Motion and GSAP.
+    title: "Physics Based Easing"
+    authors: []
+    publisher: "Google"
+    site: "Chrome for Developers (Modern Web Guidance)"
+    type: official documentation
+    published: null
+    updated: "2026-08-27"
+    version: null
+    accessed: "2026-12-31"
+    url: https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/physics-based-easing
+    supports: "A fixed duration is still required with linear(); bounce on opacity can flicker; more stops mean larger CSS; prefers-reduced-motion example; fallback declarations; Motion and GSAP."
   - id: s6
-    title: Spring animation (Android views)
-    author: Android Developers
+    title: "Animate movement using spring physics"
+    authors: []
+    publisher: "Google"
+    site: "Android Developers"
+    type: official documentation
+    published: null
+    updated: "2026-10-23"
+    version: null
+    accessed: "2026-12-31"
     url: https://developer.android.com/develop/ui/views/animations/spring-animation
-    supports: Damping ratio meanings (greater than 1 overdamped, 1 critical, below 1 underdamped, 0 undamped); DAMPING_RATIO and STIFFNESS constants with MEDIUM_BOUNCY default; STIFFNESS_MEDIUM default; setStartVelocity; animateToFinalPosition for retargeting.
+    supports: "Damping ratio meanings (greater than 1 overdamped, 1 critical, below 1 underdamped, 0 undamped); DAMPING_RATIO and STIFFNESS constants with MEDIUM_BOUNCY default; STIFFNESS_MEDIUM default; setStartVelocity; animateToFinalPosition for retargeting."
   - id: s7
-    title: Customize animations (Jetpack Compose)
-    author: Android Developers
+    title: "Customize animations"
+    authors: []
+    publisher: "Google"
+    site: "Android Developers"
+    type: official documentation
+    published: null
+    updated: "2026-12-24"
+    version: null
+    accessed: "2026-12-31"
     url: https://developer.android.com/develop/ui/compose/animation/customize
-    supports: spring takes dampingRatio and stiffness; defaults NoBouncy damping and Medium stiffness; springs keep velocity continuous on interruption and are the default for animate*AsState and updateTransition; recommended for user-driven motion.
+    supports: "spring takes dampingRatio and stiffness; defaults NoBouncy damping and Medium stiffness; springs keep velocity continuous on interruption and are the default for animate*AsState and updateTransition; recommended for user-driven motion."
   - id: s8
-    title: Motion (Material Components for Android docs)
-    author: Material Design (Google)
-    url: https://raw.githubusercontent.com/material-components/material-components-android/master/docs/theming/Motion.md
-    supports: Spring and curve systems; spatial and effects springs; example token values; effects springs are for properties that should not overshoot; speed chosen by component size.
+    title: "Motion"
+    authors: []
+    publisher: "Google"
+    site: "Material Components for Android docs"
+    type: official documentation
+    published: null
+    updated: "2023-01-23"
+    version: null
+    accessed: "2026-12-31"
+    url: https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md
+    supports: "Spring and curve systems; spatial and effects springs; example token values; effects springs are for properties that should not overshoot; speed chosen by component size."
   - id: s9
-    title: Understanding SC 2.3.3 Animation from Interactions
-    author: W3C WAI
+    title: "Understanding Success Criterion 2.3.3: Animation from Interactions"
+    authors: []
+    publisher: "W3C Web Accessibility Initiative"
+    site: "WCAG 2.1 Understanding Docs"
+    type: official documentation
+    published: null
+    updated: "2025-09-16"
+    version: "WCAG 2.1"
+    accessed: "2026-12-31"
     url: https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions.html
-    supports: Interaction-triggered motion must be turn-off-able unless essential; level AAA; respect the reduce-motion setting.
+    supports: "Interaction-triggered motion must be turn-off-able unless essential; level AAA; respect the reduce-motion setting."
   - id: s10
-    title: prefers-reduced-motion
-    author: MDN Web Docs (Mozilla)
+    title: "prefers-reduced-motion CSS media feature"
+    authors: []
+    publisher: "Mozilla"
+    site: "MDN Web Docs"
+    type: official documentation
+    published: null
+    updated: "2026-12-10"
+    version: null
+    accessed: "2026-12-31"
     url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
-    supports: reduce means the user prefers motion removed, reduced or replaced; example swaps in a dissolve.
+    supports: "reduce means the user prefers motion removed, reduced or replaced; example swaps in a dissolve."
   - id: s11
-    title: default (SwiftUI Animation)
-    author: Apple
+    title: "default"
+    authors: []
+    publisher: "Apple"
+    site: "Apple Developer Documentation"
+    type: official documentation
+    published: null
+    updated: null
+    version: null
+    accessed: "2026-12-31"
     url: https://developer.apple.com/documentation/swiftui/animation/default
-    supports: Default animation is a spring from iOS 17 and macOS 14 (response 0.55, damping fraction 1.0), ease-in-out before.
+    supports: "Default animation is a spring from iOS 17 and macOS 14 (response 0.55, damping fraction 1.0), ease-in-out before."
   - id: s12
-    title: React transitions
-    author: Motion
+    title: "Transitions"
+    authors: []
+    publisher: "Motion"
+    site: "Motion for React documentation"
+    type: official documentation
+    published: null
+    updated: null
+    version: null
+    accessed: "2026-12-31"
     url: https://motion.dev/docs/react-transitions
-    supports: Physics and duration springs; bounce range and default; duration springs ignore velocity, visualDuration springs keep it.
+    supports: "Physics and duration springs; bounce range and default; duration springs ignore velocity, visualDuration springs keep it."
   - id: s13
-    title: Spring animations (Windows apps)
-    author: Microsoft
+    title: "Spring animations"
+    authors: []
+    publisher: "Microsoft"
+    site: "Microsoft Learn"
+    type: official documentation
+    published: null
+    updated: "2026-03-17"
+    version: null
+    accessed: "2026-12-31"
     url: https://learn.microsoft.com/en-us/windows/apps/develop/composition/spring-animations
-    supports: DampingRatio and Period; recommended values; springs framed as playful and livelier than cubic-bezier.
+    supports: "DampingRatio and Period; recommended values; springs framed as playful and livelier than cubic-bezier."
   - id: s14
-    title: BounceInterpolator
-    author: Android Developers
+    title: "BounceInterpolator"
+    authors: []
+    publisher: "Google"
+    site: "Android Developers"
+    type: official documentation
+    published: null
+    updated: "2026-12-17"
+    version: null
+    accessed: "2026-12-31"
     url: https://developer.android.com/reference/android/view/animation/BounceInterpolator
-    supports: Bounce easing bounces at the end.
+    supports: "Bounce easing bounces at the end."
   - id: s15
-    title: Bounce easing tutorial
-    author: Motion
+    title: "Bounce easing"
+    authors: ["Matt Perry"]
+    publisher: "Motion"
+    site: "Motion Tutorials"
+    type: tutorial
+    published: "2025-02-18"
+    updated: null
+    version: null
+    accessed: "2026-12-31"
     url: https://motion.dev/tutorials/js-bounce-easing
-    supports: The bounce function returns values from 0 to 1, so it rebounds without passing the target.
+    supports: "The bounce function returns values from 0 to 1, so it rebounds without passing the target."
   - id: s16
-    title: OvershootInterpolator
-    author: Android Developers
+    title: "OvershootInterpolator"
+    authors: []
+    publisher: "Google"
+    site: "Android Developers"
+    type: official documentation
+    published: null
+    updated: "2026-12-17"
+    version: null
+    accessed: "2026-12-31"
     url: https://developer.android.com/reference/android/view/animation/OvershootInterpolator
-    supports: Overshoot goes past the last value and comes back.
+    supports: "Overshoot goes past the last value and comes back."
   - id: s17
-    title: cubic-bezier()
-    author: MDN Web Docs (Mozilla)
+    title: "cubic-bezier() CSS function"
+    authors: []
+    publisher: "Mozilla"
+    site: "MDN Web Docs"
+    type: official documentation
+    published: null
+    updated: "2026-04-18"
+    version: null
+    accessed: "2026-12-31"
     url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/cubic-bezier
-    supports: y values outside 0 to 1 make the value pass the final state and return.
+    supports: "y values outside 0 to 1 make the value pass the final state and return."
   - id: s18
-    title: Spring (Compose animation core reference)
-    author: Android Developers
+    title: "Spring"
+    authors: []
+    publisher: "Google"
+    site: "Android Developers"
+    type: official documentation
+    published: null
+    updated: "2026-12-08"
+    version: null
+    accessed: "2026-12-31"
     url: https://developer.android.com/reference/kotlin/androidx/compose/animation/core/Spring
-    supports: Numeric damping ratio and stiffness constants.
+    supports: "Numeric damping ratio and stiffness constants."
 ---
 
 ## When to use it

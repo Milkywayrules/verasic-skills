@@ -1,8 +1,8 @@
 {
- "stage": "pilot: first 3 entries and first site shown, waiting for feedback",
+ "stage": "pilot: second version of the site shown, waiting for feedback",
  "agents_used": {
   "research": 3,
-  "check": 3,
+  "check": 4,
   "demo": 0
  },
  "terms": {

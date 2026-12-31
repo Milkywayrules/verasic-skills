@@ -49,9 +49,16 @@ confidence: high | medium | low
 checked: 2026-12-31
 sources:
   - id: s1
-    title: Page title
-    author: Person or organization
-    url: https://...
+    title: Exact page title
+    authors: [Named people the page credits, or empty]
+    publisher: Organization that publishes the page
+    site: Site or document set, such as Human Interface Guidelines
+    type: standard | official documentation | article | talk | tutorial | data
+    published: "2026-01-31" # as the page states it; null if it states none, never a guess
+    updated: "2026-01-31" # or null
+    version: null # such as "WCAG 2.2"
+    accessed: "2026-12-31" # the day you opened it
+    url: https://... # the page a reader sees, not a raw or .md variant
     supports: Which claim it supports
 ---
 ```

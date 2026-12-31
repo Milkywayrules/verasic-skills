@@ -32,79 +32,184 @@ checked: 2026-12-31
 sources:
   - id: s1
     title: "Dialog (Modal) Pattern"
-    author: W3C WAI-ARIA Authoring Practices Guide
+    authors: []
+    publisher: "W3C Web Accessibility Initiative"
+    site: "ARIA Authoring Practices Guide"
+    type: official documentation
+    published: null
+    updated: null
+    version: null
+    accessed: "2026-12-31"
     url: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
-    supports: Focus on open and close, Tab containment, Escape, close button, inert background, modal versus non-modal
+    supports: "Focus on open and close, Tab containment, Escape, close button, inert background, modal versus non-modal"
   - id: s2
     title: "Understanding Success Criterion 2.5.7: Dragging Movements"
-    author: W3C WAI
+    authors: []
+    publisher: "W3C Web Accessibility Initiative"
+    site: "WCAG 2.2 Understanding Docs"
+    type: official documentation
+    published: null
+    updated: "2026-08-10"
+    version: "WCAG 2.2"
+    accessed: "2026-12-31"
     url: https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html
-    supports: Single-pointer alternative to drag, why a keyboard path alone does not count, exceptions
+    supports: "Single-pointer alternative to drag, why a keyboard path alone does not count, exceptions"
   - id: s3
     title: "Sheets"
-    author: Apple Human Interface Guidelines
-    url: https://developer.apple.com/design/human-interface-guidelines/sheets.md
-    supports: Modal and non-modal sheets, detents, grabber, swipe to dismiss, Cancel and Done, one sheet at a time, iPadOS and macOS guidance
+    authors: []
+    publisher: "Apple"
+    site: "Human Interface Guidelines"
+    type: official documentation
+    published: null
+    updated: "2026-03-24"
+    version: null
+    accessed: "2026-12-31"
+    url: https://developer.apple.com/design/human-interface-guidelines/sheets
+    supports: "Modal and non-modal sheets, detents, grabber, swipe to dismiss, Cancel and Done, one sheet at a time, iPadOS and macOS guidance"
   - id: s4
     title: "Popovers"
-    author: Apple Human Interface Guidelines
-    url: https://developer.apple.com/design/human-interface-guidelines/popovers.md
-    supports: Popover arrow pointing at its source, avoiding popovers in compact views
+    authors: []
+    publisher: "Apple"
+    site: "Human Interface Guidelines"
+    type: official documentation
+    published: null
+    updated: null
+    version: null
+    accessed: "2026-12-31"
+    url: https://developer.apple.com/design/human-interface-guidelines/popovers
+    supports: "Popover arrow pointing at its source, avoiding popovers in compact views"
   - id: s5
     title: "Action sheets"
-    author: Apple Human Interface Guidelines
-    url: https://developer.apple.com/design/human-interface-guidelines/action-sheets.md
-    supports: Action sheet definition, difference from alerts
+    authors: []
+    publisher: "Apple"
+    site: "Human Interface Guidelines"
+    type: official documentation
+    published: null
+    updated: null
+    version: null
+    accessed: "2026-12-31"
+    url: https://developer.apple.com/design/human-interface-guidelines/action-sheets
+    supports: "Action sheet definition, difference from alerts"
   - id: s6
-    title: "dialog element"
-    author: MDN Web Docs
+    title: "<dialog> HTML dialog element"
+    authors: []
+    publisher: "Mozilla"
+    site: "MDN Web Docs"
+    type: official documentation
+    published: null
+    updated: "2026-11-10"
+    version: null
+    accessed: "2026-12-31"
     url: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog
-    supports: showModal versus show, inert page, Escape, closedby, initial focus
+    supports: "showModal versus show, inert page, Escape, closedby, initial focus"
   - id: s7
-    title: "UI Elements Glossary"
-    author: Nielsen Norman Group
+    title: "User-Interface Elements: Glossary"
+    authors: ["Raluca Budiu", "Kara Rivenbark"]
+    publisher: "Nielsen Norman Group"
+    site: "Nielsen Norman Group (nngroup.com)"
+    type: article
+    published: "2025-02-28"
+    updated: null
+    version: null
+    accessed: "2026-12-31"
     url: https://www.nngroup.com/articles/ui-elements-glossary/
-    supports: Side sheet definition and its other names, drawer menu, popup and popover naming
+    supports: "Side sheet definition and its other names, drawer menu, popup and popover naming"
   - id: s8
-    title: "Bottom sheets (Jetpack Compose)"
-    author: Android Developers
+    title: "Bottom sheets"
+    authors: []
+    publisher: "Google"
+    site: "Android Developers"
+    type: official documentation
+    published: null
+    updated: "2026-12-24"
+    version: null
+    accessed: "2026-12-31"
     url: https://developer.android.com/develop/ui/compose/components/bottom-sheets
-    supports: ModalBottomSheet use, sheet state, show and hide, removing it from composition
+    supports: "ModalBottomSheet use, sheet state, show and hide, removing it from composition"
   - id: s9
     title: "Bottom Sheets: Definition and UX Guidelines"
-    author: Page Laubheimer, Nielsen Norman Group
+    authors: ["Page Laubheimer"]
+    publisher: "Nielsen Norman Group"
+    site: "Nielsen Norman Group (nngroup.com)"
+    type: article
+    published: "2023-06-11"
+    updated: null
+    version: null
+    accessed: "2026-12-31"
     url: https://www.nngroup.com/articles/bottom-sheet/
-    supports: Modal and non-modal, grab handle weakness, Close button, Back support, swipe difficulty, stacking, when to use
+    supports: "Modal and non-modal, grab handle weakness, Close button, Back support, swipe difficulty, stacking, when to use"
   - id: s10
     title: "Partial bottom sheet"
-    author: Android Developers
+    authors: []
+    publisher: "Google"
+    site: "Android Developers"
+    type: official documentation
+    published: null
+    updated: "2026-12-24"
+    version: null
+    accessed: "2026-12-31"
     url: https://developer.android.com/develop/ui/compose/components/bottom-sheets-partial
-    supports: skipPartiallyExpanded and partial display
+    supports: "skipPartiallyExpanded and partial display"
   - id: s11
-    title: "ModalBottomSheet (Compose Material 3 reference)"
-    author: Android Developers
+    title: "ModalBottomSheet"
+    authors: []
+    publisher: "Google"
+    site: "Android Developers"
+    type: official documentation
+    published: null
+    updated: "2026-12-08"
+    version: null
+    accessed: "2026-12-31"
     url: https://developer.android.com/reference/kotlin/androidx/compose/material3/ModalBottomSheet.composable
-    supports: Modal behaviour, default drag handle, use for long lists of actions
+    supports: "Modal behaviour, default drag handle, use for long lists of actions"
   - id: s12
-    title: "BottomSheetScaffold (Compose Material 3 reference)"
-    author: Android Developers
+    title: "BottomSheetScaffold"
+    authors: []
+    publisher: "Google"
+    site: "Android Developers"
+    type: official documentation
+    published: null
+    updated: "2026-12-08"
+    version: null
+    accessed: "2026-12-31"
     url: https://developer.android.com/reference/kotlin/androidx/compose/material3/BottomSheetScaffold.composable
-    supports: Standard sheet definition, peek height, default drag handle
+    supports: "Standard sheet definition, peek height, default drag handle"
   - id: s13
-    title: "ModalBottomSheetProperties (Compose Material 3 reference)"
-    author: Android Developers
+    title: "ModalBottomSheetProperties"
+    authors: []
+    publisher: "Google"
+    site: "Android Developers"
+    type: official documentation
+    published: null
+    updated: "2026-12-16"
+    version: null
+    accessed: "2026-12-31"
     url: https://developer.android.com/reference/kotlin/androidx/compose/material3/ModalBottomSheetProperties
-    supports: Back press and outside click dismissal defaults
+    supports: "Back press and outside click dismissal defaults"
   - id: s14
-    title: "dialog closedby"
-    author: Can I use
+    title: "<dialog closedby>"
+    authors: []
+    publisher: "Can I use"
+    site: "Can I use"
+    type: data
+    published: null
+    updated: null
+    version: null
+    accessed: "2026-12-31"
     url: https://caniuse.com/wf-dialog-closedby
-    supports: Browser support for closedby
+    supports: "Browser support for closedby"
   - id: s15
-    title: "Bottom sheets (Material Components for Android)"
-    author: Material Components (Google)
+    title: "Bottom sheets"
+    authors: []
+    publisher: "Google"
+    site: "Material Components for Android docs"
+    type: official documentation
+    published: null
+    updated: null
+    version: null
+    accessed: "2026-12-31"
     url: https://github.com/material-components/material-components-android/blob/master/docs/components/BottomSheet.md
-    supports: Android Views classes, 640dp max width, drag handle tap and 48dp target
+    supports: "Android Views classes, 640dp max width, drag handle tap and 48dp target"
 ---
 
 ## When to use it
@@ -136,7 +241,7 @@ sources:
 - Gain: the page stays in view as context [s9]. Cost: less room, so long content reads poorly [s9].
 - Gain: swiping down is a familiar way to dismiss [s3]. Cost: it can need a long, precise gesture that some people cannot make [s9].
 - Gain: a non-modal sheet lets people act on the page [s3]. Cost: focus order between page and sheet becomes your job (no source).
-- A handle near the top of a full-height sheet can clash with the phone's notification gesture [s9].
+- Cost: a handle near the top of a full-height sheet can clash with the phone's notification gesture [s9].
 
 ## Common mistakes
 
