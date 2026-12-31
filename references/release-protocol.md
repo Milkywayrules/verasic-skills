@@ -45,7 +45,7 @@ section. `--check-updates` compares local `VERSION` to upstream per skill.
 
    Move the `## Unreleased` entries in the changelog under a new `## vX.Y.Z` heading; the release notes come from that section. The script sets root `bundle.tag`, runs `sync-bundle-tag.sh` (governance `@vX.Y.Z` pins and the Claude Code plugin version — plugin users only get an update when it changes), and runs `check-bundle-pins.sh`.
 
-8. Open a PR. `verasic-release` checks the bump, runs `test-all.sh` and shows the release notes in the run summary. **Merging this PR publishes the release**, so merge only with the owner's approval.
+8. Open a PR. `ci` checks the bump and runs `test-all.sh`; `verasic-release` shows the release notes in its run summary. **Merging this PR publishes the release**, so merge only with the owner's approval.
 9. After the merge, wait for the `verasic-release` run on `main`. It tests the bump commit, creates the tag and GitHub Release, then installs `@vX.Y.Z` with `setup.sh` and `npx skills` and compares the files with the tag.
 
 **A release is done when that run is green, not when the PR is merged.** Whoever merges reports the result of the run. Do not create the tag by hand in the normal flow.

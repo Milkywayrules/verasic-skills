@@ -1,0 +1,37 @@
+name: ci
+
+# The one check that `main` requires. It runs every gate on every PR, so it must not get a
+# path filter: a required check that does not start blocks the merge forever.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: lefthook and Claude Code CLI (governance tests and plugin validation)
+        run: npm install --global lefthook@2.1.10 @anthropic-ai/claude-code@2.1.357
+      - name: check the version bump
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: bash scripts/release.sh check-pr "$BASE"
+      - name: full automated gate
+        run: bash scripts/test-all.sh
+      - name: validate the Claude Code plugin
+        run: claude plugin validate .
